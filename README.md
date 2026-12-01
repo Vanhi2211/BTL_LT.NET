@@ -12,7 +12,7 @@
 - Visual Studio
 - SQL Server Management Studio 21
 - Visual Studio Code
-- Github
+- GitHub
   
 # Hướng dẫn chạy dự án trên máy
 
