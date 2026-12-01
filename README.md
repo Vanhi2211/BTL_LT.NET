@@ -7,11 +7,13 @@
 - Nguyễn Thị Thảo Ly
 - Nguyễn Thị Ánh Nguyệt
 - Đỗ Vân Nhi - Nhóm trưởng
+
 #Công nghệ sử dụng
--Visual Studio
--SQL Server Management Studio 21
--Visual Studio Code
--Github
+- Visual Studio
+- SQL Server Management Studio 21
+- Visual Studio Code
+- Github
+  
 #Hướng dẫn chạy dự án trên máy
 ##B1.
 ##B2.
