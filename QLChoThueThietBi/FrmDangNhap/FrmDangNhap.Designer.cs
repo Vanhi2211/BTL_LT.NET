@@ -52,7 +52,7 @@
             // 
             this.btnThoat.BackColor = System.Drawing.Color.SkyBlue;
             this.btnThoat.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThoat.Location = new System.Drawing.Point(526, 297);
+            this.btnThoat.Location = new System.Drawing.Point(507, 297);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(114, 43);
             this.btnThoat.TabIndex = 1;
