@@ -60,6 +60,18 @@
     <Compile Include="FrmMain\FrmMain.Designer.cs">
       <DependentUpon>FrmMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmNhantrathietbi\FrmNhantrathietbi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmNhantrathietbi\FrmNhantrathietbi.Designer.cs">
+      <DependentUpon>FrmNhantrathietbi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmThanhtoan\FrmThanhtoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmThanhtoan\FrmThanhtoan.Designer.cs">
+      <DependentUpon>FrmThanhtoan.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="FrmDangNhap\FrmDangNhap.resx">
@@ -67,6 +79,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmMain\FrmMain.resx">
       <DependentUpon>FrmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmNhantrathietbi\FrmNhantrathietbi.resx">
+      <DependentUpon>FrmNhantrathietbi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmThanhtoan\FrmThanhtoan.resx">
+      <DependentUpon>FrmThanhtoan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
