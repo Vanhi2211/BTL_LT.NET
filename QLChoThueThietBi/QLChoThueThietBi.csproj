@@ -84,6 +84,12 @@
     <Compile Include="FrmDangNhap\FrmDangNhap.Designer.cs">
       <DependentUpon>FrmDangNhap.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmLapDonDatThue\FrmLapDonDatThue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLapDonDatThue\FrmLapDonDatThue.Designer.cs">
+      <DependentUpon>FrmLapDonDatThue.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmMain\FrmMain.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -121,6 +127,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmDangNhap\FrmDangNhap.resx">
       <DependentUpon>FrmDangNhap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmLapDonDatThue\FrmLapDonDatThue.resx">
+      <DependentUpon>FrmLapDonDatThue.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmMain\FrmMain.resx">
       <DependentUpon>FrmMain.cs</DependentUpon>
