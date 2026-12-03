@@ -48,6 +48,36 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FrmBaocao\FrmBaocaodanhsachthue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBaocao\FrmBaocaodanhsachthue.Designer.cs">
+      <DependentUpon>FrmBaocaodanhsachthue.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmBaocao\FrmBaocaodoanhthu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBaocao\FrmBaocaodoanhthu.Designer.cs">
+      <DependentUpon>FrmBaocaodoanhthu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmBaocao\FrmBaocaothuechuatra.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBaocao\FrmBaocaothuechuatra.Designer.cs">
+      <DependentUpon>FrmBaocaothuechuatra.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmBaocao\FrmBaocaothuedatra.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBaocao\FrmBaocaothuedatra.Designer.cs">
+      <DependentUpon>FrmBaocaothuedatra.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmBaocao\Frmtop5thietbithuenhieunhat.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBaocao\Frmtop5thietbithuenhieunhat.Designer.cs">
+      <DependentUpon>Frmtop5thietbithuenhieunhat.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmDangNhap\FrmDangNhap.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -74,6 +104,21 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FrmBaocao\FrmBaocaodanhsachthue.resx">
+      <DependentUpon>FrmBaocaodanhsachthue.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBaocao\FrmBaocaodoanhthu.resx">
+      <DependentUpon>FrmBaocaodoanhthu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBaocao\FrmBaocaothuechuatra.resx">
+      <DependentUpon>FrmBaocaothuechuatra.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBaocao\FrmBaocaothuedatra.resx">
+      <DependentUpon>FrmBaocaothuedatra.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBaocao\Frmtop5thietbithuenhieunhat.resx">
+      <DependentUpon>Frmtop5thietbithuenhieunhat.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmDangNhap\FrmDangNhap.resx">
       <DependentUpon>FrmDangNhap.cs</DependentUpon>
     </EmbeddedResource>
