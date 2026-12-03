@@ -48,6 +48,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FrmBanGiaoThietBi\FrmBanGiaoThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBanGiaoThietBi\FrmBanGiaoThietBi.Designer.cs">
+      <DependentUpon>FrmBanGiaoThietBi.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmBaocao\FrmBaocaodanhsachthue.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -96,6 +102,12 @@
     <Compile Include="FrmNhantrathietbi\FrmNhantrathietbi.Designer.cs">
       <DependentUpon>FrmNhantrathietbi.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmQuanLyThietBi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmQuanLyThietBi.Designer.cs">
+      <DependentUpon>FrmQuanLyThietBi.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmThanhtoan\FrmThanhtoan.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -104,6 +116,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FrmBanGiaoThietBi\FrmBanGiaoThietBi.resx">
+      <DependentUpon>FrmBanGiaoThietBi.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmBaocao\FrmBaocaodanhsachthue.resx">
       <DependentUpon>FrmBaocaodanhsachthue.cs</DependentUpon>
     </EmbeddedResource>
@@ -127,6 +142,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmNhantrathietbi\FrmNhantrathietbi.resx">
       <DependentUpon>FrmNhantrathietbi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmQuanLyThietBi.resx">
+      <DependentUpon>FrmQuanLyThietBi.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmThanhtoan\FrmThanhtoan.resx">
       <DependentUpon>FrmThanhtoan.cs</DependentUpon>
