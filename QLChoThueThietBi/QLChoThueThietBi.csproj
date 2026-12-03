@@ -90,6 +90,12 @@
     <Compile Include="FrmDangNhap\FrmDangNhap.Designer.cs">
       <DependentUpon>FrmDangNhap.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmLapDonDatThue\FrmLapDonDatThue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLapDonDatThue\FrmLapDonDatThue.Designer.cs">
+      <DependentUpon>FrmLapDonDatThue.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmMain\FrmMain.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -102,13 +108,18 @@
     <Compile Include="FrmNhantrathietbi\FrmNhantrathietbi.Designer.cs">
       <DependentUpon>FrmNhantrathietbi.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmQuanLyThietBi.cs">
+<Compile Include="FrmQuanLyThietBi.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmQuanLyThietBi.Designer.cs">
       <DependentUpon>FrmQuanLyThietBi.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmThanhtoan\FrmThanhtoan.cs">
+    <Compile Include="FrmQuanLyKhachHang\FrmQuanLyKhachHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmQuanLyKhachHang\FrmQuanLyKhachHang.Designer.cs">
+      <DependentUpon>FrmQuanLyKhachHang.cs</DependentUpon>
+    </Compile>    <Compile Include="FrmThanhtoan\FrmThanhtoan.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmThanhtoan\FrmThanhtoan.Designer.cs">
@@ -137,16 +148,21 @@
     <EmbeddedResource Include="FrmDangNhap\FrmDangNhap.resx">
       <DependentUpon>FrmDangNhap.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmLapDonDatThue\FrmLapDonDatThue.resx">
+      <DependentUpon>FrmLapDonDatThue.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmMain\FrmMain.resx">
       <DependentUpon>FrmMain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmNhantrathietbi\FrmNhantrathietbi.resx">
       <DependentUpon>FrmNhantrathietbi.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmQuanLyThietBi.resx">
+<EmbeddedResource Include="FrmQuanLyThietBi.resx">
       <DependentUpon>FrmQuanLyThietBi.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmThanhtoan\FrmThanhtoan.resx">
+    <EmbeddedResource Include="FrmQuanLyKhachHang\FrmQuanLyKhachHang.resx">
+      <DependentUpon>FrmQuanLyKhachHang.cs</DependentUpon>
+    </EmbeddedResource>    <EmbeddedResource Include="FrmThanhtoan\FrmThanhtoan.resx">
       <DependentUpon>FrmThanhtoan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
