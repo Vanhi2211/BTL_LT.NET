@@ -75,9 +75,7 @@
             this.button10 = new System.Windows.Forms.Button();
             this.button11 = new System.Windows.Forms.Button();
             this.button12 = new System.Windows.Forms.Button();
-            this.textBox10 = new System.Windows.Forms.TextBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.label17 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.lblNhantrathietbi = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
@@ -308,21 +306,21 @@
             // 
             // textBox6
             // 
-            this.textBox6.Location = new System.Drawing.Point(164, 188);
+            this.textBox6.Location = new System.Drawing.Point(164, 158);
             this.textBox6.Name = "textBox6";
             this.textBox6.Size = new System.Drawing.Size(210, 34);
             this.textBox6.TabIndex = 22;
             // 
             // textBox7
             // 
-            this.textBox7.Location = new System.Drawing.Point(640, 122);
+            this.textBox7.Location = new System.Drawing.Point(640, 109);
             this.textBox7.Name = "textBox7";
             this.textBox7.Size = new System.Drawing.Size(210, 34);
             this.textBox7.TabIndex = 21;
             // 
             // maskedTextBox1
             // 
-            this.maskedTextBox1.Location = new System.Drawing.Point(640, 250);
+            this.maskedTextBox1.Location = new System.Drawing.Point(640, 207);
             this.maskedTextBox1.Mask = "00/00/0000";
             this.maskedTextBox1.Name = "maskedTextBox1";
             this.maskedTextBox1.Size = new System.Drawing.Size(212, 34);
@@ -333,7 +331,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(467, 253);
+            this.label1.Location = new System.Drawing.Point(465, 207);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(140, 25);
             this.label1.TabIndex = 19;
@@ -343,7 +341,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(12, 259);
+            this.label8.Location = new System.Drawing.Point(7, 207);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(114, 25);
             this.label8.TabIndex = 17;
@@ -368,16 +366,16 @@
             this.groupBox2.Controls.Add(this.comboBox2);
             this.groupBox2.Controls.Add(this.maskedTextBox6);
             this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(132, 97);
+            this.groupBox2.Location = new System.Drawing.Point(131, 97);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(918, 290);
+            this.groupBox2.Size = new System.Drawing.Size(906, 271);
             this.groupBox2.TabIndex = 37;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Thông tin nhận trả thiết bị";
             // 
             // maskedTextBox2
             // 
-            this.maskedTextBox2.Location = new System.Drawing.Point(164, 253);
+            this.maskedTextBox2.Location = new System.Drawing.Point(164, 207);
             this.maskedTextBox2.Mask = "00/00/0000";
             this.maskedTextBox2.Name = "maskedTextBox2";
             this.maskedTextBox2.Size = new System.Drawing.Size(210, 34);
@@ -386,14 +384,14 @@
             // 
             // textBox8
             // 
-            this.textBox8.Location = new System.Drawing.Point(164, 53);
+            this.textBox8.Location = new System.Drawing.Point(164, 56);
             this.textBox8.Name = "textBox8";
             this.textBox8.Size = new System.Drawing.Size(210, 34);
             this.textBox8.TabIndex = 10;
             // 
             // textBox9
             // 
-            this.textBox9.Location = new System.Drawing.Point(164, 122);
+            this.textBox9.Location = new System.Drawing.Point(164, 103);
             this.textBox9.Name = "textBox9";
             this.textBox9.Size = new System.Drawing.Size(210, 34);
             this.textBox9.TabIndex = 9;
@@ -412,7 +410,7 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(7, 122);
+            this.label12.Location = new System.Drawing.Point(7, 109);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(118, 25);
             this.label12.TabIndex = 3;
@@ -422,7 +420,7 @@
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(7, 186);
+            this.label13.Location = new System.Drawing.Point(6, 158);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(134, 25);
             this.label13.TabIndex = 5;
@@ -432,17 +430,18 @@
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(467, 53);
+            this.label14.Location = new System.Drawing.Point(465, 62);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(112, 25);
             this.label14.TabIndex = 2;
             this.label14.Text = "Mã bàn giao";
+            this.label14.Click += new System.EventHandler(this.label14_Click);
             // 
             // label15
             // 
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(467, 122);
+            this.label15.Location = new System.Drawing.Point(465, 109);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(114, 25);
             this.label15.TabIndex = 4;
@@ -452,7 +451,7 @@
             // 
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(467, 191);
+            this.label16.Location = new System.Drawing.Point(465, 158);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(129, 25);
             this.label16.TabIndex = 6;
@@ -461,14 +460,14 @@
             // comboBox2
             // 
             this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(640, 53);
+            this.comboBox2.Location = new System.Drawing.Point(640, 56);
             this.comboBox2.Name = "comboBox2";
             this.comboBox2.Size = new System.Drawing.Size(212, 36);
             this.comboBox2.TabIndex = 12;
             // 
             // maskedTextBox6
             // 
-            this.maskedTextBox6.Location = new System.Drawing.Point(640, 186);
+            this.maskedTextBox6.Location = new System.Drawing.Point(640, 158);
             this.maskedTextBox6.Mask = "00/00/0000";
             this.maskedTextBox6.Name = "maskedTextBox6";
             this.maskedTextBox6.Size = new System.Drawing.Size(212, 34);
@@ -478,7 +477,7 @@
             // button7
             // 
             this.button7.BackColor = System.Drawing.Color.SkyBlue;
-            this.button7.Location = new System.Drawing.Point(804, 735);
+            this.button7.Location = new System.Drawing.Point(842, 677);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(83, 52);
             this.button7.TabIndex = 36;
@@ -488,7 +487,7 @@
             // button8
             // 
             this.button8.BackColor = System.Drawing.Color.SkyBlue;
-            this.button8.Location = new System.Drawing.Point(684, 735);
+            this.button8.Location = new System.Drawing.Point(711, 677);
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(94, 52);
             this.button8.TabIndex = 35;
@@ -498,7 +497,7 @@
             // button9
             // 
             this.button9.BackColor = System.Drawing.Color.SkyBlue;
-            this.button9.Location = new System.Drawing.Point(568, 735);
+            this.button9.Location = new System.Drawing.Point(584, 677);
             this.button9.Name = "button9";
             this.button9.Size = new System.Drawing.Size(83, 52);
             this.button9.TabIndex = 34;
@@ -508,7 +507,7 @@
             // button10
             // 
             this.button10.BackColor = System.Drawing.Color.SkyBlue;
-            this.button10.Location = new System.Drawing.Point(452, 735);
+            this.button10.Location = new System.Drawing.Point(461, 678);
             this.button10.Name = "button10";
             this.button10.Size = new System.Drawing.Size(83, 52);
             this.button10.TabIndex = 33;
@@ -518,7 +517,7 @@
             // button11
             // 
             this.button11.BackColor = System.Drawing.Color.SkyBlue;
-            this.button11.Location = new System.Drawing.Point(334, 734);
+            this.button11.Location = new System.Drawing.Point(340, 677);
             this.button11.Name = "button11";
             this.button11.Size = new System.Drawing.Size(83, 52);
             this.button11.TabIndex = 32;
@@ -528,44 +527,28 @@
             // button12
             // 
             this.button12.BackColor = System.Drawing.Color.SkyBlue;
-            this.button12.Location = new System.Drawing.Point(223, 733);
+            this.button12.Location = new System.Drawing.Point(221, 675);
             this.button12.Name = "button12";
             this.button12.Size = new System.Drawing.Size(83, 54);
             this.button12.TabIndex = 31;
             this.button12.Text = "Thêm";
             this.button12.UseVisualStyleBackColor = false;
             // 
-            // textBox10
-            // 
-            this.textBox10.Location = new System.Drawing.Point(885, 671);
-            this.textBox10.Name = "textBox10";
-            this.textBox10.Size = new System.Drawing.Size(130, 31);
-            this.textBox10.TabIndex = 30;
-            // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(149, 450);
+            this.dataGridView1.Location = new System.Drawing.Point(149, 426);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(888, 199);
+            this.dataGridView1.Size = new System.Drawing.Size(868, 223);
             this.dataGridView1.TabIndex = 29;
-            // 
-            // label17
-            // 
-            this.label17.AutoSize = true;
-            this.label17.Location = new System.Drawing.Point(154, 671);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(132, 25);
-            this.label17.TabIndex = 28;
-            this.label17.Text = "Tổng tiền phạt:";
             // 
             // label18
             // 
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label18.Location = new System.Drawing.Point(138, 405);
+            this.label18.Location = new System.Drawing.Point(139, 382);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(189, 28);
             this.label18.TabIndex = 27;
@@ -586,7 +569,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1176, 820);
+            this.ClientSize = new System.Drawing.Size(1161, 820);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.button7);
             this.Controls.Add(this.button8);
@@ -594,9 +577,7 @@
             this.Controls.Add(this.button10);
             this.Controls.Add(this.button11);
             this.Controls.Add(this.button12);
-            this.Controls.Add(this.textBox10);
             this.Controls.Add(this.dataGridView1);
-            this.Controls.Add(this.label17);
             this.Controls.Add(this.label18);
             this.Controls.Add(this.lblNhantrathietbi);
             this.Font = new System.Drawing.Font("Segoe UI", 8.9F);
@@ -664,9 +645,7 @@
         private System.Windows.Forms.Button button10;
         private System.Windows.Forms.Button button11;
         private System.Windows.Forms.Button button12;
-        private System.Windows.Forms.TextBox textBox10;
         private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.Label label17;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.Label lblNhantrathietbi;
     }
