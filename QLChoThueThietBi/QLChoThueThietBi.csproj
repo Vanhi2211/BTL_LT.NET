@@ -54,6 +54,12 @@
     <Compile Include="FrmBanGiaoThietBi\FrmBanGiaoThietBi.Designer.cs">
       <DependentUpon>FrmBanGiaoThietBi.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmBaocao\BaocaoGiahanngaythue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBaocao\BaocaoGiahanngaythue.Designer.cs">
+      <DependentUpon>BaocaoGiahanngaythue.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmBaocao\FrmBaocaodanhsachthue.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -131,6 +137,9 @@
     <EmbeddedResource Include="FrmBanGiaoThietBi\FrmBanGiaoThietBi.resx">
       <DependentUpon>FrmBanGiaoThietBi.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmBaocao\BaocaoGiahanngaythue.resx">
+      <DependentUpon>BaocaoGiahanngaythue.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmBaocao\FrmBaocaodanhsachthue.resx">
       <DependentUpon>FrmBaocaodanhsachthue.cs</DependentUpon>
     </EmbeddedResource>
@@ -175,6 +184,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -191,6 +201,12 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Database\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\nút tìm kiếm .png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tkem.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
