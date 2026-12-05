@@ -30,14 +30,14 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.grpThongTinDon = new System.Windows.Forms.GroupBox();
-            this.lblMaDon = new System.Windows.Forms.Label();
-            this.lblKhachThue = new System.Windows.Forms.Label();
-            this.lblNgayBanGiao = new System.Windows.Forms.Label();
-            this.lblNhanVien = new System.Windows.Forms.Label();
-            this.cboMaDon = new System.Windows.Forms.ComboBox();
-            this.dtpNgayBanGiao = new System.Windows.Forms.DateTimePicker();
-            this.txtKhachThue = new System.Windows.Forms.TextBox();
             this.txtNhanVien = new System.Windows.Forms.TextBox();
+            this.txtKhachThue = new System.Windows.Forms.TextBox();
+            this.dtpNgayBanGiao = new System.Windows.Forms.DateTimePicker();
+            this.cboMaDon = new System.Windows.Forms.ComboBox();
+            this.lblNhanVien = new System.Windows.Forms.Label();
+            this.lblNgayBanGiao = new System.Windows.Forms.Label();
+            this.lblKhachThue = new System.Windows.Forms.Label();
+            this.lblMaDon = new System.Windows.Forms.Label();
             this.grpChiTiet = new System.Windows.Forms.GroupBox();
             this.dgridChiTietBanGiao = new System.Windows.Forms.DataGridView();
             this.grpGhiChu = new System.Windows.Forms.GroupBox();
@@ -80,25 +80,49 @@
             this.grpThongTinDon.TabStop = false;
             this.grpThongTinDon.Text = "Thông tin đơn đặt thuê";
             // 
-            // lblMaDon
+            // txtNhanVien
             // 
-            this.lblMaDon.AutoSize = true;
-            this.lblMaDon.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMaDon.Location = new System.Drawing.Point(36, 49);
-            this.lblMaDon.Name = "lblMaDon";
-            this.lblMaDon.Size = new System.Drawing.Size(71, 22);
-            this.lblMaDon.TabIndex = 0;
-            this.lblMaDon.Text = "Mã đơn";
+            this.txtNhanVien.Location = new System.Drawing.Point(682, 117);
+            this.txtNhanVien.Name = "txtNhanVien";
+            this.txtNhanVien.ReadOnly = true;
+            this.txtNhanVien.Size = new System.Drawing.Size(231, 30);
+            this.txtNhanVien.TabIndex = 7;
             // 
-            // lblKhachThue
+            // txtKhachThue
             // 
-            this.lblKhachThue.AutoSize = true;
-            this.lblKhachThue.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblKhachThue.Location = new System.Drawing.Point(36, 120);
-            this.lblKhachThue.Name = "lblKhachThue";
-            this.lblKhachThue.Size = new System.Drawing.Size(97, 22);
-            this.lblKhachThue.TabIndex = 1;
-            this.lblKhachThue.Text = "Khách thuê";
+            this.txtKhachThue.Location = new System.Drawing.Point(152, 117);
+            this.txtKhachThue.Name = "txtKhachThue";
+            this.txtKhachThue.ReadOnly = true;
+            this.txtKhachThue.Size = new System.Drawing.Size(186, 30);
+            this.txtKhachThue.TabIndex = 6;
+            // 
+            // dtpNgayBanGiao
+            // 
+            this.dtpNgayBanGiao.CustomFormat = "dd/MM/yyyy HH:mm";
+            this.dtpNgayBanGiao.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpNgayBanGiao.Location = new System.Drawing.Point(682, 41);
+            this.dtpNgayBanGiao.Name = "dtpNgayBanGiao";
+            this.dtpNgayBanGiao.Size = new System.Drawing.Size(231, 30);
+            this.dtpNgayBanGiao.TabIndex = 5;
+            // 
+            // cboMaDon
+            // 
+            this.cboMaDon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMaDon.FormattingEnabled = true;
+            this.cboMaDon.Location = new System.Drawing.Point(152, 49);
+            this.cboMaDon.Name = "cboMaDon";
+            this.cboMaDon.Size = new System.Drawing.Size(186, 31);
+            this.cboMaDon.TabIndex = 4;
+            // 
+            // lblNhanVien
+            // 
+            this.lblNhanVien.AutoSize = true;
+            this.lblNhanVien.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNhanVien.Location = new System.Drawing.Point(474, 120);
+            this.lblNhanVien.Name = "lblNhanVien";
+            this.lblNhanVien.Size = new System.Drawing.Size(162, 22);
+            this.lblNhanVien.TabIndex = 3;
+            this.lblNhanVien.Text = "Nhân viên bàn giao";
             // 
             // lblNgayBanGiao
             // 
@@ -111,47 +135,25 @@
             this.lblNgayBanGiao.Text = "Ngày bàn giao";
             this.lblNgayBanGiao.Click += new System.EventHandler(this.label4_Click);
             // 
-            // lblNhanVien
+            // lblKhachThue
             // 
-            this.lblNhanVien.AutoSize = true;
-            this.lblNhanVien.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNhanVien.Location = new System.Drawing.Point(474, 120);
-            this.lblNhanVien.Name = "lblNhanVien";
-            this.lblNhanVien.Size = new System.Drawing.Size(162, 22);
-            this.lblNhanVien.TabIndex = 3;
-            this.lblNhanVien.Text = "Nhân viên bàn giao";
+            this.lblKhachThue.AutoSize = true;
+            this.lblKhachThue.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblKhachThue.Location = new System.Drawing.Point(36, 120);
+            this.lblKhachThue.Name = "lblKhachThue";
+            this.lblKhachThue.Size = new System.Drawing.Size(101, 22);
+            this.lblKhachThue.TabIndex = 1;
+            this.lblKhachThue.Text = "Khách hàng";
             // 
-            // cboMaDon
+            // lblMaDon
             // 
-            this.cboMaDon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboMaDon.FormattingEnabled = true;
-            this.cboMaDon.Location = new System.Drawing.Point(152, 49);
-            this.cboMaDon.Name = "cboMaDon";
-            this.cboMaDon.Size = new System.Drawing.Size(186, 31);
-            this.cboMaDon.TabIndex = 4;
-            // 
-            // dtpNgayBanGiao
-            // 
-            this.dtpNgayBanGiao.Location = new System.Drawing.Point(682, 41);
-            this.dtpNgayBanGiao.Name = "dtpNgayBanGiao";
-            this.dtpNgayBanGiao.Size = new System.Drawing.Size(231, 30);
-            this.dtpNgayBanGiao.TabIndex = 5;
-            // 
-            // txtKhachThue
-            // 
-            this.txtKhachThue.Location = new System.Drawing.Point(152, 117);
-            this.txtKhachThue.Name = "txtKhachThue";
-            this.txtKhachThue.ReadOnly = true;
-            this.txtKhachThue.Size = new System.Drawing.Size(186, 30);
-            this.txtKhachThue.TabIndex = 6;
-            // 
-            // txtNhanVien
-            // 
-            this.txtNhanVien.Location = new System.Drawing.Point(682, 117);
-            this.txtNhanVien.Name = "txtNhanVien";
-            this.txtNhanVien.ReadOnly = true;
-            this.txtNhanVien.Size = new System.Drawing.Size(231, 30);
-            this.txtNhanVien.TabIndex = 7;
+            this.lblMaDon.AutoSize = true;
+            this.lblMaDon.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMaDon.Location = new System.Drawing.Point(36, 49);
+            this.lblMaDon.Name = "lblMaDon";
+            this.lblMaDon.Size = new System.Drawing.Size(71, 22);
+            this.lblMaDon.TabIndex = 0;
+            this.lblMaDon.Text = "Mã đơn";
             // 
             // grpChiTiet
             // 
