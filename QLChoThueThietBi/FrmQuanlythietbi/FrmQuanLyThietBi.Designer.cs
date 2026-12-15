@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             this.grpThongTin = new System.Windows.Forms.GroupBox();
+            this.lblVnđ = new System.Windows.Forms.Label();
             this.btnXoa = new System.Windows.Forms.Button();
             this.btnChonAnh = new System.Windows.Forms.Button();
-            this.txtSoLuong = new System.Windows.Forms.TextBox();
-            this.lblSoLuong = new System.Windows.Forms.Label();
+            this.txtPhiTraTre = new System.Windows.Forms.TextBox();
             this.picAnhTB = new System.Windows.Forms.PictureBox();
             this.txtGiaTB = new System.Windows.Forms.TextBox();
             this.txtMoTa = new System.Windows.Forms.TextBox();
@@ -60,7 +60,8 @@
             this.dgridThietBi = new System.Windows.Forms.DataGridView();
             this.btnTimKiem = new System.Windows.Forms.Button();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
-            this.lblVnđ = new System.Windows.Forms.Label();
+            this.lblPhiTraTre = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.grpThongTin.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAnhTB)).BeginInit();
             this.grpDanhSach.SuspendLayout();
@@ -69,11 +70,12 @@
             // 
             // grpThongTin
             // 
+            this.grpThongTin.Controls.Add(this.label2);
             this.grpThongTin.Controls.Add(this.lblVnđ);
             this.grpThongTin.Controls.Add(this.btnXoa);
             this.grpThongTin.Controls.Add(this.btnChonAnh);
-            this.grpThongTin.Controls.Add(this.txtSoLuong);
-            this.grpThongTin.Controls.Add(this.lblSoLuong);
+            this.grpThongTin.Controls.Add(this.txtPhiTraTre);
+            this.grpThongTin.Controls.Add(this.lblPhiTraTre);
             this.grpThongTin.Controls.Add(this.picAnhTB);
             this.grpThongTin.Controls.Add(this.txtGiaTB);
             this.grpThongTin.Controls.Add(this.txtMoTa);
@@ -101,6 +103,16 @@
             this.grpThongTin.TabStop = false;
             this.grpThongTin.Text = "Thông tin thiết bị";
             // 
+            // lblVnđ
+            // 
+            this.lblVnđ.AutoSize = true;
+            this.lblVnđ.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVnđ.Location = new System.Drawing.Point(300, 150);
+            this.lblVnđ.Name = "lblVnđ";
+            this.lblVnđ.Size = new System.Drawing.Size(98, 22);
+            this.lblVnđ.TabIndex = 22;
+            this.lblVnđ.Text = "VNĐ/Ngày";
+            // 
             // btnXoa
             // 
             this.btnXoa.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
@@ -122,22 +134,12 @@
             this.btnChonAnh.Text = "Chọn ảnh";
             this.btnChonAnh.UseVisualStyleBackColor = false;
             // 
-            // txtSoLuong
+            // txtPhiTraTre
             // 
-            this.txtSoLuong.Location = new System.Drawing.Point(173, 192);
-            this.txtSoLuong.Name = "txtSoLuong";
-            this.txtSoLuong.Size = new System.Drawing.Size(121, 30);
-            this.txtSoLuong.TabIndex = 19;
-            // 
-            // lblSoLuong
-            // 
-            this.lblSoLuong.AutoSize = true;
-            this.lblSoLuong.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSoLuong.Location = new System.Drawing.Point(20, 195);
-            this.lblSoLuong.Name = "lblSoLuong";
-            this.lblSoLuong.Size = new System.Drawing.Size(82, 22);
-            this.lblSoLuong.TabIndex = 18;
-            this.lblSoLuong.Text = "Số lượng";
+            this.txtPhiTraTre.Location = new System.Drawing.Point(173, 192);
+            this.txtPhiTraTre.Name = "txtPhiTraTre";
+            this.txtPhiTraTre.Size = new System.Drawing.Size(121, 30);
+            this.txtPhiTraTre.TabIndex = 19;
             // 
             // picAnhTB
             // 
@@ -423,15 +425,25 @@
             this.txtTimKiem.Size = new System.Drawing.Size(158, 30);
             this.txtTimKiem.TabIndex = 0;
             // 
-            // lblVnđ
+            // lblPhiTraTre
             // 
-            this.lblVnđ.AutoSize = true;
-            this.lblVnđ.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVnđ.Location = new System.Drawing.Point(300, 150);
-            this.lblVnđ.Name = "lblVnđ";
-            this.lblVnđ.Size = new System.Drawing.Size(98, 22);
-            this.lblVnđ.TabIndex = 22;
-            this.lblVnđ.Text = "VNĐ/Ngày";
+            this.lblPhiTraTre.AutoSize = true;
+            this.lblPhiTraTre.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPhiTraTre.Location = new System.Drawing.Point(20, 195);
+            this.lblPhiTraTre.Name = "lblPhiTraTre";
+            this.lblPhiTraTre.Size = new System.Drawing.Size(88, 22);
+            this.lblPhiTraTre.TabIndex = 18;
+            this.lblPhiTraTre.Text = "Phí trả trễ";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(300, 196);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(98, 22);
+            this.label2.TabIndex = 23;
+            this.label2.Text = "VNĐ/Ngày";
             // 
             // FrmQuanLyThietBi
             // 
@@ -482,14 +494,15 @@
         private System.Windows.Forms.TextBox txtGiaTB;
         private System.Windows.Forms.Label lblTimkiem;
         private System.Windows.Forms.PictureBox picAnhTB;
-        private System.Windows.Forms.Label lblSoLuong;
         private System.Windows.Forms.Button btnChonAnh;
-        private System.Windows.Forms.TextBox txtSoLuong;
+        private System.Windows.Forms.TextBox txtPhiTraTre;
         private System.Windows.Forms.ComboBox cboLocTrangThai;
         private System.Windows.Forms.ComboBox cboLocNhom;
         private System.Windows.Forms.Label lblLocTrangThai;
         private System.Windows.Forms.Label lblLocnhom;
         private System.Windows.Forms.Button btnXoa;
         private System.Windows.Forms.Label lblVnđ;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblPhiTraTre;
     }
 }
