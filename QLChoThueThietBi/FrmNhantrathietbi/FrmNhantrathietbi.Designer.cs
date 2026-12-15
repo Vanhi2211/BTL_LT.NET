@@ -84,6 +84,10 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.label18 = new System.Windows.Forms.Label();
             this.lblNhantrathietbi = new System.Windows.Forms.Label();
+            this.label21 = new System.Windows.Forms.Label();
+            this.comboBox3 = new System.Windows.Forms.ComboBox();
+            this.textBox13 = new System.Windows.Forms.TextBox();
+            this.label22 = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -312,24 +316,27 @@
             // 
             // textBox6
             // 
-            this.textBox6.Location = new System.Drawing.Point(164, 158);
+            this.textBox6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.textBox6.Location = new System.Drawing.Point(162, 135);
             this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(210, 34);
+            this.textBox6.Size = new System.Drawing.Size(210, 31);
             this.textBox6.TabIndex = 22;
             // 
             // textBox7
             // 
-            this.textBox7.Location = new System.Drawing.Point(640, 109);
+            this.textBox7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.textBox7.Location = new System.Drawing.Point(626, 86);
             this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new System.Drawing.Size(210, 34);
+            this.textBox7.Size = new System.Drawing.Size(210, 31);
             this.textBox7.TabIndex = 21;
             // 
             // maskedTextBox1
             // 
-            this.maskedTextBox1.Location = new System.Drawing.Point(640, 207);
+            this.maskedTextBox1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.maskedTextBox1.Location = new System.Drawing.Point(626, 175);
             this.maskedTextBox1.Mask = "00/00/0000";
             this.maskedTextBox1.Name = "maskedTextBox1";
-            this.maskedTextBox1.Size = new System.Drawing.Size(212, 34);
+            this.maskedTextBox1.Size = new System.Drawing.Size(212, 31);
             this.maskedTextBox1.TabIndex = 20;
             this.maskedTextBox1.ValidatingType = typeof(System.DateTime);
             // 
@@ -337,7 +344,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(465, 207);
+            this.label1.Location = new System.Drawing.Point(465, 178);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(140, 25);
             this.label1.TabIndex = 19;
@@ -347,7 +354,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(7, 207);
+            this.label8.Location = new System.Drawing.Point(11, 178);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(114, 25);
             this.label8.TabIndex = 17;
@@ -355,6 +362,10 @@
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.label22);
+            this.groupBox2.Controls.Add(this.textBox13);
+            this.groupBox2.Controls.Add(this.comboBox3);
+            this.groupBox2.Controls.Add(this.label21);
             this.groupBox2.Controls.Add(this.textBox12);
             this.groupBox2.Controls.Add(this.label20);
             this.groupBox2.Controls.Add(this.textBox11);
@@ -378,25 +389,26 @@
             this.groupBox2.Controls.Add(this.comboBox2);
             this.groupBox2.Controls.Add(this.maskedTextBox6);
             this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(72, 88);
+            this.groupBox2.Location = new System.Drawing.Point(72, 87);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(906, 394);
+            this.groupBox2.Size = new System.Drawing.Size(906, 386);
             this.groupBox2.TabIndex = 37;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Thông tin nhận trả thiết bị";
             // 
             // textBox12
             // 
-            this.textBox12.Location = new System.Drawing.Point(640, 255);
+            this.textBox12.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.textBox12.Location = new System.Drawing.Point(626, 305);
             this.textBox12.Name = "textBox12";
-            this.textBox12.Size = new System.Drawing.Size(210, 34);
+            this.textBox12.Size = new System.Drawing.Size(210, 31);
             this.textBox12.TabIndex = 28;
             // 
             // label20
             // 
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label20.Location = new System.Drawing.Point(465, 255);
+            this.label20.Location = new System.Drawing.Point(465, 262);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(88, 25);
             this.label20.TabIndex = 27;
@@ -404,24 +416,25 @@
             // 
             // textBox11
             // 
-            this.textBox11.Location = new System.Drawing.Point(164, 302);
+            this.textBox11.Location = new System.Drawing.Point(162, 268);
             this.textBox11.Multiline = true;
             this.textBox11.Name = "textBox11";
-            this.textBox11.Size = new System.Drawing.Size(688, 72);
+            this.textBox11.Size = new System.Drawing.Size(271, 89);
             this.textBox11.TabIndex = 26;
             // 
             // textBox10
             // 
-            this.textBox10.Location = new System.Drawing.Point(164, 255);
+            this.textBox10.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.textBox10.Location = new System.Drawing.Point(162, 221);
             this.textBox10.Name = "textBox10";
-            this.textBox10.Size = new System.Drawing.Size(210, 34);
+            this.textBox10.Size = new System.Drawing.Size(210, 31);
             this.textBox10.TabIndex = 25;
             // 
             // label19
             // 
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label19.Location = new System.Drawing.Point(7, 302);
+            this.label19.Location = new System.Drawing.Point(11, 268);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(71, 25);
             this.label19.TabIndex = 24;
@@ -431,7 +444,7 @@
             // 
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(7, 255);
+            this.label17.Location = new System.Drawing.Point(11, 221);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(76, 25);
             this.label17.TabIndex = 23;
@@ -440,32 +453,35 @@
             // 
             // maskedTextBox2
             // 
-            this.maskedTextBox2.Location = new System.Drawing.Point(164, 207);
+            this.maskedTextBox2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.maskedTextBox2.Location = new System.Drawing.Point(162, 178);
             this.maskedTextBox2.Mask = "00/00/0000";
             this.maskedTextBox2.Name = "maskedTextBox2";
-            this.maskedTextBox2.Size = new System.Drawing.Size(210, 34);
+            this.maskedTextBox2.Size = new System.Drawing.Size(210, 31);
             this.maskedTextBox2.TabIndex = 18;
             this.maskedTextBox2.ValidatingType = typeof(System.DateTime);
             // 
             // textBox8
             // 
-            this.textBox8.Location = new System.Drawing.Point(164, 56);
+            this.textBox8.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.textBox8.Location = new System.Drawing.Point(162, 43);
             this.textBox8.Name = "textBox8";
-            this.textBox8.Size = new System.Drawing.Size(210, 34);
+            this.textBox8.Size = new System.Drawing.Size(210, 31);
             this.textBox8.TabIndex = 10;
             // 
             // textBox9
             // 
-            this.textBox9.Location = new System.Drawing.Point(164, 103);
+            this.textBox9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.textBox9.Location = new System.Drawing.Point(162, 89);
             this.textBox9.Name = "textBox9";
-            this.textBox9.Size = new System.Drawing.Size(210, 34);
+            this.textBox9.Size = new System.Drawing.Size(210, 31);
             this.textBox9.TabIndex = 9;
             // 
             // label9
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(7, 62);
+            this.label9.Location = new System.Drawing.Point(11, 46);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(137, 25);
             this.label9.TabIndex = 1;
@@ -475,7 +491,7 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(7, 109);
+            this.label12.Location = new System.Drawing.Point(11, 92);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(118, 25);
             this.label12.TabIndex = 3;
@@ -485,7 +501,7 @@
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(6, 158);
+            this.label13.Location = new System.Drawing.Point(11, 135);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(134, 25);
             this.label13.TabIndex = 5;
@@ -495,7 +511,7 @@
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(465, 62);
+            this.label14.Location = new System.Drawing.Point(465, 46);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(112, 25);
             this.label14.TabIndex = 2;
@@ -506,7 +522,7 @@
             // 
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(465, 109);
+            this.label15.Location = new System.Drawing.Point(465, 92);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(114, 25);
             this.label15.TabIndex = 4;
@@ -516,7 +532,7 @@
             // 
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(465, 158);
+            this.label16.Location = new System.Drawing.Point(465, 135);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(129, 25);
             this.label16.TabIndex = 6;
@@ -524,18 +540,20 @@
             // 
             // comboBox2
             // 
+            this.comboBox2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(640, 56);
+            this.comboBox2.Location = new System.Drawing.Point(626, 38);
             this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(212, 36);
+            this.comboBox2.Size = new System.Drawing.Size(210, 33);
             this.comboBox2.TabIndex = 12;
             // 
             // maskedTextBox6
             // 
-            this.maskedTextBox6.Location = new System.Drawing.Point(640, 158);
+            this.maskedTextBox6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.maskedTextBox6.Location = new System.Drawing.Point(626, 132);
             this.maskedTextBox6.Mask = "00/00/0000";
             this.maskedTextBox6.Name = "maskedTextBox6";
-            this.maskedTextBox6.Size = new System.Drawing.Size(212, 34);
+            this.maskedTextBox6.Size = new System.Drawing.Size(212, 31);
             this.maskedTextBox6.TabIndex = 16;
             this.maskedTextBox6.ValidatingType = typeof(System.DateTime);
             // 
@@ -601,19 +619,20 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.BackgroundColor = System.Drawing.SystemColors.Window;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(72, 522);
+            this.dataGridView1.Location = new System.Drawing.Point(72, 517);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(906, 166);
+            this.dataGridView1.Size = new System.Drawing.Size(906, 171);
             this.dataGridView1.TabIndex = 29;
             // 
             // label18
             // 
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label18.Location = new System.Drawing.Point(79, 485);
+            this.label18.Location = new System.Drawing.Point(83, 486);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(189, 28);
             this.label18.TabIndex = 27;
@@ -624,11 +643,49 @@
             this.lblNhantrathietbi.AutoSize = true;
             this.lblNhantrathietbi.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNhantrathietbi.ForeColor = System.Drawing.Color.SkyBlue;
-            this.lblNhantrathietbi.Location = new System.Drawing.Point(299, 28);
+            this.lblNhantrathietbi.Location = new System.Drawing.Point(286, 18);
             this.lblNhantrathietbi.Name = "lblNhantrathietbi";
             this.lblNhantrathietbi.Size = new System.Drawing.Size(479, 48);
             this.lblNhantrathietbi.TabIndex = 26;
             this.lblNhantrathietbi.Text = "PHIẾU NHẬN TRẢ THIẾT BỊ";
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label21.Location = new System.Drawing.Point(465, 221);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(152, 25);
+            this.label21.TabIndex = 29;
+            this.label21.Text = "Tình trạng thiết bị";
+            // 
+            // comboBox3
+            // 
+            this.comboBox3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox3.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.comboBox3.FormattingEnabled = true;
+            this.comboBox3.Location = new System.Drawing.Point(626, 221);
+            this.comboBox3.Name = "comboBox3";
+            this.comboBox3.Size = new System.Drawing.Size(210, 29);
+            this.comboBox3.TabIndex = 30;
+            // 
+            // textBox13
+            // 
+            this.textBox13.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.textBox13.Location = new System.Drawing.Point(626, 262);
+            this.textBox13.Name = "textBox13";
+            this.textBox13.Size = new System.Drawing.Size(210, 31);
+            this.textBox13.TabIndex = 31;
+            // 
+            // label22
+            // 
+            this.label22.AutoSize = true;
+            this.label22.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label22.Location = new System.Drawing.Point(465, 305);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(109, 25);
+            this.label22.TabIndex = 32;
+            this.label22.Text = "Phí hư hỏng";
             // 
             // FrmNhantrathietbi
             // 
@@ -719,5 +776,9 @@
         private System.Windows.Forms.TextBox textBox10;
         private System.Windows.Forms.TextBox textBox12;
         private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.ComboBox comboBox3;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.Label label22;
+        private System.Windows.Forms.TextBox textBox13;
     }
 }
