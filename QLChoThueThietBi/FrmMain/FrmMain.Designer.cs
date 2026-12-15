@@ -85,13 +85,13 @@
             // thiếtBịToolStripMenuItem
             // 
             this.thiếtBịToolStripMenuItem.Name = "thiếtBịToolStripMenuItem";
-            this.thiếtBịToolStripMenuItem.Size = new System.Drawing.Size(226, 38);
+            this.thiếtBịToolStripMenuItem.Size = new System.Drawing.Size(270, 38);
             this.thiếtBịToolStripMenuItem.Text = "Thiết bị";
             // 
             // kháchHàngToolStripMenuItem
             // 
             this.kháchHàngToolStripMenuItem.Name = "kháchHàngToolStripMenuItem";
-            this.kháchHàngToolStripMenuItem.Size = new System.Drawing.Size(226, 38);
+            this.kháchHàngToolStripMenuItem.Size = new System.Drawing.Size(270, 38);
             this.kháchHàngToolStripMenuItem.Text = "Khách hàng";
             // 
             // dịchVụToolStripMenuItem
@@ -154,13 +154,13 @@
             // quảnLýTàiKhoảnToolStripMenuItem
             // 
             this.quảnLýTàiKhoảnToolStripMenuItem.Name = "quảnLýTàiKhoảnToolStripMenuItem";
-            this.quảnLýTàiKhoảnToolStripMenuItem.Size = new System.Drawing.Size(219, 38);
+            this.quảnLýTàiKhoảnToolStripMenuItem.Size = new System.Drawing.Size(270, 38);
             this.quảnLýTàiKhoảnToolStripMenuItem.Text = "Đăng nhập";
             // 
             // đăngXuấtToolStripMenuItem
             // 
             this.đăngXuấtToolStripMenuItem.Name = "đăngXuấtToolStripMenuItem";
-            this.đăngXuấtToolStripMenuItem.Size = new System.Drawing.Size(219, 38);
+            this.đăngXuấtToolStripMenuItem.Size = new System.Drawing.Size(270, 38);
             this.đăngXuấtToolStripMenuItem.Text = "Đăng xuất";
             // 
             // panel1
