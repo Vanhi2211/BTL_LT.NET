@@ -51,5 +51,10 @@ namespace QLChoThueThietBi.FrmBaocao
         {
 
         }
+
+        private void cboMaDon_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
