@@ -45,6 +45,12 @@
             this.btnKiemTra = new System.Windows.Forms.Button();
             this.btnXacNhan = new System.Windows.Forms.Button();
             this.btnHuy = new System.Windows.Forms.Button();
+            this.lblNgayThue = new System.Windows.Forms.Label();
+            this.txtTungay = new System.Windows.Forms.TextBox();
+            this.txtDenNgay = new System.Windows.Forms.TextBox();
+            this.btnDong = new System.Windows.Forms.Button();
+            this.colTinhTrang = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblDen = new System.Windows.Forms.Label();
             this.grpThongTinDon.SuspendLayout();
             this.grpChiTiet.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgridChiTietBanGiao)).BeginInit();
@@ -55,7 +61,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.SystemColors.MenuHighlight;
+            this.label1.ForeColor = System.Drawing.SystemColors.HotTrack;
             this.label1.Location = new System.Drawing.Point(387, 36);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(320, 36);
@@ -64,6 +70,10 @@
             // 
             // grpThongTinDon
             // 
+            this.grpThongTinDon.Controls.Add(this.lblDen);
+            this.grpThongTinDon.Controls.Add(this.txtDenNgay);
+            this.grpThongTinDon.Controls.Add(this.txtTungay);
+            this.grpThongTinDon.Controls.Add(this.lblNgayThue);
             this.grpThongTinDon.Controls.Add(this.txtNhanVien);
             this.grpThongTinDon.Controls.Add(this.txtKhachThue);
             this.grpThongTinDon.Controls.Add(this.dtpNgayBanGiao);
@@ -73,16 +83,16 @@
             this.grpThongTinDon.Controls.Add(this.lblKhachThue);
             this.grpThongTinDon.Controls.Add(this.lblMaDon);
             this.grpThongTinDon.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpThongTinDon.Location = new System.Drawing.Point(34, 105);
+            this.grpThongTinDon.Location = new System.Drawing.Point(34, 93);
             this.grpThongTinDon.Name = "grpThongTinDon";
-            this.grpThongTinDon.Size = new System.Drawing.Size(999, 165);
+            this.grpThongTinDon.Size = new System.Drawing.Size(999, 193);
             this.grpThongTinDon.TabIndex = 1;
             this.grpThongTinDon.TabStop = false;
             this.grpThongTinDon.Text = "Thông tin đơn đặt thuê";
             // 
             // txtNhanVien
             // 
-            this.txtNhanVien.Location = new System.Drawing.Point(682, 117);
+            this.txtNhanVien.Location = new System.Drawing.Point(682, 102);
             this.txtNhanVien.Name = "txtNhanVien";
             this.txtNhanVien.ReadOnly = true;
             this.txtNhanVien.Size = new System.Drawing.Size(231, 30);
@@ -90,7 +100,7 @@
             // 
             // txtKhachThue
             // 
-            this.txtKhachThue.Location = new System.Drawing.Point(152, 117);
+            this.txtKhachThue.Location = new System.Drawing.Point(152, 98);
             this.txtKhachThue.Name = "txtKhachThue";
             this.txtKhachThue.ReadOnly = true;
             this.txtKhachThue.Size = new System.Drawing.Size(186, 30);
@@ -109,7 +119,7 @@
             // 
             this.cboMaDon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboMaDon.FormattingEnabled = true;
-            this.cboMaDon.Location = new System.Drawing.Point(152, 49);
+            this.cboMaDon.Location = new System.Drawing.Point(152, 45);
             this.cboMaDon.Name = "cboMaDon";
             this.cboMaDon.Size = new System.Drawing.Size(186, 31);
             this.cboMaDon.TabIndex = 4;
@@ -118,7 +128,7 @@
             // 
             this.lblNhanVien.AutoSize = true;
             this.lblNhanVien.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNhanVien.Location = new System.Drawing.Point(474, 120);
+            this.lblNhanVien.Location = new System.Drawing.Point(474, 102);
             this.lblNhanVien.Name = "lblNhanVien";
             this.lblNhanVien.Size = new System.Drawing.Size(162, 22);
             this.lblNhanVien.TabIndex = 3;
@@ -139,7 +149,7 @@
             // 
             this.lblKhachThue.AutoSize = true;
             this.lblKhachThue.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblKhachThue.Location = new System.Drawing.Point(36, 120);
+            this.lblKhachThue.Location = new System.Drawing.Point(36, 98);
             this.lblKhachThue.Name = "lblKhachThue";
             this.lblKhachThue.Size = new System.Drawing.Size(101, 22);
             this.lblKhachThue.TabIndex = 1;
@@ -159,7 +169,7 @@
             // 
             this.grpChiTiet.Controls.Add(this.dgridChiTietBanGiao);
             this.grpChiTiet.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpChiTiet.Location = new System.Drawing.Point(34, 276);
+            this.grpChiTiet.Location = new System.Drawing.Point(34, 292);
             this.grpChiTiet.Name = "grpChiTiet";
             this.grpChiTiet.Size = new System.Drawing.Size(999, 144);
             this.grpChiTiet.TabIndex = 2;
@@ -171,6 +181,8 @@
             this.dgridChiTietBanGiao.AllowUserToAddRows = false;
             this.dgridChiTietBanGiao.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgridChiTietBanGiao.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgridChiTietBanGiao.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colTinhTrang});
             this.dgridChiTietBanGiao.Location = new System.Drawing.Point(6, 39);
             this.dgridChiTietBanGiao.MultiSelect = false;
             this.dgridChiTietBanGiao.Name = "dgridChiTietBanGiao";
@@ -215,7 +227,7 @@
             // 
             this.btnXacNhan.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnXacNhan.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXacNhan.Location = new System.Drawing.Point(500, 548);
+            this.btnXacNhan.Location = new System.Drawing.Point(456, 548);
             this.btnXacNhan.Name = "btnXacNhan";
             this.btnXacNhan.Size = new System.Drawing.Size(102, 44);
             this.btnXacNhan.TabIndex = 5;
@@ -226,18 +238,71 @@
             // 
             this.btnHuy.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnHuy.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnHuy.Location = new System.Drawing.Point(725, 548);
+            this.btnHuy.Location = new System.Drawing.Point(632, 548);
             this.btnHuy.Name = "btnHuy";
             this.btnHuy.Size = new System.Drawing.Size(75, 44);
             this.btnHuy.TabIndex = 6;
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = false;
             // 
+            // lblNgayThue
+            // 
+            this.lblNgayThue.AutoSize = true;
+            this.lblNgayThue.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNgayThue.Location = new System.Drawing.Point(36, 157);
+            this.lblNgayThue.Name = "lblNgayThue";
+            this.lblNgayThue.Size = new System.Drawing.Size(88, 22);
+            this.lblNgayThue.TabIndex = 8;
+            this.lblNgayThue.Text = "Ngày thuê";
+            // 
+            // txtTungay
+            // 
+            this.txtTungay.Location = new System.Drawing.Point(152, 149);
+            this.txtTungay.Name = "txtTungay";
+            this.txtTungay.Size = new System.Drawing.Size(61, 30);
+            this.txtTungay.TabIndex = 9;
+            // 
+            // txtDenNgay
+            // 
+            this.txtDenNgay.Location = new System.Drawing.Point(268, 149);
+            this.txtDenNgay.Name = "txtDenNgay";
+            this.txtDenNgay.Size = new System.Drawing.Size(70, 30);
+            this.txtDenNgay.TabIndex = 10;
+            // 
+            // btnDong
+            // 
+            this.btnDong.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.btnDong.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDong.Location = new System.Drawing.Point(768, 548);
+            this.btnDong.Name = "btnDong";
+            this.btnDong.Size = new System.Drawing.Size(75, 44);
+            this.btnDong.TabIndex = 7;
+            this.btnDong.Text = "Đóng";
+            this.btnDong.UseVisualStyleBackColor = false;
+            // 
+            // colTinhTrang
+            // 
+            this.colTinhTrang.HeaderText = "Tình trạng";
+            this.colTinhTrang.MinimumWidth = 8;
+            this.colTinhTrang.Name = "colTinhTrang";
+            this.colTinhTrang.ReadOnly = true;
+            // 
+            // lblDen
+            // 
+            this.lblDen.AutoSize = true;
+            this.lblDen.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDen.Location = new System.Drawing.Point(224, 157);
+            this.lblDen.Name = "lblDen";
+            this.lblDen.Size = new System.Drawing.Size(38, 22);
+            this.lblDen.TabIndex = 11;
+            this.lblDen.Text = "đến";
+            // 
             // FrmBanGiaoThietBi
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1111, 604);
+            this.Controls.Add(this.btnDong);
             this.Controls.Add(this.btnHuy);
             this.Controls.Add(this.btnXacNhan);
             this.Controls.Add(this.btnKiemTra);
@@ -277,5 +342,11 @@
         private System.Windows.Forms.Button btnKiemTra;
         private System.Windows.Forms.Button btnXacNhan;
         private System.Windows.Forms.Button btnHuy;
+        private System.Windows.Forms.TextBox txtDenNgay;
+        private System.Windows.Forms.TextBox txtTungay;
+        private System.Windows.Forms.Label lblNgayThue;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTinhTrang;
+        private System.Windows.Forms.Button btnDong;
+        private System.Windows.Forms.Label lblDen;
     }
 }

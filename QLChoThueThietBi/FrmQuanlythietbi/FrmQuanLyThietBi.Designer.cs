@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.grpThongTin = new System.Windows.Forms.GroupBox();
+            this.picAnhTB = new System.Windows.Forms.PictureBox();
+            this.txtGiaTB = new System.Windows.Forms.TextBox();
             this.txtMoTa = new System.Windows.Forms.TextBox();
             this.cboTinhTrang = new System.Windows.Forms.ComboBox();
             this.cboNhomTB = new System.Windows.Forms.ComboBox();
@@ -46,20 +48,30 @@
             this.lblMaTB = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.grpDanhSach = new System.Windows.Forms.GroupBox();
+            this.lblTimkiem = new System.Windows.Forms.Label();
             this.dgridThietBi = new System.Windows.Forms.DataGridView();
             this.btnTimKiem = new System.Windows.Forms.Button();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
-            this.txtGiaTB = new System.Windows.Forms.TextBox();
-            this.lblTimkiem = new System.Windows.Forms.Label();
-            this.picAnhTB = new System.Windows.Forms.PictureBox();
+            this.lblSoLuong = new System.Windows.Forms.Label();
+            this.txtSoLuong = new System.Windows.Forms.TextBox();
+            this.btnChonAnh = new System.Windows.Forms.Button();
+            this.cboLocNhom = new System.Windows.Forms.ComboBox();
+            this.cboLocTrangThai = new System.Windows.Forms.ComboBox();
+            this.lblLocnhom = new System.Windows.Forms.Label();
+            this.lblLocTrangThai = new System.Windows.Forms.Label();
+            this.btnXoa = new System.Windows.Forms.Button();
             this.grpThongTin.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhTB)).BeginInit();
             this.grpDanhSach.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgridThietBi)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picAnhTB)).BeginInit();
             this.SuspendLayout();
             // 
             // grpThongTin
             // 
+            this.grpThongTin.Controls.Add(this.btnXoa);
+            this.grpThongTin.Controls.Add(this.btnChonAnh);
+            this.grpThongTin.Controls.Add(this.txtSoLuong);
+            this.grpThongTin.Controls.Add(this.lblSoLuong);
             this.grpThongTin.Controls.Add(this.picAnhTB);
             this.grpThongTin.Controls.Add(this.txtGiaTB);
             this.grpThongTin.Controls.Add(this.txtMoTa);
@@ -82,10 +94,27 @@
             this.grpThongTin.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.grpThongTin.Name = "grpThongTin";
             this.grpThongTin.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.grpThongTin.Size = new System.Drawing.Size(1166, 285);
+            this.grpThongTin.Size = new System.Drawing.Size(1166, 309);
             this.grpThongTin.TabIndex = 0;
             this.grpThongTin.TabStop = false;
             this.grpThongTin.Text = "Thông tin thiết bị";
+            // 
+            // picAnhTB
+            // 
+            this.picAnhTB.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picAnhTB.Location = new System.Drawing.Point(813, 28);
+            this.picAnhTB.Name = "picAnhTB";
+            this.picAnhTB.Size = new System.Drawing.Size(301, 212);
+            this.picAnhTB.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picAnhTB.TabIndex = 17;
+            this.picAnhTB.TabStop = false;
+            // 
+            // txtGiaTB
+            // 
+            this.txtGiaTB.Location = new System.Drawing.Point(173, 146);
+            this.txtGiaTB.Name = "txtGiaTB";
+            this.txtGiaTB.Size = new System.Drawing.Size(121, 30);
+            this.txtGiaTB.TabIndex = 16;
             // 
             // txtMoTa
             // 
@@ -107,7 +136,7 @@
             // cboNhomTB
             // 
             this.cboNhomTB.FormattingEnabled = true;
-            this.cboNhomTB.Location = new System.Drawing.Point(173, 114);
+            this.cboNhomTB.Location = new System.Drawing.Point(173, 100);
             this.cboNhomTB.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboNhomTB.Name = "cboNhomTB";
             this.cboNhomTB.Size = new System.Drawing.Size(121, 31);
@@ -143,7 +172,7 @@
             // btnLuu
             // 
             this.btnLuu.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btnLuu.Location = new System.Drawing.Point(439, 244);
+            this.btnLuu.Location = new System.Drawing.Point(369, 243);
             this.btnLuu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnLuu.Name = "btnLuu";
             this.btnLuu.Size = new System.Drawing.Size(87, 41);
@@ -154,7 +183,7 @@
             // btnSua
             // 
             this.btnSua.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btnSua.Location = new System.Drawing.Point(296, 244);
+            this.btnSua.Location = new System.Drawing.Point(256, 244);
             this.btnSua.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(75, 41);
@@ -207,7 +236,7 @@
             // 
             this.lblBangGia.AutoSize = true;
             this.lblBangGia.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBangGia.Location = new System.Drawing.Point(20, 192);
+            this.lblBangGia.Location = new System.Drawing.Point(20, 150);
             this.lblBangGia.Name = "lblBangGia";
             this.lblBangGia.Size = new System.Drawing.Size(99, 22);
             this.lblBangGia.TabIndex = 2;
@@ -217,7 +246,7 @@
             // 
             this.lblNhomTB.AutoSize = true;
             this.lblNhomTB.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNhomTB.Location = new System.Drawing.Point(20, 121);
+            this.lblNhomTB.Location = new System.Drawing.Point(20, 100);
             this.lblNhomTB.Name = "lblNhomTB";
             this.lblNhomTB.Size = new System.Drawing.Size(117, 22);
             this.lblNhomTB.TabIndex = 1;
@@ -226,6 +255,7 @@
             // lblMaTB
             // 
             this.lblMaTB.AutoSize = true;
+            this.lblMaTB.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblMaTB.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMaTB.Location = new System.Drawing.Point(20, 52);
             this.lblMaTB.Name = "lblMaTB";
@@ -237,7 +267,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.SystemColors.MenuHighlight;
+            this.label1.ForeColor = System.Drawing.SystemColors.HotTrack;
             this.label1.Location = new System.Drawing.Point(430, 20);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(307, 36);
@@ -246,6 +276,10 @@
             // 
             // grpDanhSach
             // 
+            this.grpDanhSach.Controls.Add(this.lblLocTrangThai);
+            this.grpDanhSach.Controls.Add(this.lblLocnhom);
+            this.grpDanhSach.Controls.Add(this.cboLocTrangThai);
+            this.grpDanhSach.Controls.Add(this.cboLocNhom);
             this.grpDanhSach.Controls.Add(this.lblTimkiem);
             this.grpDanhSach.Controls.Add(this.dgridThietBi);
             this.grpDanhSach.Controls.Add(this.btnTimKiem);
@@ -259,6 +293,16 @@
             this.grpDanhSach.TabIndex = 2;
             this.grpDanhSach.TabStop = false;
             this.grpDanhSach.Text = "Danh sách thiết bị";
+            // 
+            // lblTimkiem
+            // 
+            this.lblTimkiem.AutoSize = true;
+            this.lblTimkiem.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTimkiem.Location = new System.Drawing.Point(7, 48);
+            this.lblTimkiem.Name = "lblTimkiem";
+            this.lblTimkiem.Size = new System.Drawing.Size(145, 22);
+            this.lblTimkiem.TabIndex = 3;
+            this.lblTimkiem.Text = "Tìm kiếm thiết bị";
             // 
             // dgridThietBi
             // 
@@ -279,7 +323,7 @@
             // btnTimKiem
             // 
             this.btnTimKiem.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btnTimKiem.Location = new System.Drawing.Point(955, 42);
+            this.btnTimKiem.Location = new System.Drawing.Point(356, 44);
             this.btnTimKiem.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnTimKiem.Name = "btnTimKiem";
             this.btnTimKiem.Size = new System.Drawing.Size(75, 35);
@@ -289,41 +333,99 @@
             // 
             // txtTimKiem
             // 
-            this.txtTimKiem.Location = new System.Drawing.Point(192, 48);
+            this.txtTimKiem.Location = new System.Drawing.Point(173, 45);
             this.txtTimKiem.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtTimKiem.Name = "txtTimKiem";
-            this.txtTimKiem.Size = new System.Drawing.Size(690, 30);
+            this.txtTimKiem.Size = new System.Drawing.Size(158, 30);
             this.txtTimKiem.TabIndex = 0;
             // 
-            // txtGiaTB
+            // lblSoLuong
             // 
-            this.txtGiaTB.Location = new System.Drawing.Point(173, 192);
-            this.txtGiaTB.Name = "txtGiaTB";
-            this.txtGiaTB.Size = new System.Drawing.Size(121, 30);
-            this.txtGiaTB.TabIndex = 16;
+            this.lblSoLuong.AutoSize = true;
+            this.lblSoLuong.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSoLuong.Location = new System.Drawing.Point(20, 195);
+            this.lblSoLuong.Name = "lblSoLuong";
+            this.lblSoLuong.Size = new System.Drawing.Size(82, 22);
+            this.lblSoLuong.TabIndex = 18;
+            this.lblSoLuong.Text = "Số lượng";
             // 
-            // lblTimkiem
+            // txtSoLuong
             // 
-            this.lblTimkiem.AutoSize = true;
-            this.lblTimkiem.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTimkiem.Location = new System.Drawing.Point(7, 48);
-            this.lblTimkiem.Name = "lblTimkiem";
-            this.lblTimkiem.Size = new System.Drawing.Size(145, 22);
-            this.lblTimkiem.TabIndex = 3;
-            this.lblTimkiem.Text = "Tìm kiếm thiết bị";
+            this.txtSoLuong.Location = new System.Drawing.Point(173, 192);
+            this.txtSoLuong.Name = "txtSoLuong";
+            this.txtSoLuong.Size = new System.Drawing.Size(121, 30);
+            this.txtSoLuong.TabIndex = 19;
             // 
-            // picAnhTB
+            // btnChonAnh
             // 
-            this.picAnhTB.Location = new System.Drawing.Point(813, 28);
-            this.picAnhTB.Name = "picAnhTB";
-            this.picAnhTB.Size = new System.Drawing.Size(301, 234);
-            this.picAnhTB.TabIndex = 17;
-            this.picAnhTB.TabStop = false;
+            this.btnChonAnh.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.btnChonAnh.Location = new System.Drawing.Point(927, 243);
+            this.btnChonAnh.Name = "btnChonAnh";
+            this.btnChonAnh.Size = new System.Drawing.Size(99, 42);
+            this.btnChonAnh.TabIndex = 20;
+            this.btnChonAnh.Text = "Chọn ảnh";
+            this.btnChonAnh.UseVisualStyleBackColor = false;
+            // 
+            // cboLocNhom
+            // 
+            this.cboLocNhom.FormattingEnabled = true;
+            this.cboLocNhom.Items.AddRange(new object[] {
+            "Tất cả nhóm thiết bị"});
+            this.cboLocNhom.Location = new System.Drawing.Point(620, 44);
+            this.cboLocNhom.Name = "cboLocNhom";
+            this.cboLocNhom.Size = new System.Drawing.Size(121, 31);
+            this.cboLocNhom.TabIndex = 4;
+            // 
+            // cboLocTrangThai
+            // 
+            this.cboLocTrangThai.FormattingEnabled = true;
+            this.cboLocTrangThai.Items.AddRange(new object[] {
+            "Tất cả tình trạng",
+            "Sẵn sàng",
+            "Đang cho thuê",
+            "Bảo trì ",
+            "Ngừng sử dụng"});
+            this.cboLocTrangThai.Location = new System.Drawing.Point(896, 44);
+            this.cboLocTrangThai.Name = "cboLocTrangThai";
+            this.cboLocTrangThai.Size = new System.Drawing.Size(121, 31);
+            this.cboLocTrangThai.TabIndex = 5;
+            // 
+            // lblLocnhom
+            // 
+            this.lblLocnhom.AutoSize = true;
+            this.lblLocnhom.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLocnhom.Location = new System.Drawing.Point(522, 48);
+            this.lblLocnhom.Name = "lblLocnhom";
+            this.lblLocnhom.Size = new System.Drawing.Size(87, 22);
+            this.lblLocnhom.TabIndex = 6;
+            this.lblLocnhom.Text = "Lọc nhóm";
+            // 
+            // lblLocTrangThai
+            // 
+            this.lblLocTrangThai.AutoSize = true;
+            this.lblLocTrangThai.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLocTrangThai.Location = new System.Drawing.Point(793, 48);
+            this.lblLocTrangThai.Name = "lblLocTrangThai";
+            this.lblLocTrangThai.Size = new System.Drawing.Size(89, 22);
+            this.lblLocTrangThai.TabIndex = 7;
+            this.lblLocTrangThai.Text = "Trạng thái";
+            // 
+            // btnXoa
+            // 
+            this.btnXoa.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.btnXoa.Location = new System.Drawing.Point(496, 244);
+            this.btnXoa.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new System.Drawing.Size(78, 40);
+            this.btnXoa.TabIndex = 21;
+            this.btnXoa.Text = "Xóa";
+            this.btnXoa.UseVisualStyleBackColor = false;
             // 
             // FrmQuanLyThietBi
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.SystemColors.Menu;
             this.ClientSize = new System.Drawing.Size(1221, 659);
             this.Controls.Add(this.grpDanhSach);
             this.Controls.Add(this.label1);
@@ -333,10 +435,10 @@
             this.Text = "FrmQuanLyThietBi";
             this.grpThongTin.ResumeLayout(false);
             this.grpThongTin.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhTB)).EndInit();
             this.grpDanhSach.ResumeLayout(false);
             this.grpDanhSach.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgridThietBi)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picAnhTB)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -368,5 +470,13 @@
         private System.Windows.Forms.TextBox txtGiaTB;
         private System.Windows.Forms.Label lblTimkiem;
         private System.Windows.Forms.PictureBox picAnhTB;
+        private System.Windows.Forms.Label lblSoLuong;
+        private System.Windows.Forms.Button btnChonAnh;
+        private System.Windows.Forms.TextBox txtSoLuong;
+        private System.Windows.Forms.ComboBox cboLocTrangThai;
+        private System.Windows.Forms.ComboBox cboLocNhom;
+        private System.Windows.Forms.Label lblLocTrangThai;
+        private System.Windows.Forms.Label lblLocnhom;
+        private System.Windows.Forms.Button btnXoa;
     }
 }
