@@ -30,6 +30,10 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.grpThongTinDon = new System.Windows.Forms.GroupBox();
+            this.lblDen = new System.Windows.Forms.Label();
+            this.txtDenNgay = new System.Windows.Forms.TextBox();
+            this.txtTungay = new System.Windows.Forms.TextBox();
+            this.lblNgayThue = new System.Windows.Forms.Label();
             this.txtNhanVien = new System.Windows.Forms.TextBox();
             this.txtKhachThue = new System.Windows.Forms.TextBox();
             this.dtpNgayBanGiao = new System.Windows.Forms.DateTimePicker();
@@ -45,12 +49,7 @@
             this.btnKiemTra = new System.Windows.Forms.Button();
             this.btnXacNhan = new System.Windows.Forms.Button();
             this.btnHuy = new System.Windows.Forms.Button();
-            this.lblNgayThue = new System.Windows.Forms.Label();
-            this.txtTungay = new System.Windows.Forms.TextBox();
-            this.txtDenNgay = new System.Windows.Forms.TextBox();
             this.btnDong = new System.Windows.Forms.Button();
-            this.colTinhTrang = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.lblDen = new System.Windows.Forms.Label();
             this.grpThongTinDon.SuspendLayout();
             this.grpChiTiet.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgridChiTietBanGiao)).BeginInit();
@@ -89,6 +88,40 @@
             this.grpThongTinDon.TabIndex = 1;
             this.grpThongTinDon.TabStop = false;
             this.grpThongTinDon.Text = "Thông tin đơn đặt thuê";
+            // 
+            // lblDen
+            // 
+            this.lblDen.AutoSize = true;
+            this.lblDen.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDen.Location = new System.Drawing.Point(224, 157);
+            this.lblDen.Name = "lblDen";
+            this.lblDen.Size = new System.Drawing.Size(38, 22);
+            this.lblDen.TabIndex = 11;
+            this.lblDen.Text = "đến";
+            // 
+            // txtDenNgay
+            // 
+            this.txtDenNgay.Location = new System.Drawing.Point(268, 149);
+            this.txtDenNgay.Name = "txtDenNgay";
+            this.txtDenNgay.Size = new System.Drawing.Size(70, 30);
+            this.txtDenNgay.TabIndex = 10;
+            // 
+            // txtTungay
+            // 
+            this.txtTungay.Location = new System.Drawing.Point(152, 149);
+            this.txtTungay.Name = "txtTungay";
+            this.txtTungay.Size = new System.Drawing.Size(61, 30);
+            this.txtTungay.TabIndex = 9;
+            // 
+            // lblNgayThue
+            // 
+            this.lblNgayThue.AutoSize = true;
+            this.lblNgayThue.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNgayThue.Location = new System.Drawing.Point(36, 157);
+            this.lblNgayThue.Name = "lblNgayThue";
+            this.lblNgayThue.Size = new System.Drawing.Size(88, 22);
+            this.lblNgayThue.TabIndex = 8;
+            this.lblNgayThue.Text = "Ngày thuê";
             // 
             // txtNhanVien
             // 
@@ -181,8 +214,6 @@
             this.dgridChiTietBanGiao.AllowUserToAddRows = false;
             this.dgridChiTietBanGiao.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgridChiTietBanGiao.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgridChiTietBanGiao.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colTinhTrang});
             this.dgridChiTietBanGiao.Location = new System.Drawing.Point(6, 39);
             this.dgridChiTietBanGiao.MultiSelect = false;
             this.dgridChiTietBanGiao.Name = "dgridChiTietBanGiao";
@@ -245,30 +276,6 @@
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = false;
             // 
-            // lblNgayThue
-            // 
-            this.lblNgayThue.AutoSize = true;
-            this.lblNgayThue.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNgayThue.Location = new System.Drawing.Point(36, 157);
-            this.lblNgayThue.Name = "lblNgayThue";
-            this.lblNgayThue.Size = new System.Drawing.Size(88, 22);
-            this.lblNgayThue.TabIndex = 8;
-            this.lblNgayThue.Text = "Ngày thuê";
-            // 
-            // txtTungay
-            // 
-            this.txtTungay.Location = new System.Drawing.Point(152, 149);
-            this.txtTungay.Name = "txtTungay";
-            this.txtTungay.Size = new System.Drawing.Size(61, 30);
-            this.txtTungay.TabIndex = 9;
-            // 
-            // txtDenNgay
-            // 
-            this.txtDenNgay.Location = new System.Drawing.Point(268, 149);
-            this.txtDenNgay.Name = "txtDenNgay";
-            this.txtDenNgay.Size = new System.Drawing.Size(70, 30);
-            this.txtDenNgay.TabIndex = 10;
-            // 
             // btnDong
             // 
             this.btnDong.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
@@ -279,23 +286,6 @@
             this.btnDong.TabIndex = 7;
             this.btnDong.Text = "Đóng";
             this.btnDong.UseVisualStyleBackColor = false;
-            // 
-            // colTinhTrang
-            // 
-            this.colTinhTrang.HeaderText = "Tình trạng";
-            this.colTinhTrang.MinimumWidth = 8;
-            this.colTinhTrang.Name = "colTinhTrang";
-            this.colTinhTrang.ReadOnly = true;
-            // 
-            // lblDen
-            // 
-            this.lblDen.AutoSize = true;
-            this.lblDen.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDen.Location = new System.Drawing.Point(224, 157);
-            this.lblDen.Name = "lblDen";
-            this.lblDen.Size = new System.Drawing.Size(38, 22);
-            this.lblDen.TabIndex = 11;
-            this.lblDen.Text = "đến";
             // 
             // FrmBanGiaoThietBi
             // 
@@ -345,7 +335,6 @@
         private System.Windows.Forms.TextBox txtDenNgay;
         private System.Windows.Forms.TextBox txtTungay;
         private System.Windows.Forms.Label lblNgayThue;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTinhTrang;
         private System.Windows.Forms.Button btnDong;
         private System.Windows.Forms.Label lblDen;
     }
