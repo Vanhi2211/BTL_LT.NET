@@ -38,14 +38,14 @@
             this.button1 = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.maskedTextBox2 = new System.Windows.Forms.MaskedTextBox();
             this.maskedTextBox1 = new System.Windows.Forms.MaskedTextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
             this.button12 = new System.Windows.Forms.Button();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -131,6 +131,22 @@
             this.groupBox1.Text = "Thông tin chi tiết ";
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
+            // textBox2
+            // 
+            this.textBox2.Location = new System.Drawing.Point(186, 91);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(69, 26);
+            this.textBox2.TabIndex = 51;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(48, 94);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(132, 20);
+            this.label7.TabIndex = 52;
+            this.label7.Text = "Tổng số lượt thuê";
+            // 
             // comboBox1
             // 
             this.comboBox1.FormattingEnabled = true;
@@ -184,22 +200,6 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Từ ngày:";
             // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(48, 94);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(132, 20);
-            this.label7.TabIndex = 52;
-            this.label7.Text = "Tổng số lượt thuê";
-            // 
-            // textBox2
-            // 
-            this.textBox2.Location = new System.Drawing.Point(186, 91);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(69, 26);
-            this.textBox2.TabIndex = 51;
-            // 
             // button12
             // 
             this.button12.BackColor = System.Drawing.Color.SkyBlue;
@@ -207,7 +207,7 @@
             this.button12.Name = "button12";
             this.button12.Size = new System.Drawing.Size(83, 54);
             this.button12.TabIndex = 44;
-            this.button12.Text = "Thống kê";
+            this.button12.Text = "Lưu";
             this.button12.UseVisualStyleBackColor = false;
             // 
             // chart1
