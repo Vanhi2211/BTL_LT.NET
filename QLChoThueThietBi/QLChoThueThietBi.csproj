@@ -109,6 +109,12 @@
     <Compile Include="FrmNhantrathietbi\FrmNhantrathietbi.Designer.cs">
       <DependentUpon>FrmNhantrathietbi.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmQuanlytaikhoan\FrmQuanlytaikhoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmQuanlytaikhoan\FrmQuanlytaikhoan.Designer.cs">
+      <DependentUpon>FrmQuanlytaikhoan.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmQuanlythietbi\FrmQuanLyThietBi.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -158,6 +164,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmNhantrathietbi\FrmNhantrathietbi.resx">
       <DependentUpon>FrmNhantrathietbi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmQuanlytaikhoan\FrmQuanlytaikhoan.resx">
+      <DependentUpon>FrmQuanlytaikhoan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmQuanlythietbi\FrmQuanLyThietBi.resx">
       <DependentUpon>FrmQuanLyThietBi.cs</DependentUpon>
