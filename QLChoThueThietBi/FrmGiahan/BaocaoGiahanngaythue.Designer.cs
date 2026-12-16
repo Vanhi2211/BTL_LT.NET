@@ -75,6 +75,7 @@
             this.btntimkiem.TabIndex = 59;
             this.btntimkiem.Text = "Tìm kiếm";
             this.btntimkiem.UseVisualStyleBackColor = false;
+            this.btntimkiem.Click += new System.EventHandler(this.btntimkiem_Click);
             // 
             // btndong
             // 
@@ -85,6 +86,7 @@
             this.btndong.TabIndex = 58;
             this.btndong.Text = "Đóng";
             this.btndong.UseVisualStyleBackColor = false;
+            this.btndong.Click += new System.EventHandler(this.btndong_Click);
             // 
             // btnlammoi
             // 
@@ -95,6 +97,7 @@
             this.btnlammoi.TabIndex = 57;
             this.btnlammoi.Text = "Làm mới ";
             this.btnlammoi.UseVisualStyleBackColor = false;
+            this.btnlammoi.Click += new System.EventHandler(this.btnlammoi_Click);
             // 
             // btnkiemtra
             // 
@@ -105,6 +108,7 @@
             this.btnkiemtra.TabIndex = 56;
             this.btnkiemtra.Text = "Kiểm tra lịch trống";
             this.btnkiemtra.UseVisualStyleBackColor = false;
+            this.btnkiemtra.Click += new System.EventHandler(this.btnkiemtra_Click);
             // 
             // btngiahan
             // 
@@ -115,6 +119,7 @@
             this.btngiahan.TabIndex = 55;
             this.btngiahan.Text = "Gia hạn";
             this.btngiahan.UseVisualStyleBackColor = false;
+            this.btngiahan.Click += new System.EventHandler(this.btngiahan_Click);
             // 
             // label6
             // 
@@ -163,6 +168,7 @@
             this.label4.Size = new System.Drawing.Size(62, 20);
             this.label4.TabIndex = 8;
             this.label4.Text = "Mã đơn";
+            this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
             // label3
             // 
