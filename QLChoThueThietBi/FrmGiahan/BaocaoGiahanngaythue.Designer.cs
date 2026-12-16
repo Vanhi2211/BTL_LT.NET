@@ -29,27 +29,27 @@
         private void InitializeComponent()
         {
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button12 = new System.Windows.Forms.Button();
+            this.btntimkiem = new System.Windows.Forms.Button();
+            this.btndong = new System.Windows.Forms.Button();
+            this.btnlammoi = new System.Windows.Forms.Button();
+            this.btnkiemtra = new System.Windows.Forms.Button();
+            this.btngiahan = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
-            this.maskedTextBox2 = new System.Windows.Forms.MaskedTextBox();
+            this.mskngaytrahientai = new System.Windows.Forms.MaskedTextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
+            this.cboMaDon = new System.Windows.Forms.ComboBox();
+            this.txttrangthaidonthue = new System.Windows.Forms.TextBox();
+            this.txttenkhachhang = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.txtphigiahan = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.maskedTextBox1 = new System.Windows.Forms.MaskedTextBox();
+            this.mskngaytramoi = new System.Windows.Forms.MaskedTextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.cboMaDon = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.groupBox2.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -66,55 +66,55 @@
             this.dataGridView2.TabIndex = 60;
             this.dataGridView2.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellContentClick);
             // 
-            // button5
+            // btntimkiem
             // 
-            this.button5.BackColor = System.Drawing.Color.SkyBlue;
-            this.button5.Location = new System.Drawing.Point(748, 678);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(83, 54);
-            this.button5.TabIndex = 59;
-            this.button5.Text = "Tìm kiếm";
-            this.button5.UseVisualStyleBackColor = false;
+            this.btntimkiem.BackColor = System.Drawing.Color.SkyBlue;
+            this.btntimkiem.Location = new System.Drawing.Point(748, 678);
+            this.btntimkiem.Name = "btntimkiem";
+            this.btntimkiem.Size = new System.Drawing.Size(83, 54);
+            this.btntimkiem.TabIndex = 59;
+            this.btntimkiem.Text = "Tìm kiếm";
+            this.btntimkiem.UseVisualStyleBackColor = false;
             // 
-            // button4
+            // btndong
             // 
-            this.button4.BackColor = System.Drawing.Color.SkyBlue;
-            this.button4.Location = new System.Drawing.Point(941, 678);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(83, 54);
-            this.button4.TabIndex = 58;
-            this.button4.Text = "Đóng";
-            this.button4.UseVisualStyleBackColor = false;
+            this.btndong.BackColor = System.Drawing.Color.SkyBlue;
+            this.btndong.Location = new System.Drawing.Point(941, 678);
+            this.btndong.Name = "btndong";
+            this.btndong.Size = new System.Drawing.Size(83, 54);
+            this.btndong.TabIndex = 58;
+            this.btndong.Text = "Đóng";
+            this.btndong.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btnlammoi
             // 
-            this.button3.BackColor = System.Drawing.Color.SkyBlue;
-            this.button3.Location = new System.Drawing.Point(546, 678);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(83, 54);
-            this.button3.TabIndex = 57;
-            this.button3.Text = "Làm mới ";
-            this.button3.UseVisualStyleBackColor = false;
+            this.btnlammoi.BackColor = System.Drawing.Color.SkyBlue;
+            this.btnlammoi.Location = new System.Drawing.Point(546, 678);
+            this.btnlammoi.Name = "btnlammoi";
+            this.btnlammoi.Size = new System.Drawing.Size(83, 54);
+            this.btnlammoi.TabIndex = 57;
+            this.btnlammoi.Text = "Làm mới ";
+            this.btnlammoi.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // btnkiemtra
             // 
-            this.button1.BackColor = System.Drawing.Color.SkyBlue;
-            this.button1.Location = new System.Drawing.Point(350, 678);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(83, 54);
-            this.button1.TabIndex = 56;
-            this.button1.Text = "Kiểm tra lịch trống";
-            this.button1.UseVisualStyleBackColor = false;
+            this.btnkiemtra.BackColor = System.Drawing.Color.SkyBlue;
+            this.btnkiemtra.Location = new System.Drawing.Point(350, 678);
+            this.btnkiemtra.Name = "btnkiemtra";
+            this.btnkiemtra.Size = new System.Drawing.Size(83, 54);
+            this.btnkiemtra.TabIndex = 56;
+            this.btnkiemtra.Text = "Kiểm tra lịch trống";
+            this.btnkiemtra.UseVisualStyleBackColor = false;
             // 
-            // button12
+            // btngiahan
             // 
-            this.button12.BackColor = System.Drawing.Color.SkyBlue;
-            this.button12.Location = new System.Drawing.Point(150, 678);
-            this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(83, 54);
-            this.button12.TabIndex = 55;
-            this.button12.Text = "Gia hạn";
-            this.button12.UseVisualStyleBackColor = false;
+            this.btngiahan.BackColor = System.Drawing.Color.SkyBlue;
+            this.btngiahan.Location = new System.Drawing.Point(150, 678);
+            this.btngiahan.Name = "btngiahan";
+            this.btngiahan.Size = new System.Drawing.Size(83, 54);
+            this.btngiahan.TabIndex = 55;
+            this.btngiahan.Text = "Gia hạn";
+            this.btngiahan.UseVisualStyleBackColor = false;
             // 
             // label6
             // 
@@ -126,14 +126,14 @@
             this.label6.Text = "Danh sách thiết bị đang thuê";
             this.label6.Click += new System.EventHandler(this.label6_Click);
             // 
-            // maskedTextBox2
+            // mskngaytrahientai
             // 
-            this.maskedTextBox2.Location = new System.Drawing.Point(554, 37);
-            this.maskedTextBox2.Mask = "00/00/0000";
-            this.maskedTextBox2.Name = "maskedTextBox2";
-            this.maskedTextBox2.Size = new System.Drawing.Size(146, 26);
-            this.maskedTextBox2.TabIndex = 11;
-            this.maskedTextBox2.ValidatingType = typeof(System.DateTime);
+            this.mskngaytrahientai.Location = new System.Drawing.Point(554, 37);
+            this.mskngaytrahientai.Mask = "00/00/0000";
+            this.mskngaytrahientai.Name = "mskngaytrahientai";
+            this.mskngaytrahientai.Size = new System.Drawing.Size(146, 26);
+            this.mskngaytrahientai.TabIndex = 11;
+            this.mskngaytrahientai.ValidatingType = typeof(System.DateTime);
             // 
             // label8
             // 
@@ -176,9 +176,9 @@
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.cboMaDon);
-            this.groupBox2.Controls.Add(this.maskedTextBox2);
-            this.groupBox2.Controls.Add(this.textBox5);
-            this.groupBox2.Controls.Add(this.textBox4);
+            this.groupBox2.Controls.Add(this.mskngaytrahientai);
+            this.groupBox2.Controls.Add(this.txttrangthaidonthue);
+            this.groupBox2.Controls.Add(this.txttenkhachhang);
             this.groupBox2.Controls.Add(this.label9);
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.label4);
@@ -190,19 +190,29 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Thông tin đơn gia hạn";
             // 
-            // textBox5
+            // cboMaDon
             // 
-            this.textBox5.Location = new System.Drawing.Point(554, 78);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(150, 26);
-            this.textBox5.TabIndex = 13;
+            this.cboMaDon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMaDon.FormattingEnabled = true;
+            this.cboMaDon.Location = new System.Drawing.Point(155, 35);
+            this.cboMaDon.Name = "cboMaDon";
+            this.cboMaDon.Size = new System.Drawing.Size(135, 28);
+            this.cboMaDon.TabIndex = 61;
+            this.cboMaDon.SelectedIndexChanged += new System.EventHandler(this.cboMaDon_SelectedIndexChanged);
             // 
-            // textBox4
+            // txttrangthaidonthue
             // 
-            this.textBox4.Location = new System.Drawing.Point(155, 78);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(135, 26);
-            this.textBox4.TabIndex = 12;
+            this.txttrangthaidonthue.Location = new System.Drawing.Point(554, 78);
+            this.txttrangthaidonthue.Name = "txttrangthaidonthue";
+            this.txttrangthaidonthue.Size = new System.Drawing.Size(150, 26);
+            this.txttrangthaidonthue.TabIndex = 13;
+            // 
+            // txttenkhachhang
+            // 
+            this.txttenkhachhang.Location = new System.Drawing.Point(155, 78);
+            this.txttenkhachhang.Name = "txttenkhachhang";
+            this.txttenkhachhang.Size = new System.Drawing.Size(135, 26);
+            this.txttenkhachhang.TabIndex = 12;
             // 
             // label9
             // 
@@ -213,13 +223,13 @@
             this.label9.TabIndex = 10;
             this.label9.Text = "Trạng thái đơn ngày thuê";
             // 
-            // textBox2
+            // txtphigiahan
             // 
-            this.textBox2.Location = new System.Drawing.Point(189, 91);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(131, 26);
-            this.textBox2.TabIndex = 4;
-            this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
+            this.txtphigiahan.Location = new System.Drawing.Point(189, 91);
+            this.txtphigiahan.Name = "txtphigiahan";
+            this.txtphigiahan.Size = new System.Drawing.Size(131, 26);
+            this.txtphigiahan.TabIndex = 4;
+            this.txtphigiahan.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
             // 
             // label1
             // 
@@ -240,38 +250,28 @@
             this.label2.Text = "Phí gia hạn tổng tiền";
             this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
-            // maskedTextBox1
+            // mskngaytramoi
             // 
-            this.maskedTextBox1.Location = new System.Drawing.Point(189, 45);
-            this.maskedTextBox1.Mask = "00/00/0000";
-            this.maskedTextBox1.Name = "maskedTextBox1";
-            this.maskedTextBox1.Size = new System.Drawing.Size(131, 26);
-            this.maskedTextBox1.TabIndex = 10;
-            this.maskedTextBox1.ValidatingType = typeof(System.DateTime);
-            this.maskedTextBox1.MaskInputRejected += new System.Windows.Forms.MaskInputRejectedEventHandler(this.maskedTextBox1_MaskInputRejected);
+            this.mskngaytramoi.Location = new System.Drawing.Point(189, 45);
+            this.mskngaytramoi.Mask = "00/00/0000";
+            this.mskngaytramoi.Name = "mskngaytramoi";
+            this.mskngaytramoi.Size = new System.Drawing.Size(131, 26);
+            this.mskngaytramoi.TabIndex = 10;
+            this.mskngaytramoi.ValidatingType = typeof(System.DateTime);
+            this.mskngaytramoi.MaskInputRejected += new System.Windows.Forms.MaskInputRejectedEventHandler(this.maskedTextBox1_MaskInputRejected);
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.maskedTextBox1);
+            this.groupBox1.Controls.Add(this.mskngaytramoi);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label1);
-            this.groupBox1.Controls.Add(this.textBox2);
+            this.groupBox1.Controls.Add(this.txtphigiahan);
             this.groupBox1.Location = new System.Drawing.Point(143, 492);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(881, 149);
             this.groupBox1.TabIndex = 52;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thiết lập gia hạn";
-            // 
-            // cboMaDon
-            // 
-            this.cboMaDon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboMaDon.FormattingEnabled = true;
-            this.cboMaDon.Location = new System.Drawing.Point(155, 35);
-            this.cboMaDon.Name = "cboMaDon";
-            this.cboMaDon.Size = new System.Drawing.Size(135, 28);
-            this.cboMaDon.TabIndex = 61;
-            this.cboMaDon.SelectedIndexChanged += new System.EventHandler(this.cboMaDon_SelectedIndexChanged);
             // 
             // BaocaoGiahanngaythue
             // 
@@ -280,11 +280,11 @@
             this.ClientSize = new System.Drawing.Size(1167, 793);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.dataGridView2);
-            this.Controls.Add(this.button5);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.button12);
+            this.Controls.Add(this.btntimkiem);
+            this.Controls.Add(this.btndong);
+            this.Controls.Add(this.btnlammoi);
+            this.Controls.Add(this.btnkiemtra);
+            this.Controls.Add(this.btngiahan);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.label8);
@@ -304,25 +304,25 @@
         #endregion
 
         private System.Windows.Forms.DataGridView dataGridView2;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button12;
+        private System.Windows.Forms.Button btntimkiem;
+        private System.Windows.Forms.Button btndong;
+        private System.Windows.Forms.Button btnlammoi;
+        private System.Windows.Forms.Button btnkiemtra;
+        private System.Windows.Forms.Button btngiahan;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.MaskedTextBox maskedTextBox2;
+        private System.Windows.Forms.MaskedTextBox mskngaytrahientai;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.TextBox txttenkhachhang;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox txttrangthaidonthue;
+        private System.Windows.Forms.TextBox txtphigiahan;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.MaskedTextBox maskedTextBox1;
+        private System.Windows.Forms.MaskedTextBox mskngaytramoi;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.ComboBox cboMaDon;
     }

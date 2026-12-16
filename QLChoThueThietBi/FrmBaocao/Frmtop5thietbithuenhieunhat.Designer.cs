@@ -33,24 +33,24 @@
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.label8 = new System.Windows.Forms.Label();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btndong = new System.Windows.Forms.Button();
+            this.btnlammoi = new System.Windows.Forms.Button();
+            this.btninra = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.txttongsoluotthue = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.maskedTextBox2 = new System.Windows.Forms.MaskedTextBox();
-            this.maskedTextBox1 = new System.Windows.Forms.MaskedTextBox();
+            this.cboloaithietbi = new System.Windows.Forms.ComboBox();
+            this.mskdenngay = new System.Windows.Forms.MaskedTextBox();
+            this.msktungay = new System.Windows.Forms.MaskedTextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.button12 = new System.Windows.Forms.Button();
-            this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.btnluu = new System.Windows.Forms.Button();
+            this.charttop5 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.charttop5)).BeginInit();
             this.SuspendLayout();
             // 
             // dataGridView1
@@ -74,35 +74,35 @@
             this.label8.TabIndex = 49;
             this.label8.Text = "TOP 5 THIẾT BỊ CHO THUÊ NHIỀU NHẤT";
             // 
-            // button4
+            // btndong
             // 
-            this.button4.BackColor = System.Drawing.Color.SkyBlue;
-            this.button4.Location = new System.Drawing.Point(795, 737);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(83, 54);
-            this.button4.TabIndex = 47;
-            this.button4.Text = "Đóng";
-            this.button4.UseVisualStyleBackColor = false;
+            this.btndong.BackColor = System.Drawing.Color.SkyBlue;
+            this.btndong.Location = new System.Drawing.Point(795, 737);
+            this.btndong.Name = "btndong";
+            this.btndong.Size = new System.Drawing.Size(83, 54);
+            this.btndong.TabIndex = 47;
+            this.btndong.Text = "Đóng";
+            this.btndong.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btnlammoi
             // 
-            this.button3.BackColor = System.Drawing.Color.SkyBlue;
-            this.button3.Location = new System.Drawing.Point(605, 737);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(83, 54);
-            this.button3.TabIndex = 46;
-            this.button3.Text = "Làm mới ";
-            this.button3.UseVisualStyleBackColor = false;
+            this.btnlammoi.BackColor = System.Drawing.Color.SkyBlue;
+            this.btnlammoi.Location = new System.Drawing.Point(605, 737);
+            this.btnlammoi.Name = "btnlammoi";
+            this.btnlammoi.Size = new System.Drawing.Size(83, 54);
+            this.btnlammoi.TabIndex = 46;
+            this.btnlammoi.Text = "Làm mới ";
+            this.btnlammoi.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // btninra
             // 
-            this.button1.BackColor = System.Drawing.Color.SkyBlue;
-            this.button1.Location = new System.Drawing.Point(403, 737);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(83, 54);
-            this.button1.TabIndex = 45;
-            this.button1.Text = "In ra";
-            this.button1.UseVisualStyleBackColor = false;
+            this.btninra.BackColor = System.Drawing.Color.SkyBlue;
+            this.btninra.Location = new System.Drawing.Point(403, 737);
+            this.btninra.Name = "btninra";
+            this.btninra.Size = new System.Drawing.Size(83, 54);
+            this.btninra.TabIndex = 45;
+            this.btninra.Text = "In ra";
+            this.btninra.UseVisualStyleBackColor = false;
             // 
             // label6
             // 
@@ -115,11 +115,11 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.textBox2);
+            this.groupBox1.Controls.Add(this.txttongsoluotthue);
             this.groupBox1.Controls.Add(this.label7);
-            this.groupBox1.Controls.Add(this.comboBox1);
-            this.groupBox1.Controls.Add(this.maskedTextBox2);
-            this.groupBox1.Controls.Add(this.maskedTextBox1);
+            this.groupBox1.Controls.Add(this.cboloaithietbi);
+            this.groupBox1.Controls.Add(this.mskdenngay);
+            this.groupBox1.Controls.Add(this.msktungay);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label1);
@@ -131,12 +131,12 @@
             this.groupBox1.Text = "Thông tin chi tiết ";
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
-            // textBox2
+            // txttongsoluotthue
             // 
-            this.textBox2.Location = new System.Drawing.Point(186, 91);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(69, 26);
-            this.textBox2.TabIndex = 51;
+            this.txttongsoluotthue.Location = new System.Drawing.Point(186, 91);
+            this.txttongsoluotthue.Name = "txttongsoluotthue";
+            this.txttongsoluotthue.Size = new System.Drawing.Size(69, 26);
+            this.txttongsoluotthue.TabIndex = 51;
             // 
             // label7
             // 
@@ -147,31 +147,31 @@
             this.label7.TabIndex = 52;
             this.label7.Text = "Tổng số lượt thuê";
             // 
-            // comboBox1
+            // cboloaithietbi
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(696, 47);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(131, 28);
-            this.comboBox1.TabIndex = 7;
+            this.cboloaithietbi.FormattingEnabled = true;
+            this.cboloaithietbi.Location = new System.Drawing.Point(696, 47);
+            this.cboloaithietbi.Name = "cboloaithietbi";
+            this.cboloaithietbi.Size = new System.Drawing.Size(131, 28);
+            this.cboloaithietbi.TabIndex = 7;
             // 
-            // maskedTextBox2
+            // mskdenngay
             // 
-            this.maskedTextBox2.Location = new System.Drawing.Point(417, 44);
-            this.maskedTextBox2.Mask = "00/00/0000";
-            this.maskedTextBox2.Name = "maskedTextBox2";
-            this.maskedTextBox2.Size = new System.Drawing.Size(131, 26);
-            this.maskedTextBox2.TabIndex = 6;
-            this.maskedTextBox2.ValidatingType = typeof(System.DateTime);
+            this.mskdenngay.Location = new System.Drawing.Point(417, 44);
+            this.mskdenngay.Mask = "00/00/0000";
+            this.mskdenngay.Name = "mskdenngay";
+            this.mskdenngay.Size = new System.Drawing.Size(131, 26);
+            this.mskdenngay.TabIndex = 6;
+            this.mskdenngay.ValidatingType = typeof(System.DateTime);
             // 
-            // maskedTextBox1
+            // msktungay
             // 
-            this.maskedTextBox1.Location = new System.Drawing.Point(156, 41);
-            this.maskedTextBox1.Mask = "00/00/0000";
-            this.maskedTextBox1.Name = "maskedTextBox1";
-            this.maskedTextBox1.Size = new System.Drawing.Size(131, 26);
-            this.maskedTextBox1.TabIndex = 5;
-            this.maskedTextBox1.ValidatingType = typeof(System.DateTime);
+            this.msktungay.Location = new System.Drawing.Point(156, 41);
+            this.msktungay.Mask = "00/00/0000";
+            this.msktungay.Name = "msktungay";
+            this.msktungay.Size = new System.Drawing.Size(131, 26);
+            this.msktungay.TabIndex = 5;
+            this.msktungay.ValidatingType = typeof(System.DateTime);
             // 
             // label3
             // 
@@ -200,44 +200,44 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Từ ngày:";
             // 
-            // button12
+            // btnluu
             // 
-            this.button12.BackColor = System.Drawing.Color.SkyBlue;
-            this.button12.Location = new System.Drawing.Point(212, 737);
-            this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(83, 54);
-            this.button12.TabIndex = 44;
-            this.button12.Text = "Lưu";
-            this.button12.UseVisualStyleBackColor = false;
+            this.btnluu.BackColor = System.Drawing.Color.SkyBlue;
+            this.btnluu.Location = new System.Drawing.Point(212, 737);
+            this.btnluu.Name = "btnluu";
+            this.btnluu.Size = new System.Drawing.Size(83, 54);
+            this.btnluu.TabIndex = 44;
+            this.btnluu.Text = "Lưu";
+            this.btnluu.UseVisualStyleBackColor = false;
             // 
-            // chart1
+            // charttop5
             // 
             chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
+            this.charttop5.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
-            this.chart1.Location = new System.Drawing.Point(144, 456);
-            this.chart1.Name = "chart1";
+            this.charttop5.Legends.Add(legend1);
+            this.charttop5.Location = new System.Drawing.Point(144, 456);
+            this.charttop5.Name = "charttop5";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
             series1.Name = "Series1";
-            this.chart1.Series.Add(series1);
-            this.chart1.Size = new System.Drawing.Size(885, 256);
-            this.chart1.TabIndex = 51;
-            this.chart1.Text = "chart1";
+            this.charttop5.Series.Add(series1);
+            this.charttop5.Size = new System.Drawing.Size(885, 256);
+            this.charttop5.TabIndex = 51;
+            this.charttop5.Text = "chart1";
             // 
             // Frmtop5thietbithuenhieunhat
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1169, 812);
-            this.Controls.Add(this.chart1);
+            this.Controls.Add(this.charttop5);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.label8);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.button12);
+            this.Controls.Add(this.btndong);
+            this.Controls.Add(this.btnlammoi);
+            this.Controls.Add(this.btninra);
+            this.Controls.Add(this.btnluu);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.groupBox1);
             this.Name = "Frmtop5thietbithuenhieunhat";
@@ -245,7 +245,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.charttop5)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -255,20 +255,20 @@
 
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btndong;
+        private System.Windows.Forms.Button btnlammoi;
+        private System.Windows.Forms.Button btninra;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.MaskedTextBox maskedTextBox2;
-        private System.Windows.Forms.MaskedTextBox maskedTextBox1;
+        private System.Windows.Forms.ComboBox cboloaithietbi;
+        private System.Windows.Forms.MaskedTextBox mskdenngay;
+        private System.Windows.Forms.MaskedTextBox msktungay;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Button button12;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
+        private System.Windows.Forms.TextBox txttongsoluotthue;
+        private System.Windows.Forms.Button btnluu;
+        private System.Windows.Forms.DataVisualization.Charting.Chart charttop5;
     }
 }
