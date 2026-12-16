@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.label6 = new System.Windows.Forms.Label();
             this.cbotrangthai = new System.Windows.Forms.ComboBox();
             this.label10 = new System.Windows.Forms.Label();
@@ -142,6 +142,7 @@
             this.btnluu.TabIndex = 63;
             this.btnluu.Text = "Lưu";
             this.btnluu.UseVisualStyleBackColor = false;
+            this.btnluu.Click += new System.EventHandler(this.btnluu_Click);
             // 
             // btndong
             // 
@@ -152,6 +153,7 @@
             this.btndong.TabIndex = 62;
             this.btndong.Text = "Đóng";
             this.btndong.UseVisualStyleBackColor = false;
+            this.btndong.Click += new System.EventHandler(this.btndong_Click);
             // 
             // btnlammoi
             // 
@@ -162,6 +164,7 @@
             this.btnlammoi.TabIndex = 61;
             this.btnlammoi.Text = "Làm mới ";
             this.btnlammoi.UseVisualStyleBackColor = false;
+            this.btnlammoi.Click += new System.EventHandler(this.btnlammoi_Click);
             // 
             // btninra
             // 
@@ -172,20 +175,21 @@
             this.btninra.TabIndex = 60;
             this.btninra.Text = "In ra";
             this.btninra.UseVisualStyleBackColor = false;
+            this.btninra.Click += new System.EventHandler(this.btninra_Click);
             // 
             // charthopdong
             // 
-            chartArea1.Name = "ChartArea1";
-            this.charthopdong.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.charthopdong.Legends.Add(legend1);
+            chartArea2.Name = "ChartArea1";
+            this.charthopdong.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.charthopdong.Legends.Add(legend2);
             this.charthopdong.Location = new System.Drawing.Point(133, 398);
             this.charthopdong.Name = "charthopdong";
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Pie;
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            this.charthopdong.Series.Add(series1);
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Pie;
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            this.charthopdong.Series.Add(series2);
             this.charthopdong.Size = new System.Drawing.Size(782, 330);
             this.charthopdong.TabIndex = 72;
             this.charthopdong.Text = "chart1";
@@ -194,7 +198,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1183, 809);
+            this.ClientSize = new System.Drawing.Size(1132, 751);
             this.Controls.Add(this.charthopdong);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.cbotrangthai);

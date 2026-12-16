@@ -67,6 +67,11 @@ namespace QLChoThueThietBi
         {
             CenterMenu();
         }
+
+        private void tàiKhoảnToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
     

@@ -1,4 +1,6 @@
-﻿namespace QLChoThueThietBi.FrmBaocao
+﻿using System;
+
+namespace QLChoThueThietBi.FrmBaocao
 {
     partial class FrmBaocaothuechuatra
     {
@@ -61,7 +63,7 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(126, 243);
+            this.dataGridView1.Location = new System.Drawing.Point(121, 204);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
@@ -78,47 +80,51 @@
             this.label8.Size = new System.Drawing.Size(655, 48);
             this.label8.TabIndex = 49;
             this.label8.Text = "DANH SÁCH THUÊ THIẾT BỊ TRỄ HẠN";
-            this.label8.Click += new System.EventHandler(this.label8_Click);
+           // this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // btnluu
             // 
             this.btnluu.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnluu.Location = new System.Drawing.Point(607, 734);
+            this.btnluu.Location = new System.Drawing.Point(607, 677);
             this.btnluu.Name = "btnluu";
             this.btnluu.Size = new System.Drawing.Size(83, 54);
             this.btnluu.TabIndex = 48;
             this.btnluu.Text = "Lưu";
             this.btnluu.UseVisualStyleBackColor = false;
+            //this.btnluu.Click += new System.EventHandler(this.btnluu_Click);
             // 
             // btndong
             // 
             this.btndong.BackColor = System.Drawing.Color.SkyBlue;
-            this.btndong.Location = new System.Drawing.Point(788, 734);
+            this.btndong.Location = new System.Drawing.Point(780, 677);
             this.btndong.Name = "btndong";
             this.btndong.Size = new System.Drawing.Size(83, 54);
             this.btndong.TabIndex = 47;
             this.btndong.Text = "Đóng";
             this.btndong.UseVisualStyleBackColor = false;
+           // this.btndong.Click += new System.EventHandler(this.btndong_Click);
             // 
             // btnlammoi
             // 
             this.btnlammoi.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnlammoi.Location = new System.Drawing.Point(260, 734);
+            this.btnlammoi.Location = new System.Drawing.Point(260, 677);
             this.btnlammoi.Name = "btnlammoi";
             this.btnlammoi.Size = new System.Drawing.Size(83, 54);
             this.btnlammoi.TabIndex = 46;
             this.btnlammoi.Text = "Làm mới ";
             this.btnlammoi.UseVisualStyleBackColor = false;
+          //  this.btnlammoi.Click += new System.EventHandler(this.btnlammoi_Click);
             // 
             // btninra
             // 
             this.btninra.BackColor = System.Drawing.Color.SkyBlue;
-            this.btninra.Location = new System.Drawing.Point(432, 734);
+            this.btninra.Location = new System.Drawing.Point(432, 677);
             this.btninra.Name = "btninra";
             this.btninra.Size = new System.Drawing.Size(83, 54);
             this.btninra.TabIndex = 45;
             this.btninra.Text = "In ra";
             this.btninra.UseVisualStyleBackColor = false;
+          //  this.btninra.Click += new System.EventHandler(this.btninra_Click);
             // 
             // mskdenngay
             // 
@@ -181,7 +187,7 @@
             this.label3.Size = new System.Drawing.Size(165, 20);
             this.label3.TabIndex = 2;
             this.label3.Text = "Tổng tiền phạt trễ hạn";
-            this.label3.Click += new System.EventHandler(this.label3_Click);
+          //  this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // groupBox1
             // 
@@ -191,13 +197,13 @@
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label11);
             this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Location = new System.Drawing.Point(126, 478);
+            this.groupBox1.Location = new System.Drawing.Point(126, 419);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(389, 226);
             this.groupBox1.TabIndex = 41;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "THÔNG TIN CHI TIẾT";
-            this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
+           // this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
             // tongtienphattrehan
             // 
@@ -212,7 +218,7 @@
             this.txttongthoigiantre.Name = "txttongthoigiantre";
             this.txttongthoigiantre.Size = new System.Drawing.Size(135, 26);
             this.txttongthoigiantre.TabIndex = 20;
-            this.txttongthoigiantre.TextChanged += new System.EventHandler(this.textBox4_TextChanged);
+           // this.txttongthoigiantre.TextChanged += new System.EventHandler(this.textBox4_TextChanged);
             // 
             // txttongsodontrehan
             // 
@@ -220,7 +226,7 @@
             this.txttongsodontrehan.Name = "txttongsodontrehan";
             this.txttongsodontrehan.Size = new System.Drawing.Size(135, 26);
             this.txttongsodontrehan.TabIndex = 19;
-            this.txttongsodontrehan.TextChanged += new System.EventHandler(this.textBox3_TextChanged);
+          //  this.txttongsodontrehan.TextChanged += new System.EventHandler(this.textBox3_TextChanged);
             // 
             // label2
             // 
@@ -243,7 +249,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(122, 211);
+            this.label6.Location = new System.Drawing.Point(122, 181);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(308, 20);
             this.label6.TabIndex = 22;
@@ -255,7 +261,7 @@
             this.chart1.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             this.chart1.Legends.Add(legend1);
-            this.chart1.Location = new System.Drawing.Point(540, 488);
+            this.chart1.Location = new System.Drawing.Point(540, 429);
             this.chart1.Name = "chart1";
             series1.ChartArea = "ChartArea1";
             series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Point;
@@ -269,7 +275,7 @@
             this.chart1.Size = new System.Drawing.Size(502, 216);
             this.chart1.TabIndex = 57;
             this.chart1.Text = "chart1";
-            this.chart1.Click += new System.EventHandler(this.chart1_Click);
+         //   this.chart1.Click += new System.EventHandler(this.chart1_Click);
             // 
             // FrmBaocaothuechuatra
             // 
@@ -277,7 +283,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1172, 800);
+            this.ClientSize = new System.Drawing.Size(1143, 739);
             this.Controls.Add(this.chart1);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.cbokhachhang);
@@ -304,6 +310,7 @@
 
         }
 
+       
         #endregion
 
         private System.Windows.Forms.DataGridView dataGridView1;
