@@ -17,7 +17,7 @@ namespace QLChoThueThietBi
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new BaocaoGiahanngaythue());
+            Application.Run(new QLChoThueThietBi.FrmBaocao.FrmBaocaodoanhthu());
         }
     }
 }

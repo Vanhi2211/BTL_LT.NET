@@ -1,4 +1,6 @@
-﻿namespace QLChoThueThietBi.FrmBaocao
+﻿using System;
+
+namespace QLChoThueThietBi.FrmBaocao
 {
     partial class FrmBaocaodoanhthu
     {
@@ -85,7 +87,6 @@
             this.txttongsodonphatsinhdt.Name = "txttongsodonphatsinhdt";
             this.txttongsodonphatsinhdt.Size = new System.Drawing.Size(70, 26);
             this.txttongsodonphatsinhdt.TabIndex = 21;
-            this.txttongsodonphatsinhdt.TextChanged += new System.EventHandler(this.textBox3_TextChanged);
             // 
             // label4
             // 
@@ -155,6 +156,7 @@
             this.label2.Size = new System.Drawing.Size(81, 20);
             this.label2.TabIndex = 1;
             this.label2.Text = "Đến ngày:";
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // label7
             // 
@@ -199,6 +201,7 @@
             this.btnthongke.TabIndex = 32;
             this.btnthongke.Text = "Thống kê";
             this.btnthongke.UseVisualStyleBackColor = false;
+            this.btnthongke.Click += new System.EventHandler(this.btnthongke_Click);
             // 
             // btninra
             // 
@@ -209,6 +212,7 @@
             this.btninra.TabIndex = 33;
             this.btninra.Text = "In ra";
             this.btninra.UseVisualStyleBackColor = false;
+            this.btninra.Click += new System.EventHandler(this.btninra_Click);
             // 
             // btnlammoi
             // 
@@ -219,6 +223,7 @@
             this.btnlammoi.TabIndex = 35;
             this.btnlammoi.Text = "Làm mới ";
             this.btnlammoi.UseVisualStyleBackColor = false;
+            this.btnlammoi.Click += new System.EventHandler(this.btnlammoi_Click);
             // 
             // btndong
             // 
@@ -229,6 +234,7 @@
             this.btndong.TabIndex = 36;
             this.btndong.Text = "Đóng";
             this.btndong.UseVisualStyleBackColor = false;
+            this.btndong.Click += new System.EventHandler(this.btndong_Click);
             // 
             // btnluu
             // 
@@ -239,6 +245,7 @@
             this.btnluu.TabIndex = 37;
             this.btnluu.Text = "Lưu";
             this.btnluu.UseVisualStyleBackColor = false;
+            this.btnluu.Click += new System.EventHandler(this.btnluu_Click);
             // 
             // label8
             // 
@@ -302,6 +309,16 @@
             this.ResumeLayout(false);
             this.PerformLayout();
 
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
         }
 
         #endregion
