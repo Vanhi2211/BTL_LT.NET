@@ -19,7 +19,7 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
 
         private void FrmQuanLyKhachHang_Load(object sender, EventArgs e)
         {
-            cboLoctrangthai.SelectedIndex = 0; // Mặc định chọn "Tất cả"
+            //cboLoctrangthai.SelectedIndex = 0; // Mặc định chọn "Tất cả"
          
         }
 
