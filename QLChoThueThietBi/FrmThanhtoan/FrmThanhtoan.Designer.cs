@@ -34,7 +34,7 @@
             this.lblTiencockhautru = new System.Windows.Forms.Label();
             this.lblTongtiengoc = new System.Windows.Forms.Label();
             this.btnDong = new System.Windows.Forms.Button();
-            this.btnInhoahon = new System.Windows.Forms.Button();
+            this.btnInhoadon = new System.Windows.Forms.Button();
             this.btnThanhtoan = new System.Windows.Forms.Button();
             this.btnThem = new System.Windows.Forms.Button();
             this.txtSotiencanthanhtoan = new System.Windows.Forms.TextBox();
@@ -82,6 +82,7 @@
             this.btnXoa.TabIndex = 25;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = false;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // lblTrangthai
             // 
@@ -134,18 +135,20 @@
             this.btnDong.TabIndex = 26;
             this.btnDong.Text = "Đóng";
             this.btnDong.UseVisualStyleBackColor = false;
+            this.btnDong.Click += new System.EventHandler(this.btnDong_Click);
             // 
-            // btnInhoahon
+            // btnInhoadon
             // 
-            this.btnInhoahon.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnInhoahon.ForeColor = System.Drawing.Color.Black;
-            this.btnInhoahon.Location = new System.Drawing.Point(573, 703);
-            this.btnInhoahon.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.btnInhoahon.Name = "btnInhoahon";
-            this.btnInhoahon.Size = new System.Drawing.Size(136, 51);
-            this.btnInhoahon.TabIndex = 24;
-            this.btnInhoahon.Text = "In hóa đơn";
-            this.btnInhoahon.UseVisualStyleBackColor = false;
+            this.btnInhoadon.BackColor = System.Drawing.Color.SkyBlue;
+            this.btnInhoadon.ForeColor = System.Drawing.Color.Black;
+            this.btnInhoadon.Location = new System.Drawing.Point(573, 703);
+            this.btnInhoadon.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.btnInhoadon.Name = "btnInhoadon";
+            this.btnInhoadon.Size = new System.Drawing.Size(136, 51);
+            this.btnInhoadon.TabIndex = 24;
+            this.btnInhoadon.Text = "In hóa đơn";
+            this.btnInhoadon.UseVisualStyleBackColor = false;
+            this.btnInhoadon.Click += new System.EventHandler(this.btnInhoadon_Click);
             // 
             // btnThanhtoan
             // 
@@ -158,6 +161,7 @@
             this.btnThanhtoan.TabIndex = 23;
             this.btnThanhtoan.Text = "Thanh toán";
             this.btnThanhtoan.UseVisualStyleBackColor = false;
+            this.btnThanhtoan.Click += new System.EventHandler(this.btnThanhtoan_Click);
             // 
             // btnThem
             // 
@@ -170,6 +174,7 @@
             this.btnThem.TabIndex = 22;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = false;
+            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
             // txtSotiencanthanhtoan
             // 
@@ -192,13 +197,14 @@
             // datagridviewChitiettienthuethietbi
             // 
             this.datagridviewChitiettienthuethietbi.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.datagridviewChitiettienthuethietbi.Location = new System.Drawing.Point(46, 508);
+            this.datagridviewChitiettienthuethietbi.Location = new System.Drawing.Point(58, 508);
             this.datagridviewChitiettienthuethietbi.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.datagridviewChitiettienthuethietbi.Name = "datagridviewChitiettienthuethietbi";
             this.datagridviewChitiettienthuethietbi.RowHeadersWidth = 62;
             this.datagridviewChitiettienthuethietbi.RowTemplate.Height = 28;
-            this.datagridviewChitiettienthuethietbi.Size = new System.Drawing.Size(936, 142);
+            this.datagridviewChitiettienthuethietbi.Size = new System.Drawing.Size(924, 142);
             this.datagridviewChitiettienthuethietbi.TabIndex = 19;
+            this.datagridviewChitiettienthuethietbi.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.datagridviewChitiettienthuethietbi_CellClick);
             // 
             // lblChitiettienthuethietbi
             // 
@@ -276,6 +282,7 @@
             this.cbMabienbantra.Name = "cbMabienbantra";
             this.cbMabienbantra.Size = new System.Drawing.Size(191, 29);
             this.cbMabienbantra.TabIndex = 12;
+            this.cbMabienbantra.SelectionChangeCommitted += new System.EventHandler(this.cbMabienbantra_SelectionChangeCommitted);
             // 
             // lblMabienbantra
             // 
@@ -474,6 +481,7 @@
             this.btnSua.TabIndex = 27;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnLammoi
             // 
@@ -486,17 +494,18 @@
             this.btnLammoi.TabIndex = 28;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = false;
+            this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
             // 
             // FrmThanhtoan
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1025, 769);
+            this.ClientSize = new System.Drawing.Size(1025, 780);
             this.Controls.Add(this.btnLammoi);
             this.Controls.Add(this.btnSua);
             this.Controls.Add(this.btnXoa);
             this.Controls.Add(this.btnDong);
-            this.Controls.Add(this.btnInhoahon);
+            this.Controls.Add(this.btnInhoadon);
             this.Controls.Add(this.lblChitiettienthuethietbi);
             this.Controls.Add(this.btnThanhtoan);
             this.Controls.Add(this.btnThem);
@@ -510,6 +519,7 @@
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "FrmThanhtoan";
             this.Text = "FrmThanhtoan";
+            this.Load += new System.EventHandler(this.FrmThanhtoan_Load);
             ((System.ComponentModel.ISupportInitialize)(this.datagridviewChitiettienthuethietbi)).EndInit();
             this.grbThongtinthanhtoan.ResumeLayout(false);
             this.grbThongtinthanhtoan.PerformLayout();
@@ -528,7 +538,7 @@
         private System.Windows.Forms.Label lblTiencockhautru;
         private System.Windows.Forms.Label lblTongtiengoc;
         private System.Windows.Forms.Button btnDong;
-        private System.Windows.Forms.Button btnInhoahon;
+        private System.Windows.Forms.Button btnInhoadon;
         private System.Windows.Forms.Button btnThanhtoan;
         private System.Windows.Forms.Button btnThem;
         private System.Windows.Forms.TextBox txtSotiencanthanhtoan;

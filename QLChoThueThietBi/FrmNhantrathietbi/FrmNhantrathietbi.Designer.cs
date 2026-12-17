@@ -339,6 +339,7 @@
             this.mskNgaytrathucte.Size = new System.Drawing.Size(212, 31);
             this.mskNgaytrathucte.TabIndex = 20;
             this.mskNgaytrathucte.ValidatingType = typeof(System.DateTime);
+            this.mskNgaytrathucte.TextChanged += new System.EventHandler(this.mskNgaytrathucte_TextChanged);
             // 
             // lblNgaytrathucte
             // 
@@ -423,6 +424,7 @@
             this.cbTinhtrangthietbi.Name = "cbTinhtrangthietbi";
             this.cbTinhtrangthietbi.Size = new System.Drawing.Size(210, 29);
             this.cbTinhtrangthietbi.TabIndex = 30;
+            this.cbTinhtrangthietbi.SelectionChangeCommitted += new System.EventHandler(this.cbTinhtrangthietbi_SelectionChangeCommitted);
             // 
             // lblTinhtrangthietbi
             // 
@@ -584,6 +586,7 @@
             this.cbMabangiao.Name = "cbMabangiao";
             this.cbMabangiao.Size = new System.Drawing.Size(210, 33);
             this.cbMabangiao.TabIndex = 12;
+            this.cbMabangiao.SelectionChangeCommitted += new System.EventHandler(this.cbMabangiao_SelectionChangeCommitted);
             // 
             // mskNgaybangiao
             // 
@@ -604,6 +607,7 @@
             this.btnDong.TabIndex = 36;
             this.btnDong.Text = "Đóng";
             this.btnDong.UseVisualStyleBackColor = false;
+            this.btnDong.Click += new System.EventHandler(this.btnDong_Click);
             // 
             // btnTimkiem
             // 
@@ -614,6 +618,7 @@
             this.btnTimkiem.TabIndex = 35;
             this.btnTimkiem.Text = "Tìm kiếm";
             this.btnTimkiem.UseVisualStyleBackColor = false;
+            this.btnTimkiem.Click += new System.EventHandler(this.btnTimkiem_Click);
             // 
             // btnBoqua
             // 
@@ -624,6 +629,7 @@
             this.btnBoqua.TabIndex = 34;
             this.btnBoqua.Text = "Bỏ qua";
             this.btnBoqua.UseVisualStyleBackColor = false;
+            this.btnBoqua.Click += new System.EventHandler(this.btnBoqua_Click);
             // 
             // btnLuu
             // 
@@ -634,6 +640,7 @@
             this.btnLuu.TabIndex = 33;
             this.btnLuu.Text = "Lưu";
             this.btnLuu.UseVisualStyleBackColor = false;
+            this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
             // 
             // btnSua
             // 
@@ -644,6 +651,7 @@
             this.btnSua.TabIndex = 32;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnThem
             // 
@@ -654,6 +662,7 @@
             this.btnThem.TabIndex = 31;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = false;
+            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
             // datagridviewChitietthietbitra
             // 
@@ -665,6 +674,8 @@
             this.datagridviewChitietthietbitra.RowTemplate.Height = 28;
             this.datagridviewChitietthietbitra.Size = new System.Drawing.Size(906, 171);
             this.datagridviewChitietthietbitra.TabIndex = 29;
+            this.datagridviewChitietthietbitra.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.datagridviewChitietthietbitra_CellClick);
+           // this.datagridviewChitietthietbitra.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.datagridviewChitietthietbitra_CellContentClick);
             // 
             // lblChitietthietbitra
             // 
@@ -708,6 +719,7 @@
             this.Name = "FrmNhantrathietbi";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmNhantrathietbi";
+            this.Load += new System.EventHandler(this.FrmNhantrathietbi_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.grbThongtinnhantrathietbi.ResumeLayout(false);
