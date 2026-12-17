@@ -15,11 +15,11 @@ namespace QLChoThueThietBi.Class
         public static string connString;
         public static void Connect()
         {
-            connString = "Data Source=DESKTOP-JJSNBRH\\SQLEXPRESS;Initial Catalog=QLCHOTHUETHIETBI_DULIEU;Integrated Security=True;Encrypt=False";
+            connString = "Data Source=DESKTOP-JJSNBHR\\SQLEXPRESS;Initial Catalog=QLCHOTHUETHIETBI_DULIEU;Integrated Security=True;Encrypt=False";
             Conn = new SqlConnection();
             Conn.ConnectionString = connString;
             Conn.Open();
-            MessageBox.Show("Kết nối thành công");
+            MessageBox.Show("Chào mừng bạn đến với Hệ thống quản lý cho thuê thiết bị của nhóm");
         }
         public static void Disconnect()
         {
@@ -66,6 +66,52 @@ namespace QLChoThueThietBi.Class
             reader.Close();
             return ma;
         }
+        public static bool CheckKey(string sql)
+        {
+            SqlDataAdapter Mydata = new SqlDataAdapter(sql, Class.Functions.Conn);
+            DataTable table = new DataTable();
+            Mydata.Fill(table);
+            if (table.Rows.Count > 0)
+                return true;
+            else
+                return false;
+
+        }
+        public static void RunSql(string sql)
+        {
+            SqlCommand cmd;		                // Khai báo đối tượng SqlCommand
+            cmd = new SqlCommand();	         // Khởi tạo đối tượng
+            cmd.Connection = Functions.Conn;	  // Gán kết nối
+            cmd.CommandText = sql;			  // Gán câu lệnh SQL
+            try
+            {
+                cmd.ExecuteNonQuery();		  // Thực hiện câu lệnh SQL
+            }
+            catch (System.Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+            cmd.Dispose();
+            cmd = null;
+        }
+        public static void RunSqlDel(string sql)
+        {
+            SqlCommand cmd = new SqlCommand();
+            cmd.Connection = Functions.Conn;
+            cmd.CommandText = sql;
+            try
+            {
+                cmd.ExecuteNonQuery();
+            }
+            catch (System.Exception)
+            {
+                MessageBox.Show("Dữ liệu đang được dùng, không thể xóa...", "Thông báo",
+                MessageBoxButtons.OK, MessageBoxIcon.Stop);
+            }
+            cmd.Dispose();
+            cmd = null;
+        }
+       
 
     }
 }
