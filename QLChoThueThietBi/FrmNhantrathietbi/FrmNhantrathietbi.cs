@@ -270,9 +270,23 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             txtPhitratre.Text = "0";
             txtPhihuhong.Text = "0";
         }
-        
-        
 
+
+        private string TaoMaBienBanTra()
+        {
+            string sql;
+            int so;
+
+            sql = @"SELECT ISNULL(MAX(
+            TRY_CAST(SUBSTRING(MaBienBanTra, 4, 7)
+            AS INT)), 0)
+            FROM tblBienBanTra
+            WHERE MaBienBanTra LIKE 'BBT%'";
+
+            so = Convert.ToInt32(Functions.GetFieldValues(sql));
+
+            return "BBT" + (so + 1).ToString("00");
+        }
         private void btnThem_Click(object sender, EventArgs e)
         {
 
@@ -314,7 +328,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             btnTimkiem.Enabled = false;
 
             // Tự động sinh mã biên bản trả
-            txtMabienbantra.Text = Functions.CreateKey("BBT");
+            txtMabienbantra.Text = TaoMaBienBanTra();
             // Gán ngày trả thực tế
             mskNgaytrathucte.Text =
                 DateTime.Now.ToString("dd/MM/yyyy");
@@ -810,21 +824,26 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
         WHERE MaBienBanTra = @MaBBT
         OR MaBanGiao = @MaBG";
 
-                    if (Functions.CheckKey(sql, tran,
-                        new SqlParameter("@MaBBT", maBBT),
-                        new SqlParameter("@MaBG", maBG)))
+                    using (SqlCommand cmd =
+     new SqlCommand(sql, Functions.Conn, tran))
                     {
-                        tran.Rollback();
+                        cmd.Parameters.AddWithValue("@MaBBT", maBBT);
+                        cmd.Parameters.AddWithValue("@MaBG", maBG);
 
-                        MessageBox.Show(
-                            "Trùng mã biên bản hoặc phiếu bàn giao đã được trả!",
-                            "Thông báo",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Warning);
+                        object ketQua = cmd.ExecuteScalar();
 
-                        return;
+                        if (ketQua != null)
+                        {
+                            tran.Rollback();
 
+                            MessageBox.Show(
+                                "Trùng mã biên bản hoặc phiếu bàn giao đã được trả!",
+                                "Thông báo",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
 
+                            return;
+                        }
                     }
                     // Thêm biên bản trả
                     sql = @"INSERT INTO tblBienBanTra
@@ -836,17 +855,24 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                      @NgayTra, @PhiTre,
                      @PhiHong, @TinhTrang, @GhiChu)";
 
-                    if (Functions.RunSql(sql, tran,
-    new SqlParameter("@MaBBT", maBBT),
-    new SqlParameter("@MaBG", maBG),
-    new SqlParameter("@MaNV", maNV),
-    new SqlParameter("@NgayTra", ngayTra),
-    new SqlParameter("@PhiTre", phiTre),
-    new SqlParameter("@PhiHong", phiHong),
-    new SqlParameter("@TinhTrang", tinhTrang),
-    new SqlParameter("@GhiChu", txtGhichu.Text.Trim())) != 1)
+                    using (SqlCommand cmd =
+    new SqlCommand(sql, Functions.Conn, tran))
                     {
-                        throw new Exception("Không thể thêm biên bản trả!");
+                        cmd.Parameters.AddWithValue("@MaBBT", maBBT);
+                        cmd.Parameters.AddWithValue("@MaBG", maBG);
+                        cmd.Parameters.AddWithValue("@MaNV", maNV);
+                        cmd.Parameters.AddWithValue("@NgayTra", ngayTra);
+                        cmd.Parameters.AddWithValue("@PhiTre", phiTre);
+                        cmd.Parameters.AddWithValue("@PhiHong", phiHong);
+                        cmd.Parameters.AddWithValue("@TinhTrang", tinhTrang);
+                        cmd.Parameters.AddWithValue("@GhiChu",
+                            txtGhichu.Text.Trim());
+
+                        if (cmd.ExecuteNonQuery() != 1)
+                        {
+                            throw new Exception(
+                                "Không thể thêm biên bản trả!");
+                        }
                     }
 
                     // Cập nhật tình trạng từng thiết bị
@@ -880,21 +906,28 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                             AND ct.MaTB = @MaTB
                         )";
 
-                        if (Functions.RunSql(sql, tran,
-    new SqlParameter("@TinhTrang", trangThai),
-    new SqlParameter("@MaTB", maTB),
-    new SqlParameter("@MaBG", maBG)) != 1)
+                        using (SqlCommand cmd =
+      new SqlCommand(sql, Functions.Conn, tran))
                         {
-                            throw new Exception(
-                                "Không thể cập nhật tình trạng thiết bị "
-                                + maTB + "!");
+                            cmd.Parameters.AddWithValue("@TinhTrang", trangThai);
+                            cmd.Parameters.AddWithValue("@MaTB", maTB);
+                            cmd.Parameters.AddWithValue("@MaBG", maBG);
+
+                            if (cmd.ExecuteNonQuery() != 1)
+                            {
+                                throw new Exception(
+                                    "Không thể cập nhật tình trạng thiết bị "
+                                    + maTB + "!");
+                            }
                         }
                     }
+                        // Xác nhận lưu dữ liệu
+                        tran.Commit();
+                    }
+                }
+                
+            
 
-                    // Xác nhận lưu dữ liệu
-                    tran.Commit();
-                } 
-            }
             catch (Exception ex)
             {
                 MessageBox.Show(
@@ -1010,17 +1043,23 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
 
             try
             {
-                int ketQua = Functions.RunSql(sql,
-                    new SqlParameter("@GhiChu",
-                        txtGhichu.Text.Trim()),
-                    new SqlParameter("@MaBBT",
-                        txtMabienbantra.Text));
-
-                if (ketQua == 0)
+                using (SqlCommand cmd =
+                    new SqlCommand(sql, Functions.Conn))
                 {
-                    MessageBox.Show(
-                        "Biên bản không tồn tại hoặc đã lập hóa đơn!");
-                    return;
+                    cmd.Parameters.AddWithValue("@GhiChu",
+                        txtGhichu.Text.Trim());
+
+                    cmd.Parameters.AddWithValue("@MaBBT",
+                        txtMabienbantra.Text);
+
+                    int ketQua = cmd.ExecuteNonQuery();
+
+                    if (ketQua == 0)
+                    {
+                        MessageBox.Show(
+                            "Biên bản không tồn tại hoặc đã lập hóa đơn!");
+                        return;
+                    }
                 }
             }
             catch (Exception ex)

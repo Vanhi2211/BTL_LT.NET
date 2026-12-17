@@ -30,6 +30,7 @@
         {
             this.lblQuanlykhachhang = new System.Windows.Forms.Label();
             this.grpThongtinkhachhang = new System.Windows.Forms.GroupBox();
+            this.btnDong = new System.Windows.Forms.Button();
             this.btnLammoi = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
@@ -49,7 +50,6 @@
             this.btnTim = new System.Windows.Forms.Button();
             this.txtTimkiem = new System.Windows.Forms.TextBox();
             this.lblTimkiem = new System.Windows.Forms.Label();
-            this.btnDong = new System.Windows.Forms.Button();
             this.grpThongtinkhachhang.SuspendLayout();
             this.grpDanhsachkhachthue.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDanhsachkhachthue)).BeginInit();
@@ -90,6 +90,18 @@
             this.grpThongtinkhachhang.TabStop = false;
             this.grpThongtinkhachhang.Text = "Thông tin khách hàng";
             // 
+            // btnDong
+            // 
+            this.btnDong.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.btnDong.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDong.Location = new System.Drawing.Point(268, 310);
+            this.btnDong.Name = "btnDong";
+            this.btnDong.Size = new System.Drawing.Size(75, 33);
+            this.btnDong.TabIndex = 14;
+            this.btnDong.Text = "Đóng";
+            this.btnDong.UseVisualStyleBackColor = false;
+            this.btnDong.Click += new System.EventHandler(this.btnDong_Click);
+            // 
             // btnLammoi
             // 
             this.btnLammoi.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
@@ -100,6 +112,7 @@
             this.btnLammoi.TabIndex = 13;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = false;
+            this.btnLammoi.Click += new System.EventHandler(this.btnLam_Click);
             // 
             // btnXoa
             // 
@@ -111,6 +124,7 @@
             this.btnXoa.TabIndex = 12;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = false;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // btnSua
             // 
@@ -122,6 +136,7 @@
             this.btnSua.TabIndex = 11;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnThem
             // 
@@ -133,6 +148,7 @@
             this.btnThem.TabIndex = 10;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = false;
+            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
             // txtDiachi
             // 
@@ -248,6 +264,7 @@
             this.btnTim.TabIndex = 2;
             this.btnTim.Text = "Tìm";
             this.btnTim.UseVisualStyleBackColor = false;
+            this.btnTim.Click += new System.EventHandler(this.btnTim_Click);
             // 
             // txtTimkiem
             // 
@@ -264,18 +281,6 @@
             this.lblTimkiem.Size = new System.Drawing.Size(69, 18);
             this.lblTimkiem.TabIndex = 0;
             this.lblTimkiem.Text = "Tìm kiếm";
-            // 
-            // btnDong
-            // 
-            this.btnDong.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btnDong.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDong.Location = new System.Drawing.Point(268, 310);
-            this.btnDong.Name = "btnDong";
-            this.btnDong.Size = new System.Drawing.Size(75, 33);
-            this.btnDong.TabIndex = 14;
-            this.btnDong.Text = "Đóng";
-            this.btnDong.UseVisualStyleBackColor = false;
-            this.btnDong.Click += new System.EventHandler(this.button1_Click);
             // 
             // FrmQuanLyKhachHang
             // 

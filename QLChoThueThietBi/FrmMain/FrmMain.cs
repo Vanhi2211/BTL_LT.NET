@@ -128,9 +128,8 @@ namespace QLChoThueThietBi
 
         private void mnuBangiaothietbi_Click(object sender, EventArgs e)
         {
-            FrmLapDonDatThue.FrmLapDonDatThue a = new FrmLapDonDatThue.FrmLapDonDatThue();
-                a.Show();
-
+            FrmBanGiaoThietBi.FrmBanGiaoThietBi a = new FrmBanGiaoThietBi.FrmBanGiaoThietBi();
+            a.Show();
         }
 
         private void mnuGiahanthue_Click(object sender, EventArgs e)

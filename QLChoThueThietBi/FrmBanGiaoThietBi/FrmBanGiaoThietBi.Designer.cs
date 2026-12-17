@@ -31,13 +31,13 @@
             this.label1 = new System.Windows.Forms.Label();
             this.grpThongTinDon = new System.Windows.Forms.GroupBox();
             this.lblDen = new System.Windows.Forms.Label();
-            this.txtDenNgay = new System.Windows.Forms.TextBox();
-            this.txtTungay = new System.Windows.Forms.TextBox();
+            this.txtNgayketthuc = new System.Windows.Forms.TextBox();
+            this.txtNgaybatdau = new System.Windows.Forms.TextBox();
             this.lblNgayThue = new System.Windows.Forms.Label();
-            this.txtNhanVien = new System.Windows.Forms.TextBox();
-            this.txtKhachThue = new System.Windows.Forms.TextBox();
-            this.dtpNgayBanGiao = new System.Windows.Forms.DateTimePicker();
-            this.cboMaDon = new System.Windows.Forms.ComboBox();
+            this.txtNhanvienbangiao = new System.Windows.Forms.TextBox();
+            this.txtKhachhang = new System.Windows.Forms.TextBox();
+            this.dtpNgaybangiao = new System.Windows.Forms.DateTimePicker();
+            this.cboMadon = new System.Windows.Forms.ComboBox();
             this.lblNhanVien = new System.Windows.Forms.Label();
             this.lblNgayBanGiao = new System.Windows.Forms.Label();
             this.lblKhachThue = new System.Windows.Forms.Label();
@@ -45,7 +45,7 @@
             this.grpChiTiet = new System.Windows.Forms.GroupBox();
             this.dgridChiTietBanGiao = new System.Windows.Forms.DataGridView();
             this.grpGhiChu = new System.Windows.Forms.GroupBox();
-            this.txtGhiChu = new System.Windows.Forms.TextBox();
+            this.txtGhichu = new System.Windows.Forms.TextBox();
             this.btnKiemTra = new System.Windows.Forms.Button();
             this.btnXacNhan = new System.Windows.Forms.Button();
             this.btnHuy = new System.Windows.Forms.Button();
@@ -70,13 +70,13 @@
             // grpThongTinDon
             // 
             this.grpThongTinDon.Controls.Add(this.lblDen);
-            this.grpThongTinDon.Controls.Add(this.txtDenNgay);
-            this.grpThongTinDon.Controls.Add(this.txtTungay);
+            this.grpThongTinDon.Controls.Add(this.txtNgayketthuc);
+            this.grpThongTinDon.Controls.Add(this.txtNgaybatdau);
             this.grpThongTinDon.Controls.Add(this.lblNgayThue);
-            this.grpThongTinDon.Controls.Add(this.txtNhanVien);
-            this.grpThongTinDon.Controls.Add(this.txtKhachThue);
-            this.grpThongTinDon.Controls.Add(this.dtpNgayBanGiao);
-            this.grpThongTinDon.Controls.Add(this.cboMaDon);
+            this.grpThongTinDon.Controls.Add(this.txtNhanvienbangiao);
+            this.grpThongTinDon.Controls.Add(this.txtKhachhang);
+            this.grpThongTinDon.Controls.Add(this.dtpNgaybangiao);
+            this.grpThongTinDon.Controls.Add(this.cboMadon);
             this.grpThongTinDon.Controls.Add(this.lblNhanVien);
             this.grpThongTinDon.Controls.Add(this.lblNgayBanGiao);
             this.grpThongTinDon.Controls.Add(this.lblKhachThue);
@@ -99,19 +99,19 @@
             this.lblDen.TabIndex = 11;
             this.lblDen.Text = "đến";
             // 
-            // txtDenNgay
+            // txtNgayketthuc
             // 
-            this.txtDenNgay.Location = new System.Drawing.Point(268, 149);
-            this.txtDenNgay.Name = "txtDenNgay";
-            this.txtDenNgay.Size = new System.Drawing.Size(70, 30);
-            this.txtDenNgay.TabIndex = 10;
+            this.txtNgayketthuc.Location = new System.Drawing.Point(268, 149);
+            this.txtNgayketthuc.Name = "txtNgayketthuc";
+            this.txtNgayketthuc.Size = new System.Drawing.Size(70, 30);
+            this.txtNgayketthuc.TabIndex = 10;
             // 
-            // txtTungay
+            // txtNgaybatdau
             // 
-            this.txtTungay.Location = new System.Drawing.Point(152, 149);
-            this.txtTungay.Name = "txtTungay";
-            this.txtTungay.Size = new System.Drawing.Size(61, 30);
-            this.txtTungay.TabIndex = 9;
+            this.txtNgaybatdau.Location = new System.Drawing.Point(152, 149);
+            this.txtNgaybatdau.Name = "txtNgaybatdau";
+            this.txtNgaybatdau.Size = new System.Drawing.Size(61, 30);
+            this.txtNgaybatdau.TabIndex = 9;
             // 
             // lblNgayThue
             // 
@@ -123,39 +123,40 @@
             this.lblNgayThue.TabIndex = 8;
             this.lblNgayThue.Text = "Ngày thuê";
             // 
-            // txtNhanVien
+            // txtNhanvienbangiao
             // 
-            this.txtNhanVien.Location = new System.Drawing.Point(682, 102);
-            this.txtNhanVien.Name = "txtNhanVien";
-            this.txtNhanVien.ReadOnly = true;
-            this.txtNhanVien.Size = new System.Drawing.Size(231, 30);
-            this.txtNhanVien.TabIndex = 7;
+            this.txtNhanvienbangiao.Location = new System.Drawing.Point(682, 102);
+            this.txtNhanvienbangiao.Name = "txtNhanvienbangiao";
+            this.txtNhanvienbangiao.ReadOnly = true;
+            this.txtNhanvienbangiao.Size = new System.Drawing.Size(231, 30);
+            this.txtNhanvienbangiao.TabIndex = 7;
             // 
-            // txtKhachThue
+            // txtKhachhang
             // 
-            this.txtKhachThue.Location = new System.Drawing.Point(152, 98);
-            this.txtKhachThue.Name = "txtKhachThue";
-            this.txtKhachThue.ReadOnly = true;
-            this.txtKhachThue.Size = new System.Drawing.Size(186, 30);
-            this.txtKhachThue.TabIndex = 6;
+            this.txtKhachhang.Location = new System.Drawing.Point(152, 98);
+            this.txtKhachhang.Name = "txtKhachhang";
+            this.txtKhachhang.ReadOnly = true;
+            this.txtKhachhang.Size = new System.Drawing.Size(186, 30);
+            this.txtKhachhang.TabIndex = 6;
             // 
-            // dtpNgayBanGiao
+            // dtpNgaybangiao
             // 
-            this.dtpNgayBanGiao.CustomFormat = "dd/MM/yyyy HH:mm";
-            this.dtpNgayBanGiao.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNgayBanGiao.Location = new System.Drawing.Point(682, 41);
-            this.dtpNgayBanGiao.Name = "dtpNgayBanGiao";
-            this.dtpNgayBanGiao.Size = new System.Drawing.Size(231, 30);
-            this.dtpNgayBanGiao.TabIndex = 5;
+            this.dtpNgaybangiao.CustomFormat = "dd/MM/yyyy HH:mm";
+            this.dtpNgaybangiao.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpNgaybangiao.Location = new System.Drawing.Point(682, 41);
+            this.dtpNgaybangiao.Name = "dtpNgaybangiao";
+            this.dtpNgaybangiao.Size = new System.Drawing.Size(231, 30);
+            this.dtpNgaybangiao.TabIndex = 5;
             // 
-            // cboMaDon
+            // cboMadon
             // 
-            this.cboMaDon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboMaDon.FormattingEnabled = true;
-            this.cboMaDon.Location = new System.Drawing.Point(152, 45);
-            this.cboMaDon.Name = "cboMaDon";
-            this.cboMaDon.Size = new System.Drawing.Size(186, 31);
-            this.cboMaDon.TabIndex = 4;
+            this.cboMadon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMadon.FormattingEnabled = true;
+            this.cboMadon.Location = new System.Drawing.Point(152, 45);
+            this.cboMadon.Name = "cboMadon";
+            this.cboMadon.Size = new System.Drawing.Size(186, 31);
+            this.cboMadon.TabIndex = 4;
+            this.cboMadon.SelectedIndexChanged += new System.EventHandler(this.cboMadon_SelectedIndexChanged);
             // 
             // lblNhanVien
             // 
@@ -226,7 +227,7 @@
             // 
             // grpGhiChu
             // 
-            this.grpGhiChu.Controls.Add(this.txtGhiChu);
+            this.grpGhiChu.Controls.Add(this.txtGhichu);
             this.grpGhiChu.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpGhiChu.Location = new System.Drawing.Point(40, 442);
             this.grpGhiChu.Name = "grpGhiChu";
@@ -235,13 +236,13 @@
             this.grpGhiChu.TabStop = false;
             this.grpGhiChu.Text = "Ghi Chú";
             // 
-            // txtGhiChu
+            // txtGhichu
             // 
-            this.txtGhiChu.Location = new System.Drawing.Point(20, 42);
-            this.txtGhiChu.Multiline = true;
-            this.txtGhiChu.Name = "txtGhiChu";
-            this.txtGhiChu.Size = new System.Drawing.Size(929, 26);
-            this.txtGhiChu.TabIndex = 0;
+            this.txtGhichu.Location = new System.Drawing.Point(20, 42);
+            this.txtGhichu.Multiline = true;
+            this.txtGhichu.Name = "txtGhichu";
+            this.txtGhichu.Size = new System.Drawing.Size(929, 26);
+            this.txtGhichu.TabIndex = 0;
             // 
             // btnKiemTra
             // 
@@ -264,6 +265,7 @@
             this.btnXacNhan.TabIndex = 5;
             this.btnXacNhan.Text = "Xác Nhận";
             this.btnXacNhan.UseVisualStyleBackColor = false;
+            this.btnXacNhan.Click += new System.EventHandler(this.btnXacNhan_Click);
             // 
             // btnHuy
             // 
@@ -275,6 +277,7 @@
             this.btnHuy.TabIndex = 6;
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = false;
+            this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
             // 
             // btnDong
             // 
@@ -286,6 +289,7 @@
             this.btnDong.TabIndex = 7;
             this.btnDong.Text = "Đóng";
             this.btnDong.UseVisualStyleBackColor = false;
+            this.btnDong.Click += new System.EventHandler(this.btnDong_Click);
             // 
             // FrmBanGiaoThietBi
             // 
@@ -302,6 +306,7 @@
             this.Controls.Add(this.label1);
             this.Name = "FrmBanGiaoThietBi";
             this.Text = "FrmBanGiaoThietBi";
+            this.Load += new System.EventHandler(this.FrmBanGiaoThietBi_Load);
             this.grpThongTinDon.ResumeLayout(false);
             this.grpThongTinDon.PerformLayout();
             this.grpChiTiet.ResumeLayout(false);
@@ -321,19 +326,19 @@
         private System.Windows.Forms.Label lblNgayBanGiao;
         private System.Windows.Forms.Label lblKhachThue;
         private System.Windows.Forms.Label lblMaDon;
-        private System.Windows.Forms.TextBox txtNhanVien;
-        private System.Windows.Forms.TextBox txtKhachThue;
-        private System.Windows.Forms.DateTimePicker dtpNgayBanGiao;
-        private System.Windows.Forms.ComboBox cboMaDon;
+        private System.Windows.Forms.TextBox txtNhanvienbangiao;
+        private System.Windows.Forms.TextBox txtKhachhang;
+        private System.Windows.Forms.DateTimePicker dtpNgaybangiao;
+        private System.Windows.Forms.ComboBox cboMadon;
         private System.Windows.Forms.GroupBox grpChiTiet;
         private System.Windows.Forms.DataGridView dgridChiTietBanGiao;
         private System.Windows.Forms.GroupBox grpGhiChu;
-        private System.Windows.Forms.TextBox txtGhiChu;
+        private System.Windows.Forms.TextBox txtGhichu;
         private System.Windows.Forms.Button btnKiemTra;
         private System.Windows.Forms.Button btnXacNhan;
         private System.Windows.Forms.Button btnHuy;
-        private System.Windows.Forms.TextBox txtDenNgay;
-        private System.Windows.Forms.TextBox txtTungay;
+        private System.Windows.Forms.TextBox txtNgayketthuc;
+        private System.Windows.Forms.TextBox txtNgaybatdau;
         private System.Windows.Forms.Label lblNgayThue;
         private System.Windows.Forms.Button btnDong;
         private System.Windows.Forms.Label lblDen;

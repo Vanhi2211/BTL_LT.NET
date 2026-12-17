@@ -378,7 +378,21 @@ namespace QLChoThueThietBi.FrmThanhtoan
 
             cbTrangthai.SelectedIndex = -1;
         }
-        
+        private string TaoMaThanhToan()
+        {
+            string sql;
+            int so;
+
+            sql = @"SELECT ISNULL(MAX(
+            TRY_CAST(SUBSTRING(MaThanhToan, 3, 8)
+            AS INT)), 0)
+            FROM tblThanhToan
+            WHERE MaThanhToan LIKE 'TT%'";
+
+            so = Convert.ToInt32(Functions.GetFieldValues(sql));
+
+            return "TT" + (so + 1).ToString("00");
+        }
 
         private void btnThem_Click(object sender, EventArgs e)
         {
@@ -423,8 +437,8 @@ namespace QLChoThueThietBi.FrmThanhtoan
             btnLammoi.Enabled = true;
             btnDong.Enabled = true;
 
-            
-            txtMathanhtoan.Text = Functions.CreateKey("TT");
+
+            txtMathanhtoan.Text = TaoMaThanhToan();
 
             // Lấy ngày thanh toán hiện tại
             mskNgaythanhtoan.Text =
@@ -905,38 +919,43 @@ namespace QLChoThueThietBi.FrmThanhtoan
                 "dd/MM/yyyy",
                 System.Globalization.CultureInfo.InvariantCulture);
 
-            int ketQua = Functions.RunSql(sql,
-    new SqlParameter("@MaTT",
-        txtMathanhtoan.Text.Trim()),
+            using (SqlCommand cmd =
+    new SqlCommand(sql, Functions.Conn))
+            {
+                cmd.Parameters.AddWithValue("@MaTT",
+                    txtMathanhtoan.Text.Trim());
 
-    new SqlParameter("@MaBBT",
-        cbMabienbantra.SelectedValue.ToString()),
+                cmd.Parameters.AddWithValue("@MaBBT",
+                    cbMabienbantra.SelectedValue.ToString());
 
-    new SqlParameter("@MaNV",
-        cbManhanvien.SelectedValue.ToString()),
+                cmd.Parameters.AddWithValue("@MaNV",
+                    cbManhanvien.SelectedValue.ToString());
 
-    new SqlParameter("@TongTienGoc",
-        tongTienGoc),
+                cmd.Parameters.AddWithValue("@TongTienGoc",
+                    tongTienGoc);
 
-    new SqlParameter("@TongPhuPhi",
-        tongPhuPhi),
+                cmd.Parameters.AddWithValue("@TongPhuPhi",
+                    tongPhuPhi);
 
-    new SqlParameter("@TienCocTru",
-        tienCoc),
+                cmd.Parameters.AddWithValue("@TienCocTru",
+                    tienCoc);
 
-    new SqlParameter("@NgayThanhToan",
-        ngayThanhToan),
+                cmd.Parameters.AddWithValue("@NgayThanhToan",
+                    ngayThanhToan);
 
-    new SqlParameter("@TrangThai",
-        trangThai),
+                cmd.Parameters.AddWithValue("@TrangThai",
+                    trangThai);
 
-    new SqlParameter("@HinhThucThanhToan",
-        cbHinhthucthanhtoan.Text),
+                cmd.Parameters.AddWithValue("@HinhThucThanhToan",
+                    cbHinhthucthanhtoan.Text);
 
-    new SqlParameter("@MaDonDat",
-        cbMadonthue.SelectedValue.ToString()));
+                cmd.Parameters.AddWithValue("@MaDonDat",
+                    cbMadonthue.SelectedValue.ToString());
 
-            return ketQua == 1;
+                int ketQua = cmd.ExecuteNonQuery();
+
+                return ketQua == 1;
+            }
         }
         
         private bool CapNhatThanhToan()
@@ -964,35 +983,40 @@ namespace QLChoThueThietBi.FrmThanhtoan
                     <= @NgayThanhToan
             )";
 
-            int ketQua = Functions.RunSql(sql,
-    new SqlParameter("@MaTT",
-        txtMathanhtoan.Text.Trim()),
+            using (SqlCommand cmd =
+    new SqlCommand(sql, Functions.Conn))
+            {
+                cmd.Parameters.AddWithValue("@MaTT",
+                    txtMathanhtoan.Text.Trim());
 
-    new SqlParameter("@MaBBT",
-        cbMabienbantra.SelectedValue.ToString()),
+                cmd.Parameters.AddWithValue("@MaBBT",
+                    cbMabienbantra.SelectedValue.ToString());
 
-    new SqlParameter("@MaDonDat",
-        cbMadonthue.SelectedValue.ToString()),
+                cmd.Parameters.AddWithValue("@MaDonDat",
+                    cbMadonthue.SelectedValue.ToString());
 
-    new SqlParameter("@NgayThanhToan",
-        DateTime.Today),
+                cmd.Parameters.AddWithValue("@NgayThanhToan",
+                    DateTime.Today);
 
-    new SqlParameter("@HinhThuc",
-        cbHinhthucthanhtoan.Text),
+                cmd.Parameters.AddWithValue("@HinhThuc",
+                    cbHinhthucthanhtoan.Text);
 
-    new SqlParameter("@MaNV",
-        cbManhanvien.SelectedValue.ToString()),
+                cmd.Parameters.AddWithValue("@MaNV",
+                    cbManhanvien.SelectedValue.ToString());
 
-    new SqlParameter("@TongTienGoc",
-        tongTienGoc),
+                cmd.Parameters.AddWithValue("@TongTienGoc",
+                    tongTienGoc);
 
-    new SqlParameter("@TongPhuPhi",
-        tongPhuPhi),
+                cmd.Parameters.AddWithValue("@TongPhuPhi",
+                    tongPhuPhi);
 
-    new SqlParameter("@TienCoc",
-        tienCoc));
+                cmd.Parameters.AddWithValue("@TienCoc",
+                    tienCoc);
 
-            return ketQua == 1;
+                int ketQua = cmd.ExecuteNonQuery();
+
+                return ketQua == 1;
+            }
         }
         
 
@@ -1033,23 +1057,30 @@ namespace QLChoThueThietBi.FrmThanhtoan
             OR MaBienBanTra = @MaBBT
             OR MaDonDat = @MaDonDat";
 
-                    if (Functions.CheckKey(sql,
-                        new SqlParameter("@MaTT",
-                            txtMathanhtoan.Text.Trim()),
-
-                        new SqlParameter("@MaBBT",
-                            cbMabienbantra.SelectedValue.ToString()),
-
-                        new SqlParameter("@MaDonDat",
-                            cbMadonthue.SelectedValue.ToString())))
+                    using (SqlCommand cmd =
+                        new SqlCommand(sql, Functions.Conn))
                     {
-                        MessageBox.Show(
-                            "Hóa đơn đã tồn tại hoặc biên bản đã lập hóa đơn!",
-                            "Thông báo",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Warning);
+                        cmd.Parameters.AddWithValue("@MaTT",
+                            txtMathanhtoan.Text.Trim());
 
-                        return;
+                        cmd.Parameters.AddWithValue("@MaBBT",
+                            cbMabienbantra.SelectedValue.ToString());
+
+                        cmd.Parameters.AddWithValue("@MaDonDat",
+                            cbMadonthue.SelectedValue.ToString());
+
+                        object kiemTraTrung = cmd.ExecuteScalar();
+
+                        if (kiemTraTrung != null)
+                        {
+                            MessageBox.Show(
+                                "Hóa đơn đã tồn tại hoặc biên bản đã lập hóa đơn!",
+                                "Thông báo",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+
+                            return;
+                        }
                     }
                 }
 
@@ -1265,15 +1296,22 @@ namespace QLChoThueThietBi.FrmThanhtoan
 
             try
             {
-                int ketQua = Functions.RunSql(sql,
-                    new SqlParameter("@NgayThanhToan",
-                        ngayThanhToan),
+                int ketQua;
 
-                    new SqlParameter("@HinhThuc",
-                        cbHinhthucthanhtoan.Text),
+                using (SqlCommand cmd =
+                    new SqlCommand(sql, Functions.Conn))
+                {
+                    cmd.Parameters.AddWithValue("@NgayThanhToan",
+                        ngayThanhToan);
 
-                    new SqlParameter("@MaTT",
-                        txtMathanhtoan.Text.Trim()));
+                    cmd.Parameters.AddWithValue("@HinhThuc",
+                        cbHinhthucthanhtoan.Text);
+
+                    cmd.Parameters.AddWithValue("@MaTT",
+                        txtMathanhtoan.Text.Trim());
+
+                    ketQua = cmd.ExecuteNonQuery();
+                }
 
                 if (ketQua == 0)
                 {
@@ -1353,12 +1391,36 @@ namespace QLChoThueThietBi.FrmThanhtoan
             WHERE MaThanhToan = @MaTT
             AND TrangThai = N'Chưa thanh toán'";
 
-            int ketQua = Functions.RunSqlDel(sql,
-                new SqlParameter("@MaTT",
-                    txtMathanhtoan.Text.Trim()));
+            int ketQua;
 
-            if (ketQua == -1)
+            try
+            {
+                using (SqlCommand cmd =
+                    new SqlCommand(sql, Functions.Conn))
+                {
+                    cmd.Parameters.AddWithValue("@MaTT",
+                        txtMathanhtoan.Text.Trim());
+
+                    ketQua = cmd.ExecuteNonQuery();
+                }
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 547)
+                {
+                    MessageBox.Show(
+                        "Dữ liệu đang được sử dụng, không thể xóa!",
+                        "Thông báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Stop);
+                }
+                else
+                {
+                    MessageBox.Show("Lỗi xóa: " + ex.Message);
+                }
+
                 return;
+            }
 
             if (ketQua == 0)
             {

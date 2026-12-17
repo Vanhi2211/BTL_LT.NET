@@ -15,11 +15,11 @@ namespace QLChoThueThietBi.Class
         public static string connString;
         public static void Connect()
         {
-            connString = "Data Source=DESKTOP-VTNKBPI\\SQLEXPRESS;Initial Catalog=QLCHOTHUETHIETBI_DULIEU;Integrated Security=True;Encrypt=False";
+            connString = "Data Source=DESKTOP-JJSNBRH\\\\SQLEXPRESS;Initial Catalog=QLCHOTHUETHIETBI_DULIEU;Integrated Security=True;Encrypt=False\"";
             Conn = new SqlConnection();
             Conn.ConnectionString = connString;
             Conn.Open();
-            MessageBox.Show("Kết nối thành công");
+            MessageBox.Show("Chào mừng bạn đến với Hệ thống quản lý cho thuê thiết bị của nhóm");
         }
         public static void Disconnect()
         {
@@ -66,122 +66,52 @@ namespace QLChoThueThietBi.Class
             reader.Close();
             return ma;
         }
-        public static string CreateKey(string tiento)
+        public static bool CheckKey(string sql)
         {
-            string sql = "";
-
-            if (tiento == "TT")
-            {
-                sql = @"SELECT ISNULL(MAX(
-                    TRY_CAST(SUBSTRING(MaThanhToan, 3, 8)
-                    AS INT)), 0)
-                FROM tblThanhToan
-                WHERE MaThanhToan LIKE 'TT%'";
-            }
-            else if (tiento == "BBT")
-            {
-                sql = @"SELECT ISNULL(MAX(
-                    TRY_CAST(SUBSTRING(MaBienBanTra, 4, 7)
-                    AS INT)), 0)
-                FROM tblBienBanTra
-                WHERE MaBienBanTra LIKE 'BBT%'";
-            }
+            SqlDataAdapter Mydata = new SqlDataAdapter(sql, Class.Functions.Conn);
+            DataTable table = new DataTable();
+            Mydata.Fill(table);
+            if (table.Rows.Count > 0)
+                return true;
             else
-            {
-                throw new ArgumentException("Tiền tố không hợp lệ!");
-            }
+                return false;
 
-            int so = Convert.ToInt32(GetFieldValues(sql));
-
-            so++;
-
-            return tiento + so.ToString("D2");
         }
-        public static bool CheckKey(string sql,
-    params SqlParameter[] parameters)
+        public static void RunSql(string sql)
         {
-            using (SqlCommand cmd = new SqlCommand(sql, Conn))
-            {
-                cmd.Parameters.AddRange(parameters);
-
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    if (reader.Read())
-                        return true;
-                    else
-                        return false;
-                }
-            }
-        }
-        public static bool CheckKey(string sql,
-    SqlTransaction tran, params SqlParameter[] parameters)
-        {
-            using (SqlCommand cmd =
-                new SqlCommand(sql, Conn, tran))
-            {
-                cmd.Parameters.AddRange(parameters);
-
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    if (reader.Read())
-                        return true;
-                    else
-                        return false;
-                }
-            }
-        }
-        public static int RunSql(string sql,
-    params SqlParameter[] parameters)
-        {
-            using (SqlCommand cmd = new SqlCommand(sql, Conn))
-            {
-                cmd.Parameters.AddRange(parameters);
-                return cmd.ExecuteNonQuery();
-            }
-        }
-        public static int RunSql(string sql,
-    SqlTransaction tran,
-    params SqlParameter[] parameters)
-        {
-            using (SqlCommand cmd = new SqlCommand(sql, Conn, tran))
-            {
-                cmd.Parameters.AddRange(parameters);
-                return cmd.ExecuteNonQuery();
-            }
-        }
-        public static int RunSqlDel(string sql,
-    params SqlParameter[] parameters)
-        {
+            SqlCommand cmd;		                // Khai báo đối tượng SqlCommand
+            cmd = new SqlCommand();	         // Khởi tạo đối tượng
+            cmd.Connection = Functions.Conn;	  // Gán kết nối
+            cmd.CommandText = sql;			  // Gán câu lệnh SQL
             try
             {
-                using (SqlCommand cmd = new SqlCommand(sql, Conn))
-                {
-                    cmd.Parameters.AddRange(parameters);
-                    return cmd.ExecuteNonQuery();
-                }
+                cmd.ExecuteNonQuery();		  // Thực hiện câu lệnh SQL
             }
-            catch (SqlException ex)
+            catch (System.Exception ex)
             {
-                if (ex.Number == 547)
-                {
-                    MessageBox.Show(
-                        "Dữ liệu đang được sử dụng, không thể xóa!",
-                        "Thông báo",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                }
-                else
-                {
-                    MessageBox.Show(
-                        "Lỗi xóa dữ liệu: " + ex.Message,
-                        "Thông báo",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                }
-
-                return -1;
+                MessageBox.Show(ex.ToString());
             }
+            cmd.Dispose();
+            cmd = null;
         }
+        public static void RunSqlDel(string sql)
+        {
+            SqlCommand cmd = new SqlCommand();
+            cmd.Connection = Functions.Conn;
+            cmd.CommandText = sql;
+            try
+            {
+                cmd.ExecuteNonQuery();
+            }
+            catch (System.Exception)
+            {
+                MessageBox.Show("Dữ liệu đang được dùng, không thể xóa...", "Thông báo",
+                MessageBoxButtons.OK, MessageBoxIcon.Stop);
+            }
+            cmd.Dispose();
+            cmd = null;
+        }
+       
 
     }
 }
