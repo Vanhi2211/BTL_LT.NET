@@ -337,8 +337,6 @@ namespace QLChoThueThietBi.FrmBaocao
             printPreview.ShowDialog();
         }
 
-        
-
         private void cbotrangthai_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cbotrangthai.SelectedIndex >= 0)

@@ -172,7 +172,6 @@ namespace QLChoThueThietBi.FrmBaocao
             string tuNgaySql = tuNgay.ToString("yyyy-MM-dd");
             string denNgaySql = denNgay.ToString("yyyy-MM-dd");
 
-            // Kiểm tra các đơn khác có cùng thiết bị và khoảng thời gian thuê giao nhau
             string sqlTrung = "SELECT DISTINCT ctKhac.MaTB, tb.TenTB, dtKhac.MaDonDat " +
                               "FROM tblChiTietThue ctHienTai " +
                               "INNER JOIN tblChiTietThue ctKhac ON ctHienTai.MaTB = ctKhac.MaTB " +
@@ -230,8 +229,6 @@ namespace QLChoThueThietBi.FrmBaocao
 
             decimal phi = TinhPhiGiaHan(ngayCu, ngayMoi);
             txtphigiahan.Text = phi.ToString("N0");
-
-            // Kiểm tra từ sau ngày trả cũ đến ngày trả mới
             bool hopLe = KiemTraLichTrongThietBi(maDonDat, ngayCu.AddDays(1), ngayMoi, out string thongBao);
             MessageBox.Show(thongBao, "Kiểm tra lịch trống", MessageBoxButtons.OK,
                 hopLe ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
@@ -294,7 +291,6 @@ namespace QLChoThueThietBi.FrmBaocao
             this.Close();
         }
 
-        // Các event đã khai báo sẵn trong Designer
         private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
         private void label6_Click(object sender, EventArgs e) { }
         private void label4_Click(object sender, EventArgs e) { }

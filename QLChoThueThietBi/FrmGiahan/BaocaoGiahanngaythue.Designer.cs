@@ -231,7 +231,7 @@
             // 
             // txtphigiahan
             // 
-            this.txtphigiahan.Location = new System.Drawing.Point(189, 91);
+            this.txtphigiahan.Location = new System.Drawing.Point(189, 85);
             this.txtphigiahan.Name = "txtphigiahan";
             this.txtphigiahan.Size = new System.Drawing.Size(131, 26);
             this.txtphigiahan.TabIndex = 4;

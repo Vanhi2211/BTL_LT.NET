@@ -22,21 +22,14 @@ namespace QLChoThueThietBi.FrmBaocao
         private void FrmBaocaothuechuatra_Load(object sender, EventArgs e)
         {
             Function.Connect();
-
-            // Load combo khách hàng (có mục Tất cả)
             LoadComboKhachHang();
-
-            // Mặc định khoảng thời gian
             msktungay.Text = DateTime.Now.AddMonths(-1).ToString("dd/MM/yyyy");
             mskdenngay.Text = DateTime.Now.ToString("dd/MM/yyyy");
-
-            // Cấu hình DataGridView
+w
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
-            // Gắn sự kiện lọc tự động khi chọn khách hàng hoặc rời ô ngày
             cbokhachhang.SelectedIndexChanged -= cbokhachhang_SelectedIndexChanged;
             cbokhachhang.SelectedIndexChanged += cbokhachhang_SelectedIndexChanged;
 
@@ -46,7 +39,6 @@ namespace QLChoThueThietBi.FrmBaocao
             mskdenngay.Leave -= mskdenngay_Leave;
             mskdenngay.Leave += mskdenngay_Leave;
 
-            // Load dữ liệu ban đầu
             LoadData();
         }
 
@@ -114,8 +106,6 @@ namespace QLChoThueThietBi.FrmBaocao
                 {
                     maKH = cbokhachhang.SelectedValue.ToString().Trim();
                 }
-
-                // Lấy danh sách đơn thuê chưa có biên bản trả
                 string sql = @"
                     SELECT 
                         d.MaDonDat,

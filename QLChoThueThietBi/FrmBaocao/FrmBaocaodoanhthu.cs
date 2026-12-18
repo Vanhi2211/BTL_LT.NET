@@ -198,6 +198,7 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
+
         private void VeBieuDoDoanhThu(DataTable dt)
         {
             chartdoanhthu.Series.Clear();

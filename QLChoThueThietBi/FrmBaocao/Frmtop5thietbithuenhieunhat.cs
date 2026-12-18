@@ -221,7 +221,6 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
-        // ==================== SỰ KIỆN NÚT ====================
 
         private void btnlammoi_Click(object sender, EventArgs e)
         {
@@ -345,7 +344,6 @@ namespace QLChoThueThietBi.FrmBaocao
             printPreview.ShowDialog();
         }
 
-        // ==================== SỰ KIỆN LỌC TỰ ĐỘNG ====================
 
         private void cboloaithietbi_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -367,8 +365,6 @@ namespace QLChoThueThietBi.FrmBaocao
             if (TryParseNgay(mskdenngay, out _))
                 Load_DataGridView();
         }
-
-        // Sự kiện đã khai báo sẵn trong Designer
         private void groupBox1_Enter(object sender, EventArgs e) { }
     }
 }
