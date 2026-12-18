@@ -43,7 +43,9 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             if (string.IsNullOrEmpty(maDon))
             {
                 XoaThongTinDon();
+                btnXacNhan.Enabled = true;
                 return;
+
             }
 
             string maKH = Functions.GetFieldValues("SELECT MaKH FROM tblDonDatThue WHERE MaDonDat = N'" + maDon.Replace("'", "''") + "'");
@@ -181,6 +183,20 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             }
 
             string maDon = cboMadon.Text.Trim().Replace("'", "''");
+            DataTable dtBG = Functions.GetDataToTable("SELECT TOP 1 MaBanGiao FROM tblBanGiao WHERE MaDonDat = N'" + maDon + "'");
+            if (dtBG != null && dtBG.Rows.Count > 0)
+            {
+                string maBGCu = dtBG.Rows[0]["MaBanGiao"].ToString();
+                MessageBox.Show(
+                    "Đơn " + maDon + " đã được bàn giao trước đó (Mã phiếu: " + maBGCu + ").",
+                    "Cảnh báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                btnXacNhan.Enabled = false;
+                return;
+            }
+
             string maNV = txtNhanvienbangiao.Text.Trim().Replace("'", "''");
             string ghiChu = txtGhichu.Text.Trim().Replace("'", "''");
 
@@ -255,6 +271,7 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
 
             txtNhanvienbangiao.Enabled = true;
             txtNhanvienbangiao.ReadOnly = false;
+            btnXacNhan.Enabled = true;
             txtNhanvienbangiao.BringToFront();
         }
 

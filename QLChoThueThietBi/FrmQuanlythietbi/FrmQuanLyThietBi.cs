@@ -121,19 +121,45 @@ namespace QLChoThueThietBi
 
             if (string.IsNullOrWhiteSpace(pathAnh)) return;
 
-            string fullPath = Path.IsPathRooted(pathAnh)
-                ? pathAnh
-                : Path.Combine(Application.StartupPath, pathAnh);
+            string normalized = pathAnh.Trim()
+                .Replace('/', Path.DirectorySeparatorChar)
+                .Replace('\\', Path.DirectorySeparatorChar);
 
-            if (File.Exists(fullPath))
+            string fileName = Path.GetFileName(normalized);
+            string projectDir = Path.GetFullPath(Path.Combine(Application.StartupPath, @"..\.."));
+            string solutionDir = Path.GetFullPath(Path.Combine(Application.StartupPath, @"..\..\.."));
+
+            string[] candidates =
             {
-                using (var fs = new FileStream(fullPath, FileMode.Open, FileAccess.Read))
-                using (var imgTemp = Image.FromStream(fs))
+        Path.IsPathRooted(normalized) ? normalized : Path.Combine(Application.StartupPath, normalized),
+        Path.Combine(AppDomain.CurrentDomain.BaseDirectory, normalized),
+        Path.Combine(Application.StartupPath, "Images", fileName),
+        Path.Combine(projectDir, "Images", fileName),
+        Path.Combine(solutionDir, "Images", fileName)
+    };
+
+            string fullPath = null;
+            foreach (string p in candidates)
+            {
+                if (File.Exists(p))
                 {
-                    picAnhthietbi.Image = new Bitmap(imgTemp);
+                    fullPath = p;
+                    break;
                 }
-                picAnhthietbi.SizeMode = PictureBoxSizeMode.Zoom;
             }
+
+            if (fullPath == null)
+            {
+                MessageBox.Show("Không tìm thấy file ảnh: " + normalized, "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (var fs = new FileStream(fullPath, FileMode.Open, FileAccess.Read))
+            using (var imgTemp = Image.FromStream(fs))
+            {
+                picAnhthietbi.Image = new Bitmap(imgTemp);
+            }
+            picAnhthietbi.SizeMode = PictureBoxSizeMode.Zoom;
         }
 
         private void dgridThietbi_CellClick(object sender, DataGridViewCellEventArgs e)
