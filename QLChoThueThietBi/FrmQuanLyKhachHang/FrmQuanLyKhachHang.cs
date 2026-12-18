@@ -90,14 +90,12 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
             txtMaKH.Focus();
         }
 
-        // Nút Làm mới
         private void btnLam_Click(object sender, EventArgs e)
         {
             ResetInputs();
             LoadKhachThue();
         }
 
-        // Nút Đóng
         private void btnDong_Click(object sender, EventArgs e)
         {
             this.Close();
