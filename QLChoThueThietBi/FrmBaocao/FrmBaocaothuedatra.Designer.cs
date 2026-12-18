@@ -65,6 +65,7 @@
             this.cbotrangthai.Name = "cbotrangthai";
             this.cbotrangthai.Size = new System.Drawing.Size(131, 28);
             this.cbotrangthai.TabIndex = 57;
+            this.cbotrangthai.SelectedIndexChanged += new System.EventHandler(this.cbotrangthai_SelectedIndexChanged);
             // 
             // label10
             // 
@@ -74,7 +75,7 @@
             this.label10.Size = new System.Drawing.Size(84, 20);
             this.label10.TabIndex = 71;
             this.label10.Text = "Trạng thái:";
-            this.label10.Click += new System.EventHandler(this.label10_Click);
+    //        this.label10.Click += new System.EventHandler(this.label10_Click);
             // 
             // mskdenngay
             // 
@@ -215,6 +216,7 @@
             this.Controls.Add(this.btninra);
             this.Name = "FrmBaocaothuedatra";
             this.Text = "FrmBaocaothuedatra";
+            this.Load += new System.EventHandler(this.FrmBaocaothuedatra_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.charthopdong)).EndInit();
             this.ResumeLayout(false);

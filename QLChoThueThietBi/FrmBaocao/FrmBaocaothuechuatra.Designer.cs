@@ -80,7 +80,6 @@ namespace QLChoThueThietBi.FrmBaocao
             this.label8.Size = new System.Drawing.Size(655, 48);
             this.label8.TabIndex = 49;
             this.label8.Text = "DANH SÁCH THUÊ THIẾT BỊ TRỄ HẠN";
-           // this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // btnluu
             // 
@@ -91,7 +90,7 @@ namespace QLChoThueThietBi.FrmBaocao
             this.btnluu.TabIndex = 48;
             this.btnluu.Text = "Lưu";
             this.btnluu.UseVisualStyleBackColor = false;
-            //this.btnluu.Click += new System.EventHandler(this.btnluu_Click);
+            this.btnluu.Click += new System.EventHandler(this.btnluu_Click);
             // 
             // btndong
             // 
@@ -102,7 +101,7 @@ namespace QLChoThueThietBi.FrmBaocao
             this.btndong.TabIndex = 47;
             this.btndong.Text = "Đóng";
             this.btndong.UseVisualStyleBackColor = false;
-           // this.btndong.Click += new System.EventHandler(this.btndong_Click);
+            this.btndong.Click += new System.EventHandler(this.btndong_Click);
             // 
             // btnlammoi
             // 
@@ -113,7 +112,7 @@ namespace QLChoThueThietBi.FrmBaocao
             this.btnlammoi.TabIndex = 46;
             this.btnlammoi.Text = "Làm mới ";
             this.btnlammoi.UseVisualStyleBackColor = false;
-          //  this.btnlammoi.Click += new System.EventHandler(this.btnlammoi_Click);
+            this.btnlammoi.Click += new System.EventHandler(this.btnlammoi_Click);
             // 
             // btninra
             // 
@@ -124,7 +123,7 @@ namespace QLChoThueThietBi.FrmBaocao
             this.btninra.TabIndex = 45;
             this.btninra.Text = "In ra";
             this.btninra.UseVisualStyleBackColor = false;
-          //  this.btninra.Click += new System.EventHandler(this.btninra_Click);
+            this.btninra.Click += new System.EventHandler(this.btninra_Click);
             // 
             // mskdenngay
             // 
@@ -187,7 +186,6 @@ namespace QLChoThueThietBi.FrmBaocao
             this.label3.Size = new System.Drawing.Size(165, 20);
             this.label3.TabIndex = 2;
             this.label3.Text = "Tổng tiền phạt trễ hạn";
-          //  this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // groupBox1
             // 
@@ -203,7 +201,6 @@ namespace QLChoThueThietBi.FrmBaocao
             this.groupBox1.TabIndex = 41;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "THÔNG TIN CHI TIẾT";
-           // this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
             // tongtienphattrehan
             // 
@@ -218,7 +215,6 @@ namespace QLChoThueThietBi.FrmBaocao
             this.txttongthoigiantre.Name = "txttongthoigiantre";
             this.txttongthoigiantre.Size = new System.Drawing.Size(135, 26);
             this.txttongthoigiantre.TabIndex = 20;
-           // this.txttongthoigiantre.TextChanged += new System.EventHandler(this.textBox4_TextChanged);
             // 
             // txttongsodontrehan
             // 
@@ -226,7 +222,6 @@ namespace QLChoThueThietBi.FrmBaocao
             this.txttongsodontrehan.Name = "txttongsodontrehan";
             this.txttongsodontrehan.Size = new System.Drawing.Size(135, 26);
             this.txttongsodontrehan.TabIndex = 19;
-          //  this.txttongsodontrehan.TextChanged += new System.EventHandler(this.textBox3_TextChanged);
             // 
             // label2
             // 
@@ -275,7 +270,6 @@ namespace QLChoThueThietBi.FrmBaocao
             this.chart1.Size = new System.Drawing.Size(502, 216);
             this.chart1.TabIndex = 57;
             this.chart1.Text = "chart1";
-         //   this.chart1.Click += new System.EventHandler(this.chart1_Click);
             // 
             // FrmBaocaothuechuatra
             // 
@@ -301,6 +295,7 @@ namespace QLChoThueThietBi.FrmBaocao
             this.Controls.Add(this.groupBox1);
             this.Name = "FrmBaocaothuechuatra";
             this.Text = "FrmBaocaothuechuatra";
+            this.Load += new System.EventHandler(this.FrmBaocaothuechuatra_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();

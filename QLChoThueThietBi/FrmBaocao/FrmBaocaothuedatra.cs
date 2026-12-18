@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-
 using System.Data;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Text;
-using System.Drawing;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using QLChoThueThietBi;
@@ -24,14 +23,11 @@ namespace QLChoThueThietBi.FrmBaocao
         {
             Function.Connect();
 
-            // Đổ dữ liệu vào ComboBox trạng thái
+            cbotrangthai.DropDownStyle = ComboBoxStyle.DropDownList;
             LoadTrangThai();
-
-            // Mặc định để trống ngày = lấy tất cả
             msktungay.Text = "";
             mskdenngay.Text = "";
 
-            // Load dữ liệu ban đầu
             LoadData();
         }
 
@@ -39,17 +35,33 @@ namespace QLChoThueThietBi.FrmBaocao
         {
             cbotrangthai.Items.Clear();
             cbotrangthai.Items.Add("Tất cả");
+            cbotrangthai.Items.Add("Chưa trả");
 
-            // Lấy danh sách trạng thái thực tế từ database
-            string sql = "SELECT DISTINCT TrangThai FROM tblDonDatThue ORDER BY TrangThai";
+         
+            string sql = @"SELECT DISTINCT TrangThai
+                           FROM tblThanhToan
+                           WHERE TrangThai IS NOT NULL AND LTRIM(RTRIM(TrangThai)) <> N''
+                           ORDER BY TrangThai";
             DataTable dt = Function.GetDataToTable(sql);
 
             foreach (DataRow row in dt.Rows)
             {
-                cbotrangthai.Items.Add(row["TrangThai"].ToString());
+                string tt = row["TrangThai"].ToString().Trim();
+                if (!cbotrangthai.Items.Contains(tt))
+                {
+                    cbotrangthai.Items.Add(tt);
+                }
             }
 
-            cbotrangthai.SelectedIndex = 0; // Mặc định "Tất cả"
+            cbotrangthai.SelectedIndex = 0; 
+        }
+
+        private string GetTrangThaiSelectExpr()
+        {
+            return @"CASE 
+                        WHEN bb.MaBienBanTra IS NULL THEN N'Chưa trả'
+                        ELSE ISNULL(tt.TrangThai, N'Chưa thanh toán')
+                     END";
         }
 
         private void LoadData()
@@ -61,7 +73,6 @@ namespace QLChoThueThietBi.FrmBaocao
                 DataTable dt = Function.GetDataToTable(sql);
                 dataGridView1.DataSource = dt;
 
-                // Định dạng DataGridView
                 if (dataGridView1.Columns.Count > 0)
                 {
                     dataGridView1.Columns["MaDonDat"].HeaderText = "Mã đơn";
@@ -71,13 +82,17 @@ namespace QLChoThueThietBi.FrmBaocao
                     dataGridView1.Columns["TienCoc"].HeaderText = "Tiền cọc";
                     dataGridView1.Columns["TrangThai"].HeaderText = "Trạng thái";
 
+                    dataGridView1.Columns["NgayThue"].DefaultCellStyle.Format = "dd/MM/yyyy";
+                    dataGridView1.Columns["NgayTra"].DefaultCellStyle.Format = "dd/MM/yyyy";
+                    dataGridView1.Columns["TienCoc"].DefaultCellStyle.Format = "N0";
+
                     dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                     dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                     dataGridView1.ReadOnly = true;
                     dataGridView1.AllowUserToAddRows = false;
                 }
 
-                // Vẽ biểu đồ
+   
                 VeBieuDo();
             }
             catch (Exception ex)
@@ -88,27 +103,33 @@ namespace QLChoThueThietBi.FrmBaocao
 
         private string BuildSqlQuery()
         {
-            string sql = @"SELECT d.MaDonDat, k.TenKH, d.NgayThue, d.NgayTra, d.TienCoc, d.TrangThai
+            string trangThaiExpr = GetTrangThaiSelectExpr();
+
+            string sql = @"SELECT d.MaDonDat, k.TenKH, d.NgayThue, d.NgayTra, d.TienCoc,
+                                  " + trangThaiExpr + @" AS TrangThai
                            FROM tblDonDatThue d
                            INNER JOIN tblKhachThue k ON d.MaKH = k.MaKH
+                           LEFT JOIN tblBanGiao bg ON d.MaDonDat = bg.MaDonDat
+                           LEFT JOIN tblBienBanTra bb ON bg.MaBanGiao = bb.MaBanGiao
+                           LEFT JOIN tblThanhToan tt ON d.MaDonDat = tt.MaDonDat
                            WHERE 1=1";
 
-            // Lọc theo ngày
             DateTime tuNgay, denNgay;
-            if (DateTime.TryParse(msktungay.Text, out tuNgay))
+            if (DateTime.TryParseExact(msktungay.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out tuNgay) ||
+                DateTime.TryParse(msktungay.Text, out tuNgay))
             {
-                sql += " AND d.NgayThue >= '" + tuNgay.ToString("yyyy-MM-dd") + "'";
+                sql += " AND CAST(d.NgayThue AS DATE) >= '" + tuNgay.ToString("yyyy-MM-dd") + "'";
             }
-            if (DateTime.TryParse(mskdenngay.Text, out denNgay))
+            if (DateTime.TryParseExact(mskdenngay.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out denNgay) ||
+                DateTime.TryParse(mskdenngay.Text, out denNgay))
             {
-                sql += " AND d.NgayThue <= '" + denNgay.ToString("yyyy-MM-dd") + "'";
+                sql += " AND CAST(d.NgayThue AS DATE) <= '" + denNgay.ToString("yyyy-MM-dd") + "'";
             }
 
-            // Lọc theo trạng thái
-            if (cbotrangthai.SelectedIndex > 0 && cbotrangthai.SelectedItem != null)
+            string trangThai = cbotrangthai.Text.Trim();
+            if (!string.IsNullOrEmpty(trangThai) && trangThai != "Tất cả")
             {
-                string trangThai = cbotrangthai.SelectedItem.ToString();
-                sql += " AND d.TrangThai = N'" + trangThai.Replace("'", "''") + "'";
+                sql += " AND (" + trangThaiExpr + ") = N'" + trangThai.Replace("'", "''") + "'";
             }
 
             sql += " ORDER BY d.NgayThue DESC";
@@ -122,36 +143,40 @@ namespace QLChoThueThietBi.FrmBaocao
                 charthopdong.Series.Clear();
                 charthopdong.Titles.Clear();
 
-                // Tạo series mới
                 Series series = new Series("Số lượng");
                 series.ChartType = SeriesChartType.Pie;
                 series.IsValueShownAsLabel = true;
                 series.Label = "#VALX: #PERCENT{P1}";
                 series.LegendText = "#VALX (#VALY)";
 
-                // SQL lấy số lượng theo trạng thái (áp dụng cùng bộ lọc ngày)
-                string sql = @"SELECT TrangThai, COUNT(*) AS SoLuong
-                               FROM tblDonDatThue
+                string trangThaiExpr = GetTrangThaiSelectExpr();
+
+                string sql = @"SELECT " + trangThaiExpr + @" AS TrangThai, COUNT(*) AS SoLuong
+                               FROM tblDonDatThue d
+                               LEFT JOIN tblBanGiao bg ON d.MaDonDat = bg.MaDonDat
+                               LEFT JOIN tblBienBanTra bb ON bg.MaBanGiao = bb.MaBanGiao
+                               LEFT JOIN tblThanhToan tt ON d.MaDonDat = tt.MaDonDat
                                WHERE 1=1";
 
                 DateTime tuNgay, denNgay;
-                if (DateTime.TryParse(msktungay.Text, out tuNgay))
+                if (DateTime.TryParseExact(msktungay.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out tuNgay) ||
+                    DateTime.TryParse(msktungay.Text, out tuNgay))
                 {
-                    sql += " AND NgayThue >= '" + tuNgay.ToString("yyyy-MM-dd") + "'";
+                    sql += " AND CAST(d.NgayThue AS DATE) >= '" + tuNgay.ToString("yyyy-MM-dd") + "'";
                 }
-                if (DateTime.TryParse(mskdenngay.Text, out denNgay))
+                if (DateTime.TryParseExact(mskdenngay.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out denNgay) ||
+                    DateTime.TryParse(mskdenngay.Text, out denNgay))
                 {
-                    sql += " AND NgayThue <= '" + denNgay.ToString("yyyy-MM-dd") + "'";
-                }
-
-                // Nếu chọn trạng thái cụ thể thì cũng lọc
-                if (cbotrangthai.SelectedIndex > 0 && cbotrangthai.SelectedItem != null)
-                {
-                    string trangThai = cbotrangthai.SelectedItem.ToString();
-                    sql += " AND TrangThai = N'" + trangThai.Replace("'", "''") + "'";
+                    sql += " AND CAST(d.NgayThue AS DATE) <= '" + denNgay.ToString("yyyy-MM-dd") + "'";
                 }
 
-                sql += " GROUP BY TrangThai ORDER BY TrangThai";
+                string trangThai = cbotrangthai.Text.Trim();
+                if (!string.IsNullOrEmpty(trangThai) && trangThai != "Tất cả")
+                {
+                    sql += " AND (" + trangThaiExpr + ") = N'" + trangThai.Replace("'", "''") + "'";
+                }
+
+                sql += " GROUP BY " + trangThaiExpr + " ORDER BY TrangThai";
 
                 DataTable dt = Function.GetDataToTable(sql);
 
@@ -164,14 +189,17 @@ namespace QLChoThueThietBi.FrmBaocao
 
                 charthopdong.Series.Add(series);
 
-                // Tiêu đề biểu đồ
+            
                 Title title = new Title("SỐ LƯỢNG HỢP ĐỒNG THEO TRẠNG THÁI");
                 title.Font = new Font("Segoe UI", 12, FontStyle.Bold);
                 charthopdong.Titles.Add(title);
 
-                // Legend
-                charthopdong.Legends[0].Enabled = true;
-                charthopdong.Legends[0].Docking = Docking.Right;
+            
+                if (charthopdong.Legends.Count > 0)
+                {
+                    charthopdong.Legends[0].Enabled = true;
+                    charthopdong.Legends[0].Docking = Docking.Right;
+                }
             }
             catch (Exception ex)
             {
@@ -179,7 +207,7 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
-        // ==================== SỰ KIỆN NÚT ====================
+      
 
         private void btnlammoi_Click(object sender, EventArgs e)
         {
@@ -212,7 +240,7 @@ namespace QLChoThueThietBi.FrmBaocao
                 {
                     using (StreamWriter sw = new StreamWriter(sfd.FileName, false, Encoding.UTF8))
                     {
-                        // Header
+                        
                         for (int i = 0; i < dataGridView1.Columns.Count; i++)
                         {
                             sw.Write(dataGridView1.Columns[i].HeaderText);
@@ -220,7 +248,7 @@ namespace QLChoThueThietBi.FrmBaocao
                         }
                         sw.WriteLine();
 
-                        // Dữ liệu
+                        
                         foreach (DataGridViewRow row in dataGridView1.Rows)
                         {
                             if (!row.IsNewRow)
@@ -252,12 +280,12 @@ namespace QLChoThueThietBi.FrmBaocao
                 return;
             }
 
-            // In đơn giản bằng PrintPreview
+         
             PrintPreviewDialog printPreview = new PrintPreviewDialog();
             printPreview.Document = new System.Drawing.Printing.PrintDocument();
             printPreview.Document.PrintPage += (s, ev) =>
             {
-                // Tiêu đề
+               
                 ev.Graphics.DrawString("BÁO CÁO HỢP ĐỒNG THEO TRẠNG THÁI",
                     new Font("Arial", 16, FontStyle.Bold),
                     Brushes.Black, 50, 30);
@@ -266,13 +294,13 @@ namespace QLChoThueThietBi.FrmBaocao
                     new Font("Arial", 10),
                     Brushes.Black, 50, 70);
 
-                // Vẽ DataGridView đơn giản
+               
                 int y = 110;
                 int x = 50;
                 Font fontHeader = new Font("Arial", 9, FontStyle.Bold);
                 Font fontData = new Font("Arial", 8);
 
-                // Header
+               
                 foreach (DataGridViewColumn col in dataGridView1.Columns)
                 {
                     ev.Graphics.DrawString(col.HeaderText, fontHeader, Brushes.Black, x, y);
@@ -280,7 +308,7 @@ namespace QLChoThueThietBi.FrmBaocao
                 }
 
                 y += 25;
-                // Dữ liệu (chỉ in 20 dòng đầu để tránh tràn trang)
+             
                 int rowCount = 0;
                 foreach (DataGridViewRow row in dataGridView1.Rows)
                 {
@@ -309,7 +337,7 @@ namespace QLChoThueThietBi.FrmBaocao
             printPreview.ShowDialog();
         }
 
-        // ==================== SỰ KIỆN LỌC TỰ ĐỘNG ====================
+        
 
         private void cbotrangthai_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -329,10 +357,7 @@ namespace QLChoThueThietBi.FrmBaocao
                 LoadData();
         }
 
-        // Sự kiện label10_Click đã có trong designer (nếu cần có thể xóa)
-        private void label10_Click(object sender, EventArgs e)
-        {
-            // Không làm gì
-        }
+       
     }
 }
+

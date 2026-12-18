@@ -56,8 +56,8 @@ namespace QLChoThueThietBi.FrmBaocao
 
         private void Load_DataGridView(string maDonDat)
         {
-            string sql = "SELECT ct.MaTB, tb.TenTB, ct.SoLuong, tb.GiaThueTheoNgay, " +
-                         "(CAST(ct.SoLuong AS BIGINT) * tb.GiaThueTheoNgay) AS ThanhTienNgay " +
+            string sql = "SELECT ct.MaTB, tb.TenTB, ct.PhiTraTre AS SoLuong, tb.GiaThietBi AS GiaThueTheoNgay, " +
+                         "(CAST(1 AS BIGINT) * tb.GiaThietBi) AS ThanhTienNgay " +
                          "FROM tblChiTietThue ct " +
                          "INNER JOIN tblThietBi tb ON ct.MaTB = tb.MaTB " +
                          "WHERE ct.MaDonDat = N'" + maDonDat.Replace("'", "''") + "'";
@@ -111,7 +111,7 @@ namespace QLChoThueThietBi.FrmBaocao
                 mskngaytrahientai.Text = ngayTraRaw;
 
             txttrangthaidonthue.Text = Function.GetFieldValues(
-                "SELECT TrangThai FROM tblDonDatThue WHERE MaDonDat = N'" + maSafe + "'");
+                "SELECT TrangThai FROM tblThanhToan WHERE MaDonDat = N'" + maSafe + "'");
 
             mskngaytramoi.Text = "";
             txtphigiahan.Text = "";
@@ -180,8 +180,11 @@ namespace QLChoThueThietBi.FrmBaocao
                               "INNER JOIN tblThietBi tb ON ctKhac.MaTB = tb.MaTB " +
                               "WHERE ctHienTai.MaDonDat = N'" + maSafe + "' " +
                               "AND dtKhac.MaDonDat <> N'" + maSafe + "' " +
-                              "AND ISNULL(dtKhac.TrangThai, N'') NOT LIKE N'%Hủy%' " +
-                              "AND ISNULL(dtKhac.TrangThai, N'') NOT LIKE N'%Đã trả%' " +
+                              "AND NOT EXISTS (" +
+                              "    SELECT 1 FROM tblBanGiao bg " +
+                              "    INNER JOIN tblBienBanTra bbt ON bg.MaBanGiao = bbt.MaBanGiao " +
+                              "    WHERE bg.MaDonDat = dtKhac.MaDonDat" +
+                              ") " +
                               "AND dtKhac.NgayThue <= '" + denNgaySql + "' " +
                               "AND dtKhac.NgayTra >= '" + tuNgaySql + "'";
 

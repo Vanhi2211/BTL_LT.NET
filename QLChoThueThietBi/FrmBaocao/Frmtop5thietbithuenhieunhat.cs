@@ -32,6 +32,7 @@ namespace QLChoThueThietBi.FrmBaocao
             {
                 Function.Connect();
                 txttongsoluotthue.Enabled = false;
+                cboloaithietbi.DropDownStyle = ComboBoxStyle.DropDownList;
 
                 LoadComboLoaiThietBi();
 
@@ -63,7 +64,11 @@ namespace QLChoThueThietBi.FrmBaocao
 
             foreach (DataRow row in dt.Rows)
             {
-                cboloaithietbi.Items.Add(row["TenNhom"].ToString());
+                string tenNhom = row["TenNhom"].ToString().Trim();
+                if (!string.IsNullOrEmpty(tenNhom) && !cboloaithietbi.Items.Contains(tenNhom))
+                {
+                    cboloaithietbi.Items.Add(tenNhom);
+                }
             }
 
             cboloaithietbi.SelectedIndex = 0;
@@ -86,7 +91,10 @@ namespace QLChoThueThietBi.FrmBaocao
         private bool TryParseNgay(MaskedTextBox msk, out DateTime ngay)
         {
             ngay = DateTime.MinValue;
-            string raw = msk.Text.Replace("/", "").Trim();
+            msk.TextMaskFormat = MaskFormat.ExcludePromptAndLiterals;
+            string raw = msk.Text.Trim();
+            msk.TextMaskFormat = MaskFormat.IncludePromptAndLiterals;
+
             if (string.IsNullOrEmpty(raw))
                 return false;
 
@@ -104,9 +112,9 @@ namespace QLChoThueThietBi.FrmBaocao
             if (TryParseNgay(mskdenngay, out DateTime denNgay))
                 filter += " AND CAST(ddt.NgayThue AS DATE) <= '" + denNgay.ToString("yyyy-MM-dd") + "'";
 
-            if (cboloaithietbi.SelectedIndex > 0 && cboloaithietbi.SelectedItem != null)
+            if (cboloaithietbi.SelectedIndex > 0 && cboloaithietbi.SelectedItem != null && !(cboloaithietbi.SelectedItem is DataRowView))
             {
-                string tenNhom = cboloaithietbi.SelectedItem.ToString();
+                string tenNhom = cboloaithietbi.SelectedItem.ToString().Trim();
                 filter += " AND ntb.TenNhom = N'" + tenNhom.Replace("'", "''") + "'";
             }
 
@@ -121,7 +129,7 @@ namespace QLChoThueThietBi.FrmBaocao
 
                 string sql = "SELECT TOP 5 tb.MaTB, tb.TenTB, ISNULL(ntb.TenNhom, N'') AS TenNhom, " +
                              "COUNT(DISTINCT ctt.MaDonDat) AS SoLuotThue, " +
-                             "ISNULL(SUM(ctt.SoLuong), 0) AS TongSoLuongThue " +
+                             "COUNT(ctt.MaTB) AS TongSoLuongThue " +
                              "FROM tblChiTietThue ctt " +
                              "INNER JOIN tblDonDatThue ddt ON ctt.MaDonDat = ddt.MaDonDat " +
                              "INNER JOIN tblThietBi tb ON ctt.MaTB = tb.MaTB " +
@@ -141,7 +149,7 @@ namespace QLChoThueThietBi.FrmBaocao
                                  filter;
 
                 DataTable dtTong = Function.GetDataToTable(sqlTong);
-                int tongLuot = (dtTong != null && dtTong.Rows.Count > 0)
+                int tongLuot = (dtTong != null && dtTong.Rows.Count > 0 && dtTong.Rows[0]["TongLuot"] != DBNull.Value)
                     ? Convert.ToInt32(dtTong.Rows[0]["TongLuot"])
                     : 0;
                 txttongsoluotthue.Text = tongLuot.ToString("N0");
@@ -190,7 +198,7 @@ namespace QLChoThueThietBi.FrmBaocao
                     foreach (DataRow row in tblTop5.Rows)
                     {
                         string tenTB = row["TenTB"].ToString();
-                        int soLuot = Convert.ToInt32(row["SoLuotThue"]);
+                        int soLuot = row["SoLuotThue"] == DBNull.Value ? 0 : Convert.ToInt32(row["SoLuotThue"]);
                         series.Points.AddXY(tenTB, soLuot);
                     }
                 }
@@ -349,14 +357,14 @@ namespace QLChoThueThietBi.FrmBaocao
         private void msktungay_Leave(object sender, EventArgs e)
         {
             if (isLoading) return;
-            if (!string.IsNullOrWhiteSpace(msktungay.Text) && msktungay.Text != "  /  /")
+            if (TryParseNgay(msktungay, out _))
                 Load_DataGridView();
         }
 
         private void mskdenngay_Leave(object sender, EventArgs e)
         {
             if (isLoading) return;
-            if (!string.IsNullOrWhiteSpace(mskdenngay.Text) && mskdenngay.Text != "  /  /")
+            if (TryParseNgay(mskdenngay, out _))
                 Load_DataGridView();
         }
 

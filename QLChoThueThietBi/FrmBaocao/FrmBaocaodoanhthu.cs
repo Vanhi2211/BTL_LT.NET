@@ -122,7 +122,7 @@ namespace QLChoThueThietBi.FrmBaocao
                     tt.NgayThanhToan,
                     ISNULL(tt.TongTienGoc, 0) AS TongTienGoc,
                     ISNULL(tt.TongPhuPhi, 0) AS TongPhuPhi,
-                    ISNULL(tt.TongThanhToan, 0) AS TongThanhToan,
+                    (ISNULL(tt.TongTienGoc, 0) + ISNULL(tt.TongPhuPhi, 0)) AS TongThanhToan,
                     tt.TrangThai
                 FROM tblThanhtoan tt
                 INNER JOIN tblBienBanTra bbt ON tt.MaBienBanTra = bbt.MaBienBanTra

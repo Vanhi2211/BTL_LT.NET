@@ -13,7 +13,7 @@ namespace QLChoThueThietBi
         public static void Connect()
         {
             // Đổi Data Source cho đúng tên SQL Server trên máy của bạn
-            connString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Quanlichothuethietbi;Integrated Security=True;Encrypt=False";
+            connString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=QLCHOTHUETHIETBI_DULIEU;Integrated Security=True;Encrypt=False";
             Conn = new SqlConnection();
             Conn.ConnectionString = connString;
             if (Conn.State != ConnectionState.Open)

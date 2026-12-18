@@ -56,7 +56,7 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(144, 286);
+            this.dataGridView1.Location = new System.Drawing.Point(144, 272);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
@@ -77,7 +77,7 @@
             // btndong
             // 
             this.btndong.BackColor = System.Drawing.Color.SkyBlue;
-            this.btndong.Location = new System.Drawing.Point(795, 737);
+            this.btndong.Location = new System.Drawing.Point(790, 719);
             this.btndong.Name = "btndong";
             this.btndong.Size = new System.Drawing.Size(83, 54);
             this.btndong.TabIndex = 47;
@@ -87,7 +87,7 @@
             // btnlammoi
             // 
             this.btnlammoi.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnlammoi.Location = new System.Drawing.Point(605, 737);
+            this.btnlammoi.Location = new System.Drawing.Point(605, 710);
             this.btnlammoi.Name = "btnlammoi";
             this.btnlammoi.Size = new System.Drawing.Size(83, 54);
             this.btnlammoi.TabIndex = 46;
@@ -97,7 +97,7 @@
             // btninra
             // 
             this.btninra.BackColor = System.Drawing.Color.SkyBlue;
-            this.btninra.Location = new System.Drawing.Point(403, 737);
+            this.btninra.Location = new System.Drawing.Point(400, 710);
             this.btninra.Name = "btninra";
             this.btninra.Size = new System.Drawing.Size(83, 54);
             this.btninra.TabIndex = 45;
@@ -107,7 +107,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(140, 263);
+            this.label6.Location = new System.Drawing.Point(140, 249);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(129, 20);
             this.label6.TabIndex = 42;
@@ -203,7 +203,7 @@
             // btnluu
             // 
             this.btnluu.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnluu.Location = new System.Drawing.Point(212, 737);
+            this.btnluu.Location = new System.Drawing.Point(214, 710);
             this.btnluu.Name = "btnluu";
             this.btnluu.Size = new System.Drawing.Size(83, 54);
             this.btnluu.TabIndex = 44;
@@ -216,7 +216,7 @@
             this.charttop5.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             this.charttop5.Legends.Add(legend1);
-            this.charttop5.Location = new System.Drawing.Point(144, 456);
+            this.charttop5.Location = new System.Drawing.Point(144, 430);
             this.charttop5.Name = "charttop5";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
@@ -230,7 +230,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1169, 812);
+            this.ClientSize = new System.Drawing.Size(1169, 777);
             this.Controls.Add(this.charttop5);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.label8);
