@@ -34,9 +34,9 @@
             this.lblDN = new System.Windows.Forms.Label();
             this.lblTendangnhap = new System.Windows.Forms.Label();
             this.lblMatkhau = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.txtTendangnhap = new System.Windows.Forms.TextBox();
+            this.txtMatkhau = new System.Windows.Forms.TextBox();
+            this.chkHienmk = new System.Windows.Forms.CheckBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
@@ -52,6 +52,7 @@
             this.btnDangnhap.TabIndex = 0;
             this.btnDangnhap.Text = "Đăng nhập";
             this.btnDangnhap.UseVisualStyleBackColor = false;
+            this.btnDangnhap.Click += new System.EventHandler(this.btnDangnhap_Click);
             // 
             // btnThoat
             // 
@@ -63,6 +64,7 @@
             this.btnThoat.TabIndex = 1;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = false;
+            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
             // 
             // lblDN
             // 
@@ -95,31 +97,31 @@
             this.lblMatkhau.TabIndex = 4;
             this.lblMatkhau.Text = "Mật khẩu";
             // 
-            // textBox1
+            // txtTendangnhap
             // 
-            this.textBox1.Location = new System.Drawing.Point(456, 125);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(276, 22);
-            this.textBox1.TabIndex = 5;
+            this.txtTendangnhap.Location = new System.Drawing.Point(456, 125);
+            this.txtTendangnhap.Name = "txtTendangnhap";
+            this.txtTendangnhap.Size = new System.Drawing.Size(276, 22);
+            this.txtTendangnhap.TabIndex = 5;
             // 
-            // textBox2
+            // txtMatkhau
             // 
-            this.textBox2.Location = new System.Drawing.Point(456, 204);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(276, 22);
-            this.textBox2.TabIndex = 6;
+            this.txtMatkhau.Location = new System.Drawing.Point(456, 204);
+            this.txtMatkhau.Name = "txtMatkhau";
+            this.txtMatkhau.Size = new System.Drawing.Size(276, 22);
+            this.txtMatkhau.TabIndex = 6;
             // 
-            // checkBox1
+            // chkHienmk
             // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBox1.Location = new System.Drawing.Point(518, 257);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(139, 24);
-            this.checkBox1.TabIndex = 7;
-            this.checkBox1.Text = "Hiện mật khẩu";
-            this.checkBox1.UseVisualStyleBackColor = true;
-            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
+            this.chkHienmk.AutoSize = true;
+            this.chkHienmk.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkHienmk.Location = new System.Drawing.Point(518, 257);
+            this.chkHienmk.Name = "chkHienmk";
+            this.chkHienmk.Size = new System.Drawing.Size(139, 24);
+            this.chkHienmk.TabIndex = 7;
+            this.chkHienmk.Text = "Hiện mật khẩu";
+            this.chkHienmk.UseVisualStyleBackColor = true;
+            this.chkHienmk.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // panel1
             // 
@@ -145,9 +147,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.checkBox1);
-            this.Controls.Add(this.textBox2);
-            this.Controls.Add(this.textBox1);
+            this.Controls.Add(this.chkHienmk);
+            this.Controls.Add(this.txtMatkhau);
+            this.Controls.Add(this.txtTendangnhap);
             this.Controls.Add(this.lblMatkhau);
             this.Controls.Add(this.lblTendangnhap);
             this.Controls.Add(this.lblDN);
@@ -155,6 +157,7 @@
             this.Controls.Add(this.btnDangnhap);
             this.Name = "FrmDangNhap";
             this.Text = "FrmDangNhap";
+            this.Load += new System.EventHandler(this.FrmDangNhap_Load);
             this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -168,9 +171,9 @@
         private System.Windows.Forms.Label lblDN;
         private System.Windows.Forms.Label lblTendangnhap;
         private System.Windows.Forms.Label lblMatkhau;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.CheckBox checkBox1;
+        private System.Windows.Forms.TextBox txtTendangnhap;
+        private System.Windows.Forms.TextBox txtMatkhau;
+        private System.Windows.Forms.CheckBox chkHienmk;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
     }

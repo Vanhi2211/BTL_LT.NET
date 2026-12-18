@@ -26,5 +26,10 @@ namespace QLChoThueThietBi.FrmBaocao
         {
 
         }
+
+        private void FrmBaocaodoanhthu_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

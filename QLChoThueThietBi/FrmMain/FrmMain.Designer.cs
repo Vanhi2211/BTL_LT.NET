@@ -41,16 +41,16 @@
             this.mnuNhantrathietbi = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuThanhtoan = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuBaocao = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuTaikhoan = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuDangnhap = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuDangxuat = new System.Windows.Forms.ToolStripMenuItem();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.mnuQuanlytaikhoan = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuThoat = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuDoanhthu = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuThietbithuetrehan = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuThietbithuenhieunhat = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuHopdongtheotrangthai = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuTaikhoan = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuDangnhap = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuDangxuat = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuQuanlytaikhoan = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuThoat = new System.Windows.Forms.ToolStripMenuItem();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.mnuTrangchu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -91,14 +91,14 @@
             // mnuThietbi
             // 
             this.mnuThietbi.Name = "mnuThietbi";
-            this.mnuThietbi.Size = new System.Drawing.Size(224, 28);
+            this.mnuThietbi.Size = new System.Drawing.Size(185, 28);
             this.mnuThietbi.Text = "Thiết bị";
             this.mnuThietbi.Click += new System.EventHandler(this.mnuThietbi_Click);
             // 
             // mnuKhachhang
             // 
             this.mnuKhachhang.Name = "mnuKhachhang";
-            this.mnuKhachhang.Size = new System.Drawing.Size(224, 28);
+            this.mnuKhachhang.Size = new System.Drawing.Size(185, 28);
             this.mnuKhachhang.Text = "Khách hàng";
             this.mnuKhachhang.Click += new System.EventHandler(this.mnuKhachhang_Click);
             // 
@@ -160,53 +160,6 @@
             this.mnuBaocao.Size = new System.Drawing.Size(85, 27);
             this.mnuBaocao.Text = "Báo cáo";
             // 
-            // mnuTaikhoan
-            // 
-            this.mnuTaikhoan.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mnuDangnhap,
-            this.mnuDangxuat,
-            this.mnuQuanlytaikhoan});
-            this.mnuTaikhoan.Name = "mnuTaikhoan";
-            this.mnuTaikhoan.Size = new System.Drawing.Size(96, 27);
-            this.mnuTaikhoan.Text = "Tài khoản";
-            this.mnuTaikhoan.Click += new System.EventHandler(this.tàiKhoảnToolStripMenuItem_Click);
-            // 
-            // mnuDangnhap
-            // 
-            this.mnuDangnhap.Name = "mnuDangnhap";
-            this.mnuDangnhap.Size = new System.Drawing.Size(229, 28);
-            this.mnuDangnhap.Text = "Đăng nhập";
-            this.mnuDangnhap.Click += new System.EventHandler(this.mnuDangnhap_Click);
-            // 
-            // mnuDangxuat
-            // 
-            this.mnuDangxuat.Name = "mnuDangxuat";
-            this.mnuDangxuat.Size = new System.Drawing.Size(229, 28);
-            this.mnuDangxuat.Text = "Đăng xuất";
-            // 
-            // panel1
-            // 
-            this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
-            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.panel1.Location = new System.Drawing.Point(0, 42);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(916, 426);
-            this.panel1.TabIndex = 1;
-            // 
-            // mnuQuanlytaikhoan
-            // 
-            this.mnuQuanlytaikhoan.Name = "mnuQuanlytaikhoan";
-            this.mnuQuanlytaikhoan.Size = new System.Drawing.Size(229, 28);
-            this.mnuQuanlytaikhoan.Text = "Quản lý tài khoản";
-            this.mnuQuanlytaikhoan.Click += new System.EventHandler(this.mnuQuanlytaikhoan_Click);
-            // 
-            // mnuThoat
-            // 
-            this.mnuThoat.Name = "mnuThoat";
-            this.mnuThoat.Size = new System.Drawing.Size(68, 27);
-            this.mnuThoat.Text = "Thoát";
-            this.mnuThoat.Click += new System.EventHandler(this.mnuThoat_Click);
-            // 
             // mnuDoanhthu
             // 
             this.mnuDoanhthu.Name = "mnuDoanhthu";
@@ -234,6 +187,54 @@
             this.mnuHopdongtheotrangthai.Size = new System.Drawing.Size(291, 28);
             this.mnuHopdongtheotrangthai.Text = "Hợp đồng theo trạng thái";
             this.mnuHopdongtheotrangthai.Click += new System.EventHandler(this.mnuHopdongtheotrangthai_Click);
+            // 
+            // mnuTaikhoan
+            // 
+            this.mnuTaikhoan.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuDangnhap,
+            this.mnuDangxuat,
+            this.mnuQuanlytaikhoan});
+            this.mnuTaikhoan.Name = "mnuTaikhoan";
+            this.mnuTaikhoan.Size = new System.Drawing.Size(96, 27);
+            this.mnuTaikhoan.Text = "Tài khoản";
+            this.mnuTaikhoan.Click += new System.EventHandler(this.tàiKhoảnToolStripMenuItem_Click);
+            // 
+            // mnuDangnhap
+            // 
+            this.mnuDangnhap.Name = "mnuDangnhap";
+            this.mnuDangnhap.Size = new System.Drawing.Size(229, 28);
+            this.mnuDangnhap.Text = "Đăng nhập";
+            this.mnuDangnhap.Click += new System.EventHandler(this.mnuDangnhap_Click);
+            // 
+            // mnuDangxuat
+            // 
+            this.mnuDangxuat.Name = "mnuDangxuat";
+            this.mnuDangxuat.Size = new System.Drawing.Size(229, 28);
+            this.mnuDangxuat.Text = "Đăng xuất";
+            this.mnuDangxuat.Click += new System.EventHandler(this.mnuDangxuat_Click);
+            // 
+            // mnuQuanlytaikhoan
+            // 
+            this.mnuQuanlytaikhoan.Name = "mnuQuanlytaikhoan";
+            this.mnuQuanlytaikhoan.Size = new System.Drawing.Size(229, 28);
+            this.mnuQuanlytaikhoan.Text = "Quản lý tài khoản";
+            this.mnuQuanlytaikhoan.Click += new System.EventHandler(this.mnuQuanlytaikhoan_Click);
+            // 
+            // mnuThoat
+            // 
+            this.mnuThoat.Name = "mnuThoat";
+            this.mnuThoat.Size = new System.Drawing.Size(68, 27);
+            this.mnuThoat.Text = "Thoát";
+            this.mnuThoat.Click += new System.EventHandler(this.mnuThoat_Click);
+            // 
+            // panel1
+            // 
+            this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
+            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.panel1.Location = new System.Drawing.Point(0, 42);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(916, 426);
+            this.panel1.TabIndex = 1;
             // 
             // FrmMain
             // 
