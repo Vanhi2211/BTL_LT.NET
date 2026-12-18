@@ -15,7 +15,7 @@ namespace QLChoThueThietBi.Class
         public static string connString;
         public static void Connect()
         {
-            connString = "Data Source=DESKTOP-JJSNBRH\\SQLEXPRESS;Initial Catalog=QLCHOTHUETHIETBI_DULIEU;Integrated Security=True;Encrypt=False";
+            connString = @"Data Source=DESKTOP-JJSNBRH\\SQLEXPRESS;Initial Catalog=QLCHOTHUETHIETBI_DULIEU;Integrated Security=True;Encrypt=False;Integrated Security=True;TrustServerCertificate=True";
             Conn = new SqlConnection();
             Conn.ConnectionString = connString;
             Conn.Open();
