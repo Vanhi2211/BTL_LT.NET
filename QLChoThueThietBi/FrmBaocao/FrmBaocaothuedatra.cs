@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -14,6 +15,8 @@ namespace QLChoThueThietBi.FrmBaocao
 {
     public partial class FrmBaocaothuedatra : Form
     {
+        private int printRowIndex = 0;
+
         public FrmBaocaothuedatra()
         {
             InitializeComponent();
@@ -204,6 +207,11 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
+        private void btntimkiem_Click(object sender, EventArgs e)
+        {
+            LoadData();
+        }
+
         private void btnlammoi_Click(object sender, EventArgs e)
         {
             msktungay.Text = "";
@@ -265,24 +273,7 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
-        private string EscapeXml(string value)
-        {
-            if (string.IsNullOrEmpty(value)) return "";
-            return value
-                .Replace("&", "&amp;")
-                .Replace("<", "&lt;")
-                .Replace(">", "&gt;")
-                .Replace("\"", "&quot;")
-                .Replace("'", "&apos;");
-        }
-
-        private string FormatCellDate(object value)
-        {
-            if (value == null || value == DBNull.Value) return "";
-            return DateTime.TryParse(value.ToString(), out DateTime d) ? d.ToString("dd/MM/yyyy") : value.ToString();
-        }
-
-        private void XuatBaoCaoExcel()
+        private void InBaoCao()
         {
             if (dataGridView1.Rows.Count == 0)
             {
@@ -290,95 +281,120 @@ namespace QLChoThueThietBi.FrmBaocao
                 return;
             }
 
-            SaveFileDialog sfd = new SaveFileDialog();
-            sfd.Filter = "Excel Workbook (*.xls)|*.xls";
-            sfd.FileName = "BaoCao_HopDong_TheoTrangThai_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".xls";
+            printRowIndex = 0;
 
-            if (sfd.ShowDialog() == DialogResult.OK)
+            PrintDocument printDoc = new PrintDocument();
+            printDoc.DefaultPageSettings.Landscape = true;
+            printDoc.PrintPage += PrintBaoCao_PrintPage;
+
+            PrintPreviewDialog preview = new PrintPreviewDialog();
+            preview.Document = printDoc;
+            preview.WindowState = FormWindowState.Maximized;
+            preview.ShowDialog();
+        }
+
+        private void PrintBaoCao_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            int left = e.MarginBounds.Left;
+            int y = e.MarginBounds.Top;
+
+            Font fontTitle = new Font("Arial", 15, FontStyle.Bold);
+            Font fontMeta = new Font("Arial", 9.5f, FontStyle.Regular);
+            Font fontHeader = new Font("Arial", 9f, FontStyle.Bold);
+            Font fontCell = new Font("Arial", 9f, FontStyle.Regular);
+
+            g.DrawString("BÁO CÁO HỢP ĐỒNG THEO TRẠNG THÁI", fontTitle, Brushes.Black, left, y);
+            y += 30;
+
+            g.DrawString($"Từ ngày: {msktungay.Text}   |   Đến ngày: {mskdenngay.Text}   |   Trạng thái: {cbotrangthai.Text}", fontMeta, Brushes.Black, left, y);
+            y += 28;
+
+            string[] headers = { "Mã đơn", "Khách hàng", "Ngày thuê", "Ngày trả", "Tiền cọc", "Trạng thái" };
+            int[] widths = { 110, 240, 120, 120, 140, 200 };
+
+            int x = left;
+            int rowHeight = 26;
+            for (int i = 0; i < headers.Length; i++)
             {
-                try
-                {
-                    StringBuilder sb = new StringBuilder();
-                    sb.AppendLine("<?xml version=\"1.0\"?>");
-                    sb.AppendLine("<?mso-application progid=\"Excel.Sheet\"?>");
-                    sb.AppendLine("<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\">");
-                    sb.AppendLine("<Worksheet ss:Name=\"BaoCaoHopDong\"><Table>");
-
-                    sb.AppendLine("<Row><Cell><Data ss:Type=\"String\">BÁO CÁO HỢP ĐỒNG THEO TRẠNG THÁI</Data></Cell></Row>");
-                    sb.AppendLine("<Row>" +
-                        "<Cell><Data ss:Type=\"String\">Từ ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(msktungay.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Đến ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(mskdenngay.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Trạng thái</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(cbotrangthai.Text) + "</Data></Cell>" +
-                        "</Row>");
-                    sb.AppendLine("<Row />");
-
-                    sb.Append("<Row>");
-                    foreach (DataGridViewColumn col in dataGridView1.Columns)
-                    {
-                        sb.Append("<Cell><Data ss:Type=\"String\">" + EscapeXml(col.HeaderText) + "</Data></Cell>");
-                    }
-                    sb.AppendLine("</Row>");
-
-                    foreach (DataGridViewRow row in dataGridView1.Rows)
-                    {
-                        if (row.IsNewRow) continue;
-
-                        sb.Append("<Row>");
-                        for (int i = 0; i < dataGridView1.Columns.Count; i++)
-                        {
-                            string colName = dataGridView1.Columns[i].Name;
-                            object val = row.Cells[i].Value;
-
-                            if (colName == "NgayThue" || colName == "NgayTra")
-                            {
-                                sb.Append("<Cell><Data ss:Type=\"String\">" + EscapeXml(FormatCellDate(val)) + "</Data></Cell>");
-                            }
-                            else if (colName == "TienCoc" && val != null && val != DBNull.Value &&
-                                     decimal.TryParse(val.ToString(), out decimal tienCoc))
-                            {
-                                sb.Append("<Cell><Data ss:Type=\"Number\">" + tienCoc.ToString(CultureInfo.InvariantCulture) + "</Data></Cell>");
-                            }
-                            else
-                            {
-                                sb.Append("<Cell><Data ss:Type=\"String\">" + EscapeXml(val?.ToString() ?? "") + "</Data></Cell>");
-                            }
-                        }
-                        sb.AppendLine("</Row>");
-                    }
-
-                    sb.AppendLine("</Table></Worksheet></Workbook>");
-                    File.WriteAllText(sfd.FileName, sb.ToString(), Encoding.UTF8);
-
-                    MessageBox.Show("Xuất file Excel thành công!\n" + sfd.FileName, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Lỗi xuất file Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                Rectangle rect = new Rectangle(x, y, widths[i], rowHeight);
+                g.FillRectangle(Brushes.LightGray, rect);
+                g.DrawRectangle(Pens.Black, rect);
+                g.DrawString(headers[i], fontHeader, Brushes.Black, new RectangleF(x + 4, y + 5, widths[i] - 8, rowHeight - 6));
+                x += widths[i];
             }
+            y += rowHeight;
+
+            while (printRowIndex < dataGridView1.Rows.Count)
+            {
+                if (y + rowHeight > e.MarginBounds.Bottom)
+                {
+                    e.HasMorePages = true;
+                    return;
+                }
+
+                DataGridViewRow row = dataGridView1.Rows[printRowIndex];
+                if (row.IsNewRow)
+                {
+                    printRowIndex++;
+                    continue;
+                }
+
+                object valNgayThue = row.Cells["NgayThue"].Value;
+                object valNgayTra = row.Cells["NgayTra"].Value;
+                object valTienCoc = row.Cells["TienCoc"].Value;
+
+                string ngayThue = (valNgayThue != null && DateTime.TryParse(valNgayThue.ToString(), out DateTime d1)) ? d1.ToString("dd/MM/yyyy") : "";
+                string ngayTra = (valNgayTra != null && DateTime.TryParse(valNgayTra.ToString(), out DateTime d2)) ? d2.ToString("dd/MM/yyyy") : "";
+                decimal tienCoc = (valTienCoc != null && valTienCoc != DBNull.Value && decimal.TryParse(valTienCoc.ToString(), out decimal tc)) ? tc : 0;
+
+                string[] values =
+                {
+                    row.Cells["MaDonDat"].Value?.ToString() ?? "",
+                    row.Cells["TenKH"].Value?.ToString() ?? "",
+                    ngayThue,
+                    ngayTra,
+                    tienCoc.ToString("N0"),
+                    row.Cells["TrangThai"].Value?.ToString() ?? ""
+                };
+
+                x = left;
+                for (int i = 0; i < values.Length; i++)
+                {
+                    Rectangle rect = new Rectangle(x, y, widths[i], rowHeight);
+                    g.DrawRectangle(Pens.Black, rect);
+                    StringFormat sf = (i == 4)
+                        ? new StringFormat { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Center }
+                        : new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center };
+                    g.DrawString(values[i], fontCell, Brushes.Black, new RectangleF(x + 4, y, widths[i] - 8, rowHeight), sf);
+                    x += widths[i];
+                }
+
+                y += rowHeight;
+                printRowIndex++;
+            }
+
+            e.HasMorePages = false;
         }
 
         private void btninra_Click(object sender, EventArgs e)
         {
-            XuatBaoCaoExcel();
+            InBaoCao();
         }
 
         private void cbotrangthai_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cbotrangthai.SelectedIndex >= 0)
-                LoadData();
+            // Chờ người dùng bấm nút Tìm kiếm (btntimkiem)
         }
 
         private void msktungay_Leave(object sender, EventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(msktungay.Text) && msktungay.Text != "  /  /")
-                LoadData();
+            // Chờ người dùng bấm nút Tìm kiếm (btntimkiem)
         }
 
         private void mskdenngay_Leave(object sender, EventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(mskdenngay.Text) && mskdenngay.Text != "  /  /")
-                LoadData();
+            // Chờ người dùng bấm nút Tìm kiếm (btntimkiem)
         }
     }
 }

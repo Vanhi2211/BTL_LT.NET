@@ -99,9 +99,7 @@
     <Compile Include="FrmDangNhap\FrmDangNhap.Designer.cs">
       <DependentUpon>FrmDangNhap.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmLapDonDatThue\FrmLapDonDatThue.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="FrmLapDonDatThue\FrmLapDonDatThue.cs" />
     <Compile Include="FrmLapDonDatThue\FrmLapDonDatThue.Designer.cs">
       <DependentUpon>FrmLapDonDatThue.cs</DependentUpon>
     </Compile>

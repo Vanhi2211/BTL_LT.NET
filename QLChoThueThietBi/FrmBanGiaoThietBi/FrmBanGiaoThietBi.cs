@@ -1,6 +1,7 @@
 ﻿using QLChoThueThietBi.Class;
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace QLChoThueThietBi.FrmBanGiaoThietBi
@@ -91,26 +92,76 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
 
         private string TaoMaBanGiao()
         {
-            return "BG" + DateTime.Now.ToString("yyyyMMddHHmmss");
+            return "BG" + DateTime.Now.ToString("HHmmss");
         }
 
+        private bool LayPhiHuHongHopLe(out decimal phiHuHong)
+        {
+            phiHuHong = 0;
+            string raw = txtPhihuhong.Text.Trim();
+            if (string.IsNullOrEmpty(raw))
+                return true;
+
+            if (!decimal.TryParse(raw, out phiHuHong) || phiHuHong < 0)
+            {
+                MessageBox.Show("Phí hư hỏng phải là số >= 0!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPhihuhong.Focus();
+                return false;
+            }
+            return true;
+        }
         private void btnKiemTra_Click(object sender, EventArgs e)
         {
-            if (cboMadon.SelectedIndex == -1 || string.IsNullOrWhiteSpace(cboMadon.Text))
+            string maDon = cboMadon.Text.Trim();
+            if (cboMadon.SelectedIndex == -1 || string.IsNullOrEmpty(maDon))
             {
                 MessageBox.Show("Bạn phải chọn mã đơn đặt thuê!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 cboMadon.Focus();
                 return;
             }
 
-            string maDon = cboMadon.Text.Trim().Replace("'", "''");
-            if (Functions.CheckKey("SELECT MaDonDat FROM tblBanGiao WHERE MaDonDat = N'" + maDon + "'"))
+            string maDonSql = maDon.Replace("'", "''");
+
+            // 1. Kiểm tra thực tế trong tblBanGiao
+            DataTable dtBG = Functions.GetDataToTable(
+                "SELECT TOP 1 MaBanGiao, NgayBanGiao FROM tblBanGiao WHERE LTRIM(RTRIM(MaDonDat)) = N'" + maDonSql + "'");
+
+            if (dtBG != null && dtBG.Rows.Count > 0)
             {
-                MessageBox.Show("Đơn này đã được bàn giao trước đó!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                string maBG = dtBG.Rows[0]["MaBanGiao"].ToString();
+                MessageBox.Show("Đơn " + maDon + " đã được bàn giao (Mã BG: " + maBG + ").", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 2. Kiểm tra chi tiết thiết bị
+            if (tblChiTiet == null || tblChiTiet.Rows.Count == 0)
+            {
+                MessageBox.Show("Đơn " + maDon + " chưa có chi tiết thiết bị!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string dsChuaSanSang = "";
+            foreach (DataRow row in tblChiTiet.Rows)
+            {
+                string maTB = row["MaTB"]?.ToString().Trim() ?? "";
+                if (string.IsNullOrEmpty(maTB)) continue;
+
+                string tt = Functions.GetFieldValues(
+                    "SELECT TinhTrang FROM tblThietBi WHERE MaTB = N'" + maTB.Replace("'", "''") + "'").Trim();
+
+                if (!string.Equals(tt, "Sẵn sàng", StringComparison.OrdinalIgnoreCase))
+                {
+                    dsChuaSanSang += "- " + maTB + " (" + (string.IsNullOrEmpty(tt) ? "Trống" : tt) + ")\n";
+                }
+            }
+
+            if (!string.IsNullOrEmpty(dsChuaSanSang))
+            {
+                MessageBox.Show("Có thiết bị chưa sẵn sàng để bàn giao:\n" + dsChuaSanSang, "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
-                MessageBox.Show("Đơn hợp lệ, có thể tiến hành bàn giao!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Đơn " + maDon + " hợp lệ, có thể bàn giao!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -133,6 +184,16 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             string maNV = txtNhanvienbangiao.Text.Trim().Replace("'", "''");
             string ghiChu = txtGhichu.Text.Trim().Replace("'", "''");
 
+            if (!LayPhiHuHongHopLe(out decimal phiHuHong))
+                return;
+
+            if (string.IsNullOrEmpty(maNV))
+            {
+                MessageBox.Show("Vui lòng nhập mã nhân viên bàn giao (vd: NV01)!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtNhanvienbangiao.Focus();
+                return;
+            }
+
             // Nếu người dùng nhập tên NV thay vì mã NV thì thử quy đổi sang MaNV
             if (!string.IsNullOrEmpty(maNV) && !Functions.CheckKey("SELECT MaNV FROM tblTaiKhoan WHERE MaNV = N'" + maNV + "'"))
             {
@@ -146,7 +207,7 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
 
             string maBG = TaoMaBanGiao();
             string ngayBG = dtpNgaybangiao.Value.ToString("yyyy-MM-dd HH:mm:ss");
-            string maNVSql = string.IsNullOrEmpty(maNV) ? "NULL" : "N'" + maNV + "'";
+            string maNVSql = "N'" + maNV + "'";
 
             string sqlInsert = "INSERT INTO tblBanGiao(MaBanGiao, MaDonDat, MaNV, NgayBanGiao, GhiChu) VALUES(" +
                                "N'" + maBG + "'," +
@@ -157,12 +218,17 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
 
             Functions.RunSql(sqlInsert);
 
+            string phiSql = phiHuHong.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
             foreach (DataRow row in tblChiTiet.Rows)
             {
                 string maTB = row["MaTB"]?.ToString().Trim() ?? "";
                 if (string.IsNullOrEmpty(maTB)) continue;
 
-                string sqlUpdateTB = "UPDATE tblThietBi SET TinhTrang = N'Đang thuê' WHERE MaTB = N'" + maTB.Replace("'", "''") + "'";
+                string sqlUpdateTB = "UPDATE tblThietBi SET " +
+                                     "TinhTrang = N'Đang thuê', " +
+                                     "PhiHuHong = " + phiSql + " " +
+                                     "WHERE MaTB = N'" + maTB.Replace("'", "''") + "'";
                 Functions.RunSql(sqlUpdateTB);
             }
 
@@ -176,7 +242,6 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             txtNhanvienbangiao.Text = "";
             dtpNgaybangiao.Value = DateTime.Now;
         }
-
         private void btnHuy_Click(object sender, EventArgs e)
         {
             isLoading = true;

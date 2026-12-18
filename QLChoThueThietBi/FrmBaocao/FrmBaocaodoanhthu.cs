@@ -3,6 +3,8 @@ using QLChoThueThietBi.Class;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
+using System.Drawing.Printing;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -14,6 +16,7 @@ namespace QLChoThueThietBi.FrmBaocao
     public partial class FrmBaocaodoanhthu : Form
     {
         private DataTable tblDoanhThu;
+        private int printRowIndex = 0;
 
         public FrmBaocaodoanhthu()
         {
@@ -243,93 +246,6 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
-        private string EscapeXml(string value)
-        {
-            if (string.IsNullOrEmpty(value)) return "";
-            return value
-                .Replace("&", "&amp;")
-                .Replace("<", "&lt;")
-                .Replace(">", "&gt;")
-                .Replace("\"", "&quot;")
-                .Replace("'", "&apos;");
-        }
-
-        private void XuatBaoCaoExcel()
-        {
-            if (tblDoanhThu == null || tblDoanhThu.Rows.Count == 0)
-            {
-                MessageBox.Show("Chưa có dữ liệu báo cáo để xuất! Vui lòng bấm Thống kê trước.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            SaveFileDialog sfd = new SaveFileDialog();
-            sfd.Filter = "Excel Workbook (*.xls)|*.xls";
-            sfd.FileName = "BaoCaoDoanhThu_" + DateTime.Now.ToString("ddMMyyyy_HHmm") + ".xls";
-
-            if (sfd.ShowDialog() == DialogResult.OK)
-            {
-                try
-                {
-                    StringBuilder sb = new StringBuilder();
-                    sb.AppendLine("<?xml version=\"1.0\"?>");
-                    sb.AppendLine("<?mso-application progid=\"Excel.Sheet\"?>");
-                    sb.AppendLine("<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\">");
-                    sb.AppendLine("<Worksheet ss:Name=\"BaoCaoDoanhThu\"><Table>");
-
-                    sb.AppendLine("<Row><Cell><Data ss:Type=\"String\">BÁO CÁO DOANH THU CHO THUÊ THIẾT BỊ</Data></Cell></Row>");
-                    sb.AppendLine("<Row>" +
-                        "<Cell><Data ss:Type=\"String\">Từ ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(maskedTextBox1.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Đến ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(maskedTextBox2.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Loại thiết bị</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(comboBox1.Text) + "</Data></Cell>" +
-                        "</Row>");
-                    sb.AppendLine("<Row>" +
-                        "<Cell><Data ss:Type=\"String\">Tổng phụ phí</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(textBox1.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Tổng doanh thu</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(textBox2.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Tổng số đơn</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(textBox3.Text) + "</Data></Cell>" +
-                        "</Row>");
-                    sb.AppendLine("<Row />");
-                    sb.AppendLine("<Row>" +
-                        "<Cell><Data ss:Type=\"String\">Mã thanh toán</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Mã đơn đặt</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Khách hàng</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Ngày thanh toán</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Tiền gốc</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Phụ phí</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Tổng thanh toán</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Trạng thái</Data></Cell>" +
-                        "</Row>");
-
-                    foreach (DataRow row in tblDoanhThu.Rows)
-                    {
-                        string ngay = DateTime.TryParse(row["NgayThanhToan"].ToString(), out DateTime d) ? d.ToString("dd/MM/yyyy") : "";
-                        decimal tienGoc = row["TongTienGoc"] != DBNull.Value ? Convert.ToDecimal(row["TongTienGoc"]) : 0;
-                        decimal phuPhi = row["TongPhuPhi"] != DBNull.Value ? Convert.ToDecimal(row["TongPhuPhi"]) : 0;
-                        decimal tongTT = row["TongThanhToan"] != DBNull.Value ? Convert.ToDecimal(row["TongThanhToan"]) : 0;
-
-                        sb.AppendLine("<Row>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(row["MaThanhToan"].ToString()) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(row["MaDonDat"].ToString()) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(row["TenKH"].ToString()) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(ngay) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"Number\">" + tienGoc.ToString(CultureInfo.InvariantCulture) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"Number\">" + phuPhi.ToString(CultureInfo.InvariantCulture) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"Number\">" + tongTT.ToString(CultureInfo.InvariantCulture) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(row["TrangThai"].ToString()) + "</Data></Cell>" +
-                            "</Row>");
-                    }
-
-                    sb.AppendLine("</Table></Worksheet></Workbook>");
-                    File.WriteAllText(sfd.FileName, sb.ToString(), Encoding.UTF8);
-
-                    MessageBox.Show("Xuất file Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Lỗi khi xuất file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
-        }
-
         private void XuatBaoCaoCsv()
         {
             if (tblDoanhThu == null || tblDoanhThu.Rows.Count == 0)
@@ -373,9 +289,109 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
+        private void InBaoCao()
+        {
+            if (tblDoanhThu == null || tblDoanhThu.Rows.Count == 0)
+            {
+                MessageBox.Show("Chưa có dữ liệu báo cáo để in! Vui lòng bấm Thống kê trước.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            printRowIndex = 0;
+
+            PrintDocument printDoc = new PrintDocument();
+            printDoc.DefaultPageSettings.Landscape = true;
+            printDoc.PrintPage += PrintBaoCao_PrintPage;
+
+            PrintPreviewDialog preview = new PrintPreviewDialog();
+            preview.Document = printDoc;
+            preview.WindowState = FormWindowState.Maximized;
+            preview.ShowDialog();
+        }
+
+        private void PrintBaoCao_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            int left = e.MarginBounds.Left;
+            int y = e.MarginBounds.Top;
+
+            Font fontTitle = new Font("Arial", 15, FontStyle.Bold);
+            Font fontMeta = new Font("Arial", 9.5f, FontStyle.Regular);
+            Font fontHeader = new Font("Arial", 8.5f, FontStyle.Bold);
+            Font fontCell = new Font("Arial", 8.5f, FontStyle.Regular);
+
+            g.DrawString("BÁO CÁO DOANH THU CHO THUÊ THIẾT BỊ", fontTitle, Brushes.Black, left, y);
+            y += 30;
+
+            g.DrawString($"Từ ngày: {maskedTextBox1.Text}   |   Đến ngày: {maskedTextBox2.Text}   |   Loại TB: {comboBox1.Text}", fontMeta, Brushes.Black, left, y);
+            y += 20;
+
+            g.DrawString($"Tổng phụ phí: {textBox1.Text} VNĐ   |   Tổng doanh thu: {textBox2.Text} VNĐ   |   Tổng số đơn: {textBox3.Text}", fontMeta, Brushes.Black, left, y);
+            y += 28;
+
+            string[] headers = { "Mã TT", "Mã đơn", "Khách hàng", "Ngày TT", "Tiền gốc", "Phụ phí", "Tổng TT", "Trạng thái" };
+            int[] widths = { 90, 95, 190, 95, 105, 100, 115, 110 };
+
+            int x = left;
+            int rowHeight = 24;
+            for (int i = 0; i < headers.Length; i++)
+            {
+                Rectangle rect = new Rectangle(x, y, widths[i], rowHeight);
+                g.FillRectangle(Brushes.LightGray, rect);
+                g.DrawRectangle(Pens.Black, rect);
+                g.DrawString(headers[i], fontHeader, Brushes.Black, new RectangleF(x + 3, y + 4, widths[i] - 6, rowHeight - 4));
+                x += widths[i];
+            }
+            y += rowHeight;
+
+            while (printRowIndex < tblDoanhThu.Rows.Count)
+            {
+                if (y + rowHeight > e.MarginBounds.Bottom)
+                {
+                    e.HasMorePages = true;
+                    return;
+                }
+
+                DataRow row = tblDoanhThu.Rows[printRowIndex];
+                string ngay = DateTime.TryParse(row["NgayThanhToan"].ToString(), out DateTime d) ? d.ToString("dd/MM/yyyy") : "";
+                decimal tienGoc = row["TongTienGoc"] != DBNull.Value ? Convert.ToDecimal(row["TongTienGoc"]) : 0;
+                decimal phuPhi = row["TongPhuPhi"] != DBNull.Value ? Convert.ToDecimal(row["TongPhuPhi"]) : 0;
+                decimal tongTT = row["TongThanhToan"] != DBNull.Value ? Convert.ToDecimal(row["TongThanhToan"]) : 0;
+
+                string[] values =
+                {
+                    row["MaThanhToan"].ToString(),
+                    row["MaDonDat"].ToString(),
+                    row["TenKH"].ToString(),
+                    ngay,
+                    tienGoc.ToString("N0"),
+                    phuPhi.ToString("N0"),
+                    tongTT.ToString("N0"),
+                    row["TrangThai"].ToString()
+                };
+
+                x = left;
+                for (int i = 0; i < values.Length; i++)
+                {
+                    Rectangle rect = new Rectangle(x, y, widths[i], rowHeight);
+                    g.DrawRectangle(Pens.Black, rect);
+                    StringFormat sf = (i >= 4 && i <= 6)
+                        ? new StringFormat { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Center }
+                        : new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center };
+                    g.DrawString(values[i], fontCell, Brushes.Black, new RectangleF(x + 3, y, widths[i] - 6, rowHeight), sf);
+                    x += widths[i];
+                }
+
+                y += rowHeight;
+                printRowIndex++;
+            }
+
+            e.HasMorePages = false;
+        }
+
         private void btnInra_Click(object sender, EventArgs e)
         {
-            XuatBaoCaoExcel();
+            InBaoCao();
         }
 
         private void btnLammoi_Click(object sender, EventArgs e)
