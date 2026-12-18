@@ -386,10 +386,5 @@ namespace QLChoThueThietBi.FrmBaocao
         {
             this.Close();
         }
-
-        private void FrmBaocaothuechuatra_Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }

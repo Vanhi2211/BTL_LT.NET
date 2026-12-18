@@ -79,7 +79,7 @@
             this.label8.Size = new System.Drawing.Size(551, 41);
             this.label8.TabIndex = 49;
             this.label8.Text = "DANH SÁCH THUÊ THIẾT BỊ TRỄ HẠN";
-            this.label8.Click += new System.EventHandler(this.label8_Click);
+            //            this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // button5
             // 
@@ -200,7 +200,7 @@
             this.label3.Size = new System.Drawing.Size(135, 16);
             this.label3.TabIndex = 2;
             this.label3.Text = "Tổng tiền phạt trễ hạn";
-            this.label3.Click += new System.EventHandler(this.label3_Click);
+            //            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // groupBox1
             // 
@@ -289,7 +289,7 @@
             this.chart1.Size = new System.Drawing.Size(446, 173);
             this.chart1.TabIndex = 57;
             this.chart1.Text = "chart1";
-            this.chart1.Click += new System.EventHandler(this.chart1_Click);
+            //            this.chart1.Click += new System.EventHandler(this.chart1_Click);
             // 
             // FrmBaocaothuechuatra
             // 
