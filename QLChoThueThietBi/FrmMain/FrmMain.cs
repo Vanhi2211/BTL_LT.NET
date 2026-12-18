@@ -1,4 +1,6 @@
-﻿using System;
+﻿using QLChoThueThietBi.FrmBaocao;
+using QLChoThueThietBi.FrmDangNhap;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,7 +24,7 @@ namespace QLChoThueThietBi
 
         private void FrmMain_Load(object sender, EventArgs e)
         {
-
+            Class.Functions.Connect();
         }
         private void CenterMenu()
         {
@@ -72,6 +74,94 @@ namespace QLChoThueThietBi
         {
 
         }
+
+        private void thiếtBịBánChạyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmBaocao.Frmtop5thietbithuenhieunhat a = new FrmBaocao.Frmtop5thietbithuenhieunhat();
+            a.Show();
+
+        }
+
+        private void mnuThoat_Click(object sender, EventArgs e)
+        {
+            Class.Functions.Disconnect();
+            Application.Exit();
+
+        }
+
+        private void mnuDoanhthu_Click(object sender, EventArgs e)
+        {
+            FrmBaocao.FrmBaocaodoanhthu a = new FrmBaocao.FrmBaocaodoanhthu();
+            a.Show();
+        }
+
+        private void mnuThietbithuetrehan_Click(object sender, EventArgs e)
+        {
+            FrmBaocao.FrmBaocaothuechuatra a = new FrmBaocao.FrmBaocaothuechuatra();
+            a.Show();
+        }
+
+        private void mnuHopdongtheotrangthai_Click(object sender, EventArgs e)
+        {
+            FrmBaocao.FrmBaocaothuedatra a = new FrmBaocao.FrmBaocaothuedatra();
+            a.Show();
+        }
+
+        private void mnuThietbi_Click(object sender, EventArgs e)
+        {
+            FrmQuanLyThietBi a = new FrmQuanLyThietBi();
+            a.Show();
+        }
+
+        private void mnuKhachhang_Click(object sender, EventArgs e)
+        {
+            FrmQuanLyKhachHang.FrmQuanLyKhachHang a = new FrmQuanLyKhachHang.FrmQuanLyKhachHang();
+            a.Show();
+        }
+
+        private void mnuChothuethietbi_Click(object sender, EventArgs e)
+        {
+            FrmLapDonDatThue.FrmLapDonDatThue a = new FrmLapDonDatThue.FrmLapDonDatThue();
+            a.Show();
+
+        }
+
+        private void mnuBangiaothietbi_Click(object sender, EventArgs e)
+        {
+            FrmBanGiaoThietBi.FrmBanGiaoThietBi a = new FrmBanGiaoThietBi.FrmBanGiaoThietBi();
+            a.Show();
+        }
+
+        private void mnuGiahanthue_Click(object sender, EventArgs e)
+        {
+            BaocaoGiahanngaythue a = new BaocaoGiahanngaythue();
+            a.Show();
+        }
+
+        private void mnuNhantrathietbi_Click(object sender, EventArgs e)
+        {
+            FrmNhantrathietbi.FrmNhantrathietbi a = new FrmNhantrathietbi.FrmNhantrathietbi();
+            a.Show();
+
+        }
+
+        private void mnuThanhtoan_Click(object sender, EventArgs e)
+        {
+            FrmThanhtoan.FrmThanhtoan a = new FrmThanhtoan.FrmThanhtoan();
+            a.Show();
+        }
+
+        private void mnuDangnhap_Click(object sender, EventArgs e)
+        {
+            FrmDangNhap.FrmDangNhap a = new FrmDangNhap.FrmDangNhap();
+            a.Show();
+        }
+
+        private void mnuQuanlytaikhoan_Click(object sender, EventArgs e)
+        {
+            FrmQuanlytaikhoan.FrmQuanlytaikhoan a = new FrmQuanlytaikhoan.FrmQuanlytaikhoan();
+            a.Show();
+        }
     }
-}
-    
+
+} 

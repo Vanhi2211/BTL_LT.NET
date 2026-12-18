@@ -290,12 +290,5 @@ namespace QLChoThueThietBi.FrmBaocao
         {
             this.Close();
         }
-
-        private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
-        private void label6_Click(object sender, EventArgs e) { }
-        private void label4_Click(object sender, EventArgs e) { }
-        private void textBox2_TextChanged(object sender, EventArgs e) { }
-        private void label2_Click(object sender, EventArgs e) { }
-        private void maskedTextBox1_MaskInputRejected(object sender, MaskInputRejectedEventArgs e) { }
     }
 }
