@@ -50,13 +50,13 @@
             this.lblThietbi = new System.Windows.Forms.Label();
             this.btnThemvaodon = new System.Windows.Forms.Button();
             this.grpChitietthietbithue = new System.Windows.Forms.GroupBox();
+            this.btnXoa = new System.Windows.Forms.Button();
             this.dgvChitietthietbithue = new System.Windows.Forms.DataGridView();
             this.lblTongtiendatthue = new System.Windows.Forms.Label();
             this.btnLammoi = new System.Windows.Forms.Button();
             this.btnLuudondatthue = new System.Windows.Forms.Button();
             this.btnHuydondat = new System.Windows.Forms.Button();
             this.txtTongtiendatthue = new System.Windows.Forms.TextBox();
-            this.btnXoa = new System.Windows.Forms.Button();
             this.btnDong = new System.Windows.Forms.Button();
             this.grpThongtindon.SuspendLayout();
             this.grpChonthietbivakiemtralichtr.SuspendLayout();
@@ -229,6 +229,7 @@
             this.btnKiemtralichtrong.TabIndex = 12;
             this.btnKiemtralichtrong.Text = "Kiểm tra lịch trống";
             this.btnKiemtralichtrong.UseVisualStyleBackColor = false;
+            this.btnKiemtralichtrong.Click += new System.EventHandler(this.btnKiemTraLichTrong_Click);
             // 
             // lblDongiacuthe
             // 
@@ -267,6 +268,7 @@
             this.btnThemvaodon.TabIndex = 13;
             this.btnThemvaodon.Text = "Thêm vào đơn";
             this.btnThemvaodon.UseVisualStyleBackColor = false;
+            this.btnThemvaodon.Click += new System.EventHandler(this.btnThemVaoDon_Click);
             // 
             // grpChitietthietbithue
             // 
@@ -279,6 +281,18 @@
             this.grpChitietthietbithue.TabIndex = 12;
             this.grpChitietthietbithue.TabStop = false;
             this.grpChitietthietbithue.Text = "Chi tiết thiết bị thuê";
+            // 
+            // btnXoa
+            // 
+            this.btnXoa.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.btnXoa.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnXoa.Location = new System.Drawing.Point(616, 219);
+            this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new System.Drawing.Size(93, 39);
+            this.btnXoa.TabIndex = 16;
+            this.btnXoa.Text = "Xóa";
+            this.btnXoa.UseVisualStyleBackColor = false;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // dgvChitietthietbithue
             // 
@@ -310,6 +324,7 @@
             this.btnLammoi.TabIndex = 13;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = false;
+            this.btnLammoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
             // btnLuudondatthue
             // 
@@ -321,6 +336,7 @@
             this.btnLuudondatthue.TabIndex = 14;
             this.btnLuudondatthue.Text = "Lưu đơn đặt thuê";
             this.btnLuudondatthue.UseVisualStyleBackColor = false;
+            this.btnLuudondatthue.Click += new System.EventHandler(this.btnLuuDon_Click);
             // 
             // btnHuydondat
             // 
@@ -332,6 +348,7 @@
             this.btnHuydondat.TabIndex = 15;
             this.btnHuydondat.Text = "Hủy đơn đặt";
             this.btnHuydondat.UseVisualStyleBackColor = false;
+            this.btnHuydondat.Click += new System.EventHandler(this.btnHuyDon_Click);
             // 
             // txtTongtiendatthue
             // 
@@ -339,17 +356,6 @@
             this.txtTongtiendatthue.Name = "txtTongtiendatthue";
             this.txtTongtiendatthue.Size = new System.Drawing.Size(126, 22);
             this.txtTongtiendatthue.TabIndex = 16;
-            // 
-            // btnXoa
-            // 
-            this.btnXoa.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btnXoa.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXoa.Location = new System.Drawing.Point(616, 219);
-            this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(93, 39);
-            this.btnXoa.TabIndex = 16;
-            this.btnXoa.Text = "Xóa";
-            this.btnXoa.UseVisualStyleBackColor = false;
             // 
             // btnDong
             // 
@@ -361,6 +367,7 @@
             this.btnDong.TabIndex = 17;
             this.btnDong.Text = "Đóng";
             this.btnDong.UseVisualStyleBackColor = false;
+            this.btnDong.Click += new System.EventHandler(this.btnDong_Click);
             // 
             // FrmLapDonDatThue
             // 
