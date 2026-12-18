@@ -27,6 +27,22 @@ namespace QLChoThueThietBi
         {
             Class.Functions.Connect();
             Phanquyenmenu();
+            Hienthithongtindangnhap();
+        }
+        private void Hienthithongtindangnhap()
+        {
+            if (Phiendangnhap.DaDangNhap() == true)
+            {
+                pnlThongtin.Visible = true;
+                lblTendangnhap.Text = "Nhân viên: " + Phiendangnhap.TenNV;
+                lblVaitro.Text = "Vai trò: " + Phiendangnhap.VaiTro;
+            }
+            else
+            {
+                pnlThongtin.Visible = false;
+                lblTendangnhap.Text = "";
+                lblVaitro.Text = "";
+            }
         }
         private void Phanquyenmenu()
         {
@@ -213,6 +229,9 @@ namespace QLChoThueThietBi
            
             FrmDangNhap.FrmDangNhap a = new FrmDangNhap.FrmDangNhap();
             a.Show();
+            Phanquyenmenu();
+            Hienthithongtindangnhap();
+            CenterMenu();
         }
 
         private void mnuQuanlytaikhoan_Click(object sender, EventArgs e)
@@ -228,8 +247,15 @@ namespace QLChoThueThietBi
             if (MessageBox.Show("Bạn có muốn đăng xuất không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 Phiendangnhap.DangXuat();
+                Phanquyenmenu();
+                Hienthithongtindangnhap();
                 this.Close();
             }
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 

@@ -53,6 +53,7 @@
     <Compile Include="Class\Functions.cs" />
     <Compile Include="Class\Phanquyen.cs" />
     <Compile Include="Class\Phiendangnhap.cs" />
+    <Compile Include="Class\Session.cs" />
     <Compile Include="FrmBanGiaoThietBi\FrmBanGiaoThietBi.cs">
       <SubType>Form</SubType>
     </Compile>

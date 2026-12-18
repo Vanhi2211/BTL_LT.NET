@@ -51,7 +51,12 @@
             this.mnuQuanlytaikhoan = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuThoat = new System.Windows.Forms.ToolStripMenuItem();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pnlThongtin = new System.Windows.Forms.Panel();
+            this.lblTendangnhap = new System.Windows.Forms.Label();
+            this.lblVaitro = new System.Windows.Forms.Label();
             this.mnuTrangchu.SuspendLayout();
+            this.panel1.SuspendLayout();
+            this.pnlThongtin.SuspendLayout();
             this.SuspendLayout();
             // 
             // mnuTrangchu
@@ -231,10 +236,44 @@
             // 
             this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
             this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.panel1.Controls.Add(this.pnlThongtin);
             this.panel1.Location = new System.Drawing.Point(0, 42);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(916, 426);
             this.panel1.TabIndex = 1;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // pnlThongtin
+            // 
+            this.pnlThongtin.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.pnlThongtin.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pnlThongtin.Controls.Add(this.lblVaitro);
+            this.pnlThongtin.Controls.Add(this.lblTendangnhap);
+            this.pnlThongtin.Location = new System.Drawing.Point(284, 76);
+            this.pnlThongtin.Name = "pnlThongtin";
+            this.pnlThongtin.Size = new System.Drawing.Size(367, 101);
+            this.pnlThongtin.TabIndex = 0;
+            this.pnlThongtin.Visible = false;
+            // 
+            // lblTendangnhap
+            // 
+            this.lblTendangnhap.AutoSize = true;
+            this.lblTendangnhap.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTendangnhap.Location = new System.Drawing.Point(38, 20);
+            this.lblTendangnhap.Name = "lblTendangnhap";
+            this.lblTendangnhap.Size = new System.Drawing.Size(124, 23);
+            this.lblTendangnhap.TabIndex = 0;
+            this.lblTendangnhap.Text = "Tên đăng nhập";
+            // 
+            // lblVaitro
+            // 
+            this.lblVaitro.AutoSize = true;
+            this.lblVaitro.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVaitro.Location = new System.Drawing.Point(38, 56);
+            this.lblVaitro.Name = "lblVaitro";
+            this.lblVaitro.Size = new System.Drawing.Size(60, 23);
+            this.lblVaitro.TabIndex = 1;
+            this.lblVaitro.Text = "Vai trò";
             // 
             // FrmMain
             // 
@@ -251,6 +290,9 @@
             this.Resize += new System.EventHandler(this.FrmMain_Resize);
             this.mnuTrangchu.ResumeLayout(false);
             this.mnuTrangchu.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            this.pnlThongtin.ResumeLayout(false);
+            this.pnlThongtin.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -280,6 +322,9 @@
         private System.Windows.Forms.ToolStripMenuItem mnuThietbithuetrehan;
         private System.Windows.Forms.ToolStripMenuItem mnuThietbithuenhieunhat;
         private System.Windows.Forms.ToolStripMenuItem mnuHopdongtheotrangthai;
+        private System.Windows.Forms.Panel pnlThongtin;
+        private System.Windows.Forms.Label lblVaitro;
+        private System.Windows.Forms.Label lblTendangnhap;
     }
 }
 
