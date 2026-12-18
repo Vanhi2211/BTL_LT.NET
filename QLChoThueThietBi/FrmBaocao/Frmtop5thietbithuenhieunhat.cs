@@ -222,6 +222,7 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
+
         private void btnlammoi_Click(object sender, EventArgs e)
         {
             isLoading = true;
@@ -290,18 +291,7 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
-        private string EscapeXml(string value)
-        {
-            if (string.IsNullOrEmpty(value)) return "";
-            return value
-                .Replace("&", "&amp;")
-                .Replace("<", "&lt;")
-                .Replace(">", "&gt;")
-                .Replace("\"", "&quot;")
-                .Replace("'", "&apos;");
-        }
-
-        private void XuatBaoCaoExcel()
+        private void btninra_Click(object sender, EventArgs e)
         {
             if (dataGridView1.Rows.Count == 0)
             {
@@ -309,75 +299,52 @@ namespace QLChoThueThietBi.FrmBaocao
                 return;
             }
 
-            SaveFileDialog sfd = new SaveFileDialog();
-            sfd.Filter = "Excel Workbook (*.xls)|*.xls";
-            sfd.FileName = "BaoCao_Top5_ThietBi_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".xls";
-
-            if (sfd.ShowDialog() == DialogResult.OK)
+            PrintPreviewDialog printPreview = new PrintPreviewDialog();
+            printPreview.Document = new System.Drawing.Printing.PrintDocument();
+            printPreview.Document.PrintPage += (s, ev) =>
             {
-                try
+                ev.Graphics.DrawString("TOP 5 THIẾT BỊ CHO THUÊ NHIỀU NHẤT",
+                    new Font("Arial", 16, FontStyle.Bold),
+                    Brushes.Black, 50, 30);
+
+                ev.Graphics.DrawString("Ngày in: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm"),
+                    new Font("Arial", 10),
+                    Brushes.Black, 50, 70);
+
+                int y = 110;
+                int x = 50;
+                Font fontHeader = new Font("Arial", 9, FontStyle.Bold);
+                Font fontData = new Font("Arial", 8);
+
+                foreach (DataGridViewColumn col in dataGridView1.Columns)
                 {
-                    StringBuilder sb = new StringBuilder();
-                    sb.AppendLine("<?xml version=\"1.0\"?>");
-                    sb.AppendLine("<?mso-application progid=\"Excel.Sheet\"?>");
-                    sb.AppendLine("<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\">");
-                    sb.AppendLine("<Worksheet ss:Name=\"Top5ThietBi\"><Table>");
-
-                    sb.AppendLine("<Row><Cell><Data ss:Type=\"String\">TOP 5 THIẾT BỊ CHO THUÊ NHIỀU NHẤT</Data></Cell></Row>");
-                    sb.AppendLine("<Row>" +
-                        "<Cell><Data ss:Type=\"String\">Từ ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(msktungay.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Đến ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(mskdenngay.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Loại thiết bị</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(cboloaithietbi.Text) + "</Data></Cell>" +
-                        "</Row>");
-                    sb.AppendLine("<Row>" +
-                        "<Cell><Data ss:Type=\"String\">Tổng số lượt thuê</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(txttongsoluotthue.Text) + "</Data></Cell>" +
-                        "</Row>");
-                    sb.AppendLine("<Row />");
-
-                    sb.Append("<Row>");
-                    foreach (DataGridViewColumn col in dataGridView1.Columns)
-                    {
-                        sb.Append("<Cell><Data ss:Type=\"String\">" + EscapeXml(col.HeaderText) + "</Data></Cell>");
-                    }
-                    sb.AppendLine("</Row>");
-
-                    foreach (DataGridViewRow row in dataGridView1.Rows)
-                    {
-                        if (row.IsNewRow) continue;
-
-                        sb.Append("<Row>");
-                        for (int i = 0; i < dataGridView1.Columns.Count; i++)
-                        {
-                            object val = row.Cells[i].Value;
-                            if ((i == 3 || i == 4) && val != null && val != DBNull.Value &&
-                                decimal.TryParse(val.ToString(), out decimal soLuong))
-                            {
-                                sb.Append("<Cell><Data ss:Type=\"Number\">" + soLuong.ToString(CultureInfo.InvariantCulture) + "</Data></Cell>");
-                            }
-                            else
-                            {
-                                sb.Append("<Cell><Data ss:Type=\"String\">" + EscapeXml(val?.ToString() ?? "") + "</Data></Cell>");
-                            }
-                        }
-                        sb.AppendLine("</Row>");
-                    }
-
-                    sb.AppendLine("</Table></Worksheet></Workbook>");
-                    File.WriteAllText(sfd.FileName, sb.ToString(), Encoding.UTF8);
-
-                    MessageBox.Show("Xuất file Excel thành công!\n" + sfd.FileName, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ev.Graphics.DrawString(col.HeaderText, fontHeader, Brushes.Black, x, y);
+                    x += 130;
                 }
-                catch (Exception ex)
+
+                y += 25;
+                int rowCount = 0;
+                foreach (DataGridViewRow row in dataGridView1.Rows)
                 {
-                    MessageBox.Show("Lỗi xuất file Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    if (row.IsNewRow) continue;
+                    if (rowCount >= 20) break;
+
+                    x = 50;
+                    for (int i = 0; i < dataGridView1.Columns.Count; i++)
+                    {
+                        string value = row.Cells[i].Value?.ToString() ?? "";
+                        if (value.Length > 16) value = value.Substring(0, 16) + "..";
+                        ev.Graphics.DrawString(value, fontData, Brushes.Black, x, y);
+                        x += 130;
+                    }
+                    y += 20;
+                    rowCount++;
                 }
-            }
+            };
+
+            printPreview.ShowDialog();
         }
 
-        private void btninra_Click(object sender, EventArgs e)
-        {
-            XuatBaoCaoExcel();
-        }
 
         private void cboloaithietbi_SelectedIndexChanged(object sender, EventArgs e)
         {

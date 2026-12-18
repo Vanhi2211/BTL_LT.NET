@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -18,7 +19,7 @@ namespace QLChoThueThietBi.FrmBaocao
     public partial class FrmBaocaothuechuatra : Form
     {
         DataTable tblThueTreHan;
-        private bool isLoading = false;
+        private int printRowIndex = 0;
 
         public FrmBaocaothuechuatra()
         {
@@ -27,63 +28,20 @@ namespace QLChoThueThietBi.FrmBaocao
 
         private void FrmBaocaothuechuatra_Load(object sender, EventArgs e)
         {
-            isLoading = true;
-            try
-            {
-                Functions.Connect();
+            Functions.Connect();
 
-                LoadComboKhachHang();
-                cbokhachhang.SelectedIndexChanged -= cbokhachhang_SelectedIndexChanged;
-                cbokhachhang.SelectedIndexChanged += cbokhachhang_SelectedIndexChanged;
+            txttongsodontrehan.Enabled = false;
+            txttongthoigiantre.Enabled = false;
+            tongtienphattrehan.Enabled = false;
 
-                txttongsodontrehan.Enabled = false;
-                txttongthoigiantre.Enabled = false;
-                tongtienphattrehan.Enabled = false;
-
-                ResetValues();
-                Load_DataGridView();
-            }
-            finally
-            {
-                isLoading = false;
-            }
-        }
-
-        private void cbokhachhang_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (isLoading) return;
+            ResetValues();
             Load_DataGridView();
-        }
-
-        private void LoadComboKhachHang()
-        {
-            string sql = "SELECT MaKH, TenKH FROM tblKhachThue ORDER BY TenKH";
-            Functions.FillCombo(sql, cbokhachhang, "MaKH", "TenKH");
-
-            if (cbokhachhang.DataSource is DataTable dt)
-            {
-                DataRow allRow = dt.NewRow();
-                allRow["MaKH"] = "";
-                allRow["TenKH"] = "Tất cả";
-                dt.Rows.InsertAt(allRow, 0);
-                cbokhachhang.DataSource = dt;
-            }
-            else
-            {
-                cbokhachhang.Items.Insert(0, "Tất cả");
-            }
-
-            cbokhachhang.SelectedIndex = 0;
         }
 
         private void ResetValues()
         {
             msktungay.Text = "";
             mskdenngay.Text = "";
-            if (cbokhachhang.Items.Count > 0)
-                cbokhachhang.SelectedIndex = 0;
-            else
-                cbokhachhang.SelectedIndex = -1;
             txttongsodontrehan.Text = "0";
             txttongthoigiantre.Text = "0";
             tongtienphattrehan.Text = "0";
@@ -133,13 +91,6 @@ namespace QLChoThueThietBi.FrmBaocao
                     return;
                 }
                 sql += " AND dt.NgayTra <= '" + denNgay.ToString("yyyy-MM-dd") + "'";
-            }
-
-            if (cbokhachhang.SelectedIndex > 0 && cbokhachhang.SelectedValue != null && !(cbokhachhang.SelectedValue is DataRowView))
-            {
-                string maKH = cbokhachhang.SelectedValue.ToString().Trim().Replace("'", "''");
-                if (!string.IsNullOrEmpty(maKH))
-                    sql += " AND dt.MaKH = N'" + maKH + "'";
             }
 
             tblThueTreHan = Functions.GetDataToTable(sql);
@@ -210,100 +161,108 @@ namespace QLChoThueThietBi.FrmBaocao
             chart1.Series.Add(series);
         }
 
-        private string EscapeXml(string value)
-        {
-            if (string.IsNullOrEmpty(value)) return "";
-            return value
-                .Replace("&", "&amp;")
-                .Replace("<", "&lt;")
-                .Replace(">", "&gt;")
-                .Replace("\"", "&quot;")
-                .Replace("'", "&apos;");
-        }
-
-        private string FormatNgayExcel(object value)
-        {
-            if (value == null || value == DBNull.Value) return "";
-            return DateTime.TryParse(value.ToString(), out DateTime d) ? d.ToString("dd/MM/yyyy") : value.ToString();
-        }
-
-        private void XuatBaoCaoExcel()
+        private void InBaoCao()
         {
             if (tblThueTreHan == null || tblThueTreHan.Rows.Count == 0)
             {
-                MessageBox.Show("Không có dữ liệu để xuất!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Không có dữ liệu để in!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            SaveFileDialog sfd = new SaveFileDialog();
-            sfd.Filter = "Excel Workbook (*.xls)|*.xls";
-            sfd.FileName = "BaoCaoThueTreHan_" + DateTime.Now.ToString("ddMMyyyy_HHmm") + ".xls";
+            printRowIndex = 0;
 
-            if (sfd.ShowDialog() == DialogResult.OK)
+            PrintDocument printDoc = new PrintDocument();
+            printDoc.DefaultPageSettings.Landscape = true;
+            printDoc.PrintPage += PrintBaoCao_PrintPage;
+
+            PrintPreviewDialog preview = new PrintPreviewDialog();
+            preview.Document = printDoc;
+            preview.WindowState = FormWindowState.Maximized;
+            preview.ShowDialog();
+        }
+
+        private void PrintBaoCao_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            int left = e.MarginBounds.Left;
+            int y = e.MarginBounds.Top;
+
+            Font fontTitle = new Font("Arial", 15, FontStyle.Bold);
+            Font fontMeta = new Font("Arial", 9.5f, FontStyle.Regular);
+            Font fontHeader = new Font("Arial", 8.5f, FontStyle.Bold);
+            Font fontCell = new Font("Arial", 8.5f, FontStyle.Regular);
+
+            g.DrawString("DANH SÁCH THUÊ THIẾT BỊ TRỄ HẠN", fontTitle, Brushes.Black, left, y);
+            y += 30;
+
+            g.DrawString($"Từ ngày: {msktungay.Text}   |   Đến ngày: {mskdenngay.Text}", fontMeta, Brushes.Black, left, y);
+            y += 20;
+
+            g.DrawString($"Tổng đơn trễ: {txttongsodontrehan.Text}   |   Tổng ngày trễ: {txttongthoigiantre.Text}   |   Tổng tiền phạt: {tongtienphattrehan.Text} VNĐ", fontMeta, Brushes.Black, left, y);
+            y += 28;
+
+            string[] headers = { "Mã đơn", "Khách hàng", "Tên thiết bị", "Giá TB", "Ngày thuê", "Hạn trả", "Ngày trả TT", "Ngày trễ", "Phí trễ", "Trạng thái" };
+            int[] widths = { 75, 130, 145, 80, 75, 75, 80, 60, 80, 95 };
+
+            int x = left;
+            int rowHeight = 24;
+            for (int i = 0; i < headers.Length; i++)
             {
-                try
-                {
-                    StringBuilder sb = new StringBuilder();
-                    sb.AppendLine("<?xml version=\"1.0\"?>");
-                    sb.AppendLine("<?mso-application progid=\"Excel.Sheet\"?>");
-                    sb.AppendLine("<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\">");
-                    sb.AppendLine("<Worksheet ss:Name=\"BaoCaoThueTreHan\"><Table>");
-
-                    sb.AppendLine("<Row><Cell><Data ss:Type=\"String\">DANH SÁCH THUÊ THIẾT BỊ TRỄ HẠN</Data></Cell></Row>");
-                    sb.AppendLine("<Row>" +
-                        "<Cell><Data ss:Type=\"String\">Từ ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(msktungay.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Đến ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(mskdenngay.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Khách hàng</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(cbokhachhang.Text) + "</Data></Cell>" +
-                        "</Row>");
-                    sb.AppendLine("<Row>" +
-                        "<Cell><Data ss:Type=\"String\">Tổng số đơn trễ hạn</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(txttongsodontrehan.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Tổng thời gian trễ</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(txttongthoigiantre.Text) + "</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Tổng tiền phạt trễ hạn</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(tongtienphattrehan.Text) + "</Data></Cell>" +
-                        "</Row>");
-                    sb.AppendLine("<Row />");
-                    sb.AppendLine("<Row>" +
-                        "<Cell><Data ss:Type=\"String\">Mã đơn đặt</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Khách hàng</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Tên thiết bị</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Giá thiết bị</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Ngày thuê</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Hạn trả</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Ngày trả thực tế</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Số ngày trễ</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Phí trả trễ</Data></Cell>" +
-                        "<Cell><Data ss:Type=\"String\">Trạng thái</Data></Cell>" +
-                        "</Row>");
-
-                    foreach (DataRow row in tblThueTreHan.Rows)
-                    {
-                        decimal giaTB = row["GiaThietBi"] != DBNull.Value ? Convert.ToDecimal(row["GiaThietBi"]) : 0;
-                        int soNgayTre = row["SoNgayTre"] != DBNull.Value ? Convert.ToInt32(row["SoNgayTre"]) : 0;
-                        decimal phiTraTre = row["PhiTraTre"] != DBNull.Value ? Convert.ToDecimal(row["PhiTraTre"]) : 0;
-
-                        sb.AppendLine("<Row>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(row["MaDonDat"].ToString()) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(row["TenKH"].ToString()) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(row["TenTB"].ToString()) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"Number\">" + giaTB.ToString(CultureInfo.InvariantCulture) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(FormatNgayExcel(row["NgayThue"])) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(FormatNgayExcel(row["NgayTra"])) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(FormatNgayExcel(row["NgayTraThucTe"])) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"Number\">" + soNgayTre.ToString(CultureInfo.InvariantCulture) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"Number\">" + phiTraTre.ToString(CultureInfo.InvariantCulture) + "</Data></Cell>" +
-                            "<Cell><Data ss:Type=\"String\">" + EscapeXml(row["TrangThai"].ToString()) + "</Data></Cell>" +
-                            "</Row>");
-                    }
-
-                    sb.AppendLine("</Table></Worksheet></Workbook>");
-                    File.WriteAllText(sfd.FileName, sb.ToString(), Encoding.UTF8);
-
-                    MessageBox.Show("Xuất file Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Lỗi khi xuất file Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                Rectangle rect = new Rectangle(x, y, widths[i], rowHeight);
+                g.FillRectangle(Brushes.LightGray, rect);
+                g.DrawRectangle(Pens.Black, rect);
+                g.DrawString(headers[i], fontHeader, Brushes.Black, new RectangleF(x + 2, y + 4, widths[i] - 4, rowHeight - 4));
+                x += widths[i];
             }
+            y += rowHeight;
+
+            while (printRowIndex < tblThueTreHan.Rows.Count)
+            {
+                if (y + rowHeight > e.MarginBounds.Bottom)
+                {
+                    e.HasMorePages = true;
+                    return;
+                }
+
+                DataRow row = tblThueTreHan.Rows[printRowIndex];
+                string ngayThue = DateTime.TryParse(row["NgayThue"].ToString(), out DateTime d1) ? d1.ToString("dd/MM/yyyy") : "";
+                string hanTra = DateTime.TryParse(row["NgayTra"].ToString(), out DateTime d2) ? d2.ToString("dd/MM/yyyy") : "";
+                string ngayTraTT = DateTime.TryParse(row["NgayTraThucTe"].ToString(), out DateTime d3) ? d3.ToString("dd/MM/yyyy") : "";
+                decimal giaTB = row["GiaThietBi"] != DBNull.Value ? Convert.ToDecimal(row["GiaThietBi"]) : 0;
+                int soNgayTre = row["SoNgayTre"] != DBNull.Value ? Convert.ToInt32(row["SoNgayTre"]) : 0;
+                decimal phiTraTre = row["PhiTraTre"] != DBNull.Value ? Convert.ToDecimal(row["PhiTraTre"]) : 0;
+
+                string[] values =
+                {
+                    row["MaDonDat"].ToString(),
+                    row["TenKH"].ToString(),
+                    row["TenTB"].ToString(),
+                    giaTB.ToString("N0"),
+                    ngayThue,
+                    hanTra,
+                    ngayTraTT,
+                    soNgayTre.ToString(),
+                    phiTraTre.ToString("N0"),
+                    row["TrangThai"].ToString()
+                };
+
+                x = left;
+                for (int i = 0; i < values.Length; i++)
+                {
+                    Rectangle rect = new Rectangle(x, y, widths[i], rowHeight);
+                    g.DrawRectangle(Pens.Black, rect);
+                    StringFormat sf = (i == 3 || i == 7 || i == 8)
+                        ? new StringFormat { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Center }
+                        : new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center };
+                    g.DrawString(values[i], fontCell, Brushes.Black, new RectangleF(x + 2, y, widths[i] - 4, rowHeight), sf);
+                    x += widths[i];
+                }
+
+                y += rowHeight;
+                printRowIndex++;
+            }
+
+            e.HasMorePages = false;
         }
 
         private void XuatBaoCao()
@@ -323,7 +282,7 @@ namespace QLChoThueThietBi.FrmBaocao
                 using (StreamWriter sw = new StreamWriter(sfd.FileName, false, Encoding.UTF8))
                 {
                     sw.WriteLine("DANH SÁCH THUÊ THIẾT BỊ TRỄ HẠN");
-                    sw.WriteLine("Từ ngày," + msktungay.Text + ",Đến ngày," + mskdenngay.Text + ",Khách hàng," + cbokhachhang.Text);
+                    sw.WriteLine("Từ ngày," + msktungay.Text + ",Đến ngày," + mskdenngay.Text);
                     sw.WriteLine("Tổng số đơn trễ hạn," + txttongsodontrehan.Text + ",Tổng thời gian trễ," + txttongthoigiantre.Text + ",Tổng tiền phạt trễ hạn," + tongtienphattrehan.Text.Replace(",", ""));
                     sw.WriteLine("Mã đơn đặt,Khách hàng,Tên thiết bị,Giá thiết bị,Ngày thuê,Hạn trả,Ngày trả thực tế,Số ngày trễ,Phí trả trễ,Trạng thái");
 
@@ -339,25 +298,21 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
+        private void btntimkiem_Click(object sender, EventArgs e)
+        {
+            Load_DataGridView();
+        }
+
         private void btnlammoi_Click(object sender, EventArgs e)
         {
-            isLoading = true;
-            try
-            {
-                ResetValues();
-                LoadComboKhachHang();
-                Load_DataGridView();
-            }
-            finally
-            {
-                isLoading = false;
-            }
+            ResetValues();
+            Load_DataGridView();
         }
 
         private void btninra_Click(object sender, EventArgs e)
         {
             Load_DataGridView();
-            XuatBaoCaoExcel();
+            InBaoCao();
         }
 
         private void btnluu_Click(object sender, EventArgs e)

@@ -40,12 +40,11 @@ namespace QLChoThueThietBi.FrmBaocao
             this.btndong = new System.Windows.Forms.Button();
             this.btnlammoi = new System.Windows.Forms.Button();
             this.btninra = new System.Windows.Forms.Button();
+            this.btntimkiem = new System.Windows.Forms.Button();
             this.mskdenngay = new System.Windows.Forms.MaskedTextBox();
             this.msktungay = new System.Windows.Forms.MaskedTextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.cbokhachhang = new System.Windows.Forms.ComboBox();
             this.label3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.tongtienphattrehan = new System.Windows.Forms.TextBox();
@@ -130,6 +129,18 @@ namespace QLChoThueThietBi.FrmBaocao
             this.btninra.UseVisualStyleBackColor = false;
             this.btninra.Click += new System.EventHandler(this.btninra_Click);
             // 
+            // btntimkiem
+            // 
+            this.btntimkiem.BackColor = System.Drawing.Color.SkyBlue;
+            this.btntimkiem.Location = new System.Drawing.Point(603, 134);
+            this.btntimkiem.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btntimkiem.Name = "btntimkiem";
+            this.btntimkiem.Size = new System.Drawing.Size(110, 34);
+            this.btntimkiem.TabIndex = 55;
+            this.btntimkiem.Text = "Tìm kiếm";
+            this.btntimkiem.UseVisualStyleBackColor = false;
+            this.btntimkiem.Click += new System.EventHandler(this.btntimkiem_Click);
+            // 
             // mskdenngay
             // 
             this.mskdenngay.Location = new System.Drawing.Point(448, 138);
@@ -167,24 +178,6 @@ namespace QLChoThueThietBi.FrmBaocao
             this.label9.Size = new System.Drawing.Size(69, 20);
             this.label9.TabIndex = 51;
             this.label9.Text = "Từ ngày:";
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(603, 142);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(94, 20);
-            this.label10.TabIndex = 56;
-            this.label10.Text = "Khách hàng";
-            // 
-            // cbokhachhang
-            // 
-            this.cbokhachhang.FormattingEnabled = true;
-            this.cbokhachhang.Location = new System.Drawing.Point(703, 140);
-            this.cbokhachhang.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.cbokhachhang.Name = "cbokhachhang";
-            this.cbokhachhang.Size = new System.Drawing.Size(131, 28);
-            this.cbokhachhang.TabIndex = 8;
             // 
             // label3
             // 
@@ -294,8 +287,7 @@ namespace QLChoThueThietBi.FrmBaocao
             this.ClientSize = new System.Drawing.Size(1143, 739);
             this.Controls.Add(this.chart1);
             this.Controls.Add(this.label6);
-            this.Controls.Add(this.cbokhachhang);
-            this.Controls.Add(this.label10);
+            this.Controls.Add(this.btntimkiem);
             this.Controls.Add(this.mskdenngay);
             this.Controls.Add(this.msktungay);
             this.Controls.Add(this.label4);
@@ -320,7 +312,6 @@ namespace QLChoThueThietBi.FrmBaocao
 
         }
 
-       
         #endregion
 
         private System.Windows.Forms.DataGridView dataGridView1;
@@ -329,12 +320,11 @@ namespace QLChoThueThietBi.FrmBaocao
         private System.Windows.Forms.Button btndong;
         private System.Windows.Forms.Button btnlammoi;
         private System.Windows.Forms.Button btninra;
+        private System.Windows.Forms.Button btntimkiem;
         private System.Windows.Forms.MaskedTextBox mskdenngay;
         private System.Windows.Forms.MaskedTextBox msktungay;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.ComboBox cbokhachhang;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.TextBox txttongthoigiantre;

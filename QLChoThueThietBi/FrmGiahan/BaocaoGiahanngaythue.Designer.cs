@@ -280,7 +280,7 @@
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.txtphigiahan);
-            this.groupBox1.Location = new System.Drawing.Point(140, 520);
+            this.groupBox1.Location = new System.Drawing.Point(91, 520);
             this.groupBox1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
