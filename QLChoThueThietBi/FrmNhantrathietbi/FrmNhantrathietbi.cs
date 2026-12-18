@@ -33,23 +33,37 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             {
                 Functions.Connect();
             }
+            // Khóa các thông tin tự động
             txtMabienbantra.ReadOnly = true;
-            txtManhanvien.ReadOnly = true;
             txtTenkhachhang.ReadOnly = true;
             txtMadonthue.ReadOnly = true;
             txtTiencoc.ReadOnly = true;
-            txtPhitratre.ReadOnly = true;
-            txtPhihuhong.ReadOnly = true;
-
             mskNgaybangiao.ReadOnly = true;
             mskNgayhentra.ReadOnly = true;
 
-            btnThem.Enabled = true;
+            // Cho phép nhập thủ công
+            txtManhanvien.ReadOnly = false;
+            // Tự động tính số ngày trễ và phí trả trễ
+            txtSongaytre.ReadOnly = false;
+            txtPhitratre.ReadOnly = true;
+
+            txtSongaytre.Text = "0";
+            txtPhitratre.Text = "0";
+            txtPhihuhong.ReadOnly = false;
+            txtGhichu.ReadOnly = false;
+            mskNgaytrathucte.ReadOnly = false;
+
+            cbMabangiao.Enabled = true;
+            cbTinhtrangthietbi.Enabled = true;
+
+            btnThem.Enabled = false;
             btnSua.Enabled = false;
-            btnLuu.Enabled = false;
-            btnBoqua.Enabled = false;
+            btnLuu.Enabled = true;
+            btnBoqua.Enabled = true;
             btnTimkiem.Enabled = true;
-            btnDong.Enabled = true;
+
+            themMoi = true;
+            sua = false;
 
             string sql = "SELECT MaBanGiao FROM tblBanGiao";
 
@@ -65,6 +79,21 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             cbTinhtrangthietbi.SelectedIndex = -1;
 
             Load_DataGridView();
+            // Tự động tạo mã biên bản trả
+            
+
+            txtManhanvien.Focus();
+            themMoi = false;
+            sua = false;
+
+            ResetValues();
+            Load_DataGridView();
+
+            btnThem.Enabled = true;
+            btnSua.Enabled = false;
+            btnLuu.Enabled = false;
+            btnBoqua.Enabled = false;
+            btnTimkiem.Enabled = true;
         }
         private void Load_DataGridView()
         {
@@ -129,19 +158,64 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
         private void datagridviewChitietthietbitra_CellClick(
       object sender, DataGridViewCellEventArgs e)
         {
+            // Không xử lý khi nhấn tiêu đề cột
             if (e.RowIndex < 0)
                 return;
 
-            if (themMoi == true)
+            // Không chuyển dòng khi đang sửa
+            if (sua == true)
                 return;
+
+            // Chỉ chọn khi đang hiển thị danh sách biên bản
+            if (!datagridviewChitietthietbitra.Columns
+                .Contains("MaBienBanTra"))
+                return;
+
+            // Xác nhận nếu đang nhập dữ liệu mới
+            if (themMoi == true &&
+                (txtManhanvien.Text.Trim() != "" ||
+                 txtGhichu.Text.Trim() != "" ||
+                 cbMabangiao.SelectedIndex != -1))
+            {
+                if (MessageBox.Show(
+                    "Bạn có muốn bỏ thông tin đang nhập không?",
+                    "Thông báo",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question)
+                    == DialogResult.No)
+                    return;
+            }
+
+            themMoi = false;
+            sua = false;
 
             // Lấy mã biên bản trả
             txtMabienbantra.Text =
                 datagridviewChitietthietbitra
-                .Rows[e.RowIndex].Cells[0].Value.ToString();
+                .Rows[e.RowIndex]
+                .Cells["MaBienBanTra"]
+                .Value.ToString();
 
             // Hiển thị thông tin biên bản trả
             Load_ThongtinBienBanTra();
+
+            // Khóa thông tin khi đang xem
+            txtManhanvien.ReadOnly = true;
+            txtGhichu.ReadOnly = true;
+            txtPhitratre.ReadOnly = true;
+            txtPhihuhong.ReadOnly = true;
+
+            mskNgaytrathucte.ReadOnly = true;
+
+            cbMabangiao.Enabled = false;
+            cbTinhtrangthietbi.Enabled = false;
+
+            // Thiết lập trạng thái các nút
+            btnThem.Enabled = true;
+            btnSua.Enabled = true;
+            btnLuu.Enabled = false;
+            btnBoqua.Enabled = true;
+            btnTimkiem.Enabled = true;
         }
 
         private void Load_ThongtinBienBanTra()
@@ -155,7 +229,13 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             sql = @"SELECT bb.MaBienBanTra,
                    bb.MaNV,
                    kh.TenKH,
-                   dd.NgayTra,
+                   ISNULL(
+    (SELECT MAX(gh.NgayTraMoi)
+     FROM tblGiaHan gh
+     WHERE gh.MaDonDat = dd.MaDonDat
+     AND gh.NgayTraMoi > dd.NgayTra),
+    dd.NgayTra
+) AS NgayTra,
                    dd.TienCoc,
                    bb.GhiChu,
                    bg.MaBanGiao,
@@ -225,17 +305,39 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                 mskNgaytrathucte.Text =
                     Convert.ToDateTime(row["NgayTraThucTe"])
                     .ToString("dd/MM/yyyy");
+                // Tính số ngày trả trễ
+                DateTime ngayHenTra =
+                    Convert.ToDateTime(row["NgayTra"]);
+
+                DateTime ngayTraThucTe =
+                    Convert.ToDateTime(row["NgayTraThucTe"]);
+
+                int soNgayTre =
+                    (ngayTraThucTe.Date - ngayHenTra.Date).Days;
+
+                if (soNgayTre < 0)
+                    soNgayTre = 0;
+
+                // Hiển thị số ngày trễ
+                txtSongaytre.Text = soNgayTre.ToString();
 
                 // Hiển thị tình trạng thiết bị
-                string tinhTrang = row["TinhTrang"].ToString();
+                string tinhTrang =
+                    row["TinhTrang"].ToString().Trim();
 
-                if (!cbTinhtrangthietbi.Items.Contains(tinhTrang))
+                if (tinhTrang == "Tốt")
                 {
-                    cbTinhtrangthietbi.Items.Add(tinhTrang);
+                    cbTinhtrangthietbi.SelectedItem = "Tốt";
                 }
-
-                cbTinhtrangthietbi.SelectedItem = tinhTrang;
-
+                else if (tinhTrang == "Hư hỏng" ||
+                         tinhTrang == "Hỏng/Thiếu nhẹ")
+                {
+                    cbTinhtrangthietbi.SelectedItem = "Hư hỏng";
+                }
+                else
+                {
+                    cbTinhtrangthietbi.SelectedIndex = -1;
+                }
                 txtPhitratre.Text =
                     Convert.ToDecimal(row["PhiTraTre"])
                     .ToString("N0");
@@ -267,8 +369,9 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             cbMabangiao.SelectedIndex = -1;
             cbTinhtrangthietbi.SelectedIndex = -1;
 
-            txtPhitratre.Text = "0";
-            txtPhihuhong.Text = "0";
+            txtSongaytre.Text = "";
+            txtPhitratre.Text = "";
+            txtPhihuhong.Text = "";
         }
 
 
@@ -290,62 +393,50 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
         private void btnThem_Click(object sender, EventArgs e)
         {
 
-            string sql;
-
-            // Lấy các mã bàn giao chưa nhận trả
-            sql = @"SELECT MaBanGiao
-            FROM tblBanGiao bg
-            WHERE NOT EXISTS
-            (
-                SELECT 1
-                FROM tblBienBanTra bb
-                WHERE bb.MaBanGiao = bg.MaBanGiao
-            )";
-
-            DataTable table = Functions.GetDataToTable(sql);
-
-            // Kiểm tra còn thiết bị cần nhận trả không
-            if (table.Rows.Count == 0)
-            {
-                MessageBox.Show(
-                    "Không có phiếu bàn giao nào chưa nhận trả!",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-                return;
-            }
-
             themMoi = true;
+            sua = false;
 
             // Xóa thông tin cũ
             ResetValues();
 
-            // Thay đổi trạng thái các nút
+            // Tự động tạo mã biên bản trả
+            txtMabienbantra.Text = TaoMaBienBanTra();
+
+            // Cho phép nhập thủ công
+            txtManhanvien.ReadOnly = false;
+            txtGhichu.ReadOnly = false;
+            txtSongaytre.ReadOnly = false;
+            txtPhitratre.ReadOnly = true;
+            txtPhihuhong.ReadOnly = false;
+
+            mskNgaytrathucte.ReadOnly = false;
+
+            cbMabangiao.Enabled = true;
+            cbTinhtrangthietbi.Enabled = true;
+
+            // Ngày trả mặc định
+            mskNgaytrathucte.Text =
+                DateTime.Now.ToString("dd/MM/yyyy");
+
+            // Giá trị mặc định
+            txtPhitratre.Text = "0";
+            txtPhihuhong.Text = "0";
+
+            cbTinhtrangthietbi.SelectedItem = "Tốt";
+
+            // Thiết lập trạng thái các nút
             btnThem.Enabled = false;
             btnSua.Enabled = false;
             btnLuu.Enabled = true;
             btnBoqua.Enabled = true;
-            btnTimkiem.Enabled = false;
+            btnTimkiem.Enabled = true;
 
-            // Tự động sinh mã biên bản trả
-            txtMabienbantra.Text = TaoMaBienBanTra();
-            // Gán ngày trả thực tế
-            mskNgaytrathucte.Text =
-                DateTime.Now.ToString("dd/MM/yyyy");
+            datagridviewChitietthietbitra.Enabled = true;
 
-            // Đổ mã bàn giao chưa trả vào ComboBox
-            cbMabangiao.DataSource = table;
-            cbMabangiao.ValueMember = "MaBanGiao";
-            cbMabangiao.DisplayMember = "MaBanGiao";
-            cbMabangiao.SelectedIndex = -1;
+            // Hiển thị danh sách biên bản
+            Load_DataGridView();
 
-            // Tình trạng mặc định
-            cbTinhtrangthietbi.SelectedItem = "Tốt";
-
-            // Làm trống bảng chi tiết
-            datagridviewChitietthietbitra.DataSource = null;
-
-            cbMabangiao.Focus();
+            txtManhanvien.Focus();
         }
 
         private void cbMabangiao_SelectionChangeCommitted(object sender, EventArgs e)
@@ -516,9 +607,14 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
         {
             DateTime ngayHenTra;
             DateTime ngayTraThucTe;
-
+            int soNgayTre;
             decimal tongPhi = 0;
 
+            // Đặt giá trị mặc định
+            txtSongaytre.Text = "0";
+            txtPhitratre.Text = "0";
+
+            // Kiểm tra ngày hẹn trả
             if (!DateTime.TryParseExact(
                 mskNgayhentra.Text,
                 "dd/MM/yyyy",
@@ -526,10 +622,10 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                 System.Globalization.DateTimeStyles.None,
                 out ngayHenTra))
             {
-                txtPhitratre.Text = "0";
                 return;
             }
 
+            // Kiểm tra ngày trả thực tế
             if (!DateTime.TryParseExact(
                 mskNgaytrathucte.Text,
                 "dd/MM/yyyy",
@@ -537,28 +633,40 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                 System.Globalization.DateTimeStyles.None,
                 out ngayTraThucTe))
             {
-                txtPhitratre.Text = "0";
                 return;
             }
 
             // Tính số ngày trả trễ
-            int soNgayTre = (ngayTraThucTe - ngayHenTra).Days;
+            soNgayTre = (ngayTraThucTe - ngayHenTra).Days;
 
-            if (soNgayTre > 0)
+            // Trả đúng hạn hoặc trước hạn
+            if (soNgayTre <= 0)
             {
-                foreach (DataGridViewRow row in
-                    datagridviewChitietthietbitra.Rows)
-                {
-                    if (row.IsNewRow)
-                        continue;
-
-                    decimal phiTre = Convert.ToDecimal(
-                        row.Cells["PhiTraTre"].Value);
-
-                    tongPhi += soNgayTre * phiTre;
-                }
+                return;
             }
 
+            // Hiển thị số ngày trễ
+            txtSongaytre.Text = soNgayTre.ToString();
+
+            // Kiểm tra cột phí trả trễ
+            if (!datagridviewChitietthietbitra.Columns
+                .Contains("PhiTraTre"))
+                return;
+
+            // Tính tổng phí trả trễ của từng thiết bị
+            foreach (DataGridViewRow row in
+                datagridviewChitietthietbitra.Rows)
+            {
+                if (row.IsNewRow)
+                    continue;
+
+                decimal phiTre = Convert.ToDecimal(
+                    row.Cells["PhiTraTre"].Value);
+
+                tongPhi += soNgayTre * phiTre;
+            }
+
+            // Hiển thị tổng phí trả trễ
             txtPhitratre.Text = tongPhi.ToString("N0");
         }
         private void TinhPhiHuHong()
@@ -601,10 +709,30 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                 return false;
             }
 
+            // Kiểm tra mã nhân viên
             if (txtManhanvien.Text.Trim() == "")
             {
-                MessageBox.Show("Bạn chưa có mã nhân viên!");
+                MessageBox.Show("Bạn phải nhập mã nhân viên!");
+                txtManhanvien.Focus();
                 return false;
+            }
+
+            // Kiểm tra mã nhân viên có tồn tại
+            string sqlNV = @"SELECT MaNV FROM tblTaiKhoan
+                 WHERE MaNV = @MaNV";
+
+            using (SqlCommand cmd =
+                new SqlCommand(sqlNV, Functions.Conn))
+            {
+                cmd.Parameters.AddWithValue("@MaNV",
+                    txtManhanvien.Text.Trim());
+
+                if (cmd.ExecuteScalar() == null)
+                {
+                    MessageBox.Show("Mã nhân viên không tồn tại!");
+                    txtManhanvien.Focus();
+                    return false;
+                }
             }
 
             if (txtMadonthue.Text.Trim() == "")
@@ -688,12 +816,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
 
         private void mskNgaytrathucte_TextChanged(object sender, EventArgs e)
         {
-           
-            if (themMoi == false)
-                return;
-
-            if (!datagridviewChitietthietbitra.Columns
-                .Contains("PhiTraTre"))
+            if (themMoi == false && sua == false)
                 return;
 
             TinhPhiTraTre();
@@ -701,12 +824,16 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
 
         private void cbTinhtrangthietbi_SelectionChangeCommitted(object sender, EventArgs e)
         {
-           
-            if (themMoi == false)
+
+            if (themMoi == false && sua == false)
                 return;
 
             if (!datagridviewChitietthietbitra.Columns
                 .Contains("HuHong"))
+                return;
+
+            if (cbTinhtrangthietbi.Text != "Tốt" &&
+                cbTinhtrangthietbi.Text != "Hư hỏng")
                 return;
 
             foreach (DataGridViewRow row in
@@ -790,9 +917,6 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             if (KiemTraDuLieu() == false)
                 return;
             datagridviewChitietthietbitra.EndEdit();
-            // Tính lại phí
-            TinhPhiTraTre();
-            TinhPhiHuHong();
             string maBBT = txtMabienbantra.Text.Trim();
             string maBG = cbMabangiao.SelectedValue.ToString();
             string maNV = txtManhanvien.Text.Trim();
@@ -801,8 +925,26 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                 mskNgaytrathucte.Text,
                 "dd/MM/yyyy",
                 System.Globalization.CultureInfo.InvariantCulture);
-            decimal phiTre = Convert.ToDecimal(txtPhitratre.Text);
-            decimal phiHong = Convert.ToDecimal(txtPhihuhong.Text);
+            decimal phiTre;
+            decimal phiHong;
+
+            // Kiểm tra phí trả trễ
+            if (!decimal.TryParse(txtPhitratre.Text, out phiTre)
+                || phiTre < 0)
+            {
+                MessageBox.Show("Phí trả trễ không hợp lệ!");
+                txtPhitratre.Focus();
+                return;
+            }
+
+            // Kiểm tra phí hư hỏng
+            if (!decimal.TryParse(txtPhihuhong.Text, out phiHong)
+                || phiHong < 0)
+            {
+                MessageBox.Show("Phí hư hỏng không hợp lệ!");
+                txtPhihuhong.Focus();
+                return;
+            }
 
             DialogResult result = MessageBox.Show(
                 "Bạn có muốn lưu biên bản trả thiết bị không?",
@@ -945,7 +1087,8 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
 
-            themMoi = false;
+            // Khôi phục trạng thái nhập mới
+            btnBoqua_Click(sender, e);
 
             // Khôi phục danh sách mã bàn giao
             Functions.FillCombo(
@@ -967,37 +1110,12 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
-            if (txtMabienbantra.Text == "")
+            if (txtMabienbantra.Text.Trim() == "")
             {
-                MessageBox.Show("Bạn chưa chọn biên bản cần sửa!",
+                MessageBox.Show("Bạn phải chọn biên bản cần sửa!",
                     "Thông báo", MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                    MessageBoxIcon.Warning);
                 return;
-            }
-
-            // Kiểm tra biên bản đã lập hóa đơn chưa
-            string sql;
-
-            sql = @"SELECT COUNT(*) FROM tblThanhToan
-            WHERE MaBienBanTra = @MaBBT";
-
-            using (SqlCommand cmd =
-                new SqlCommand(sql, Functions.Conn))
-            {
-                cmd.Parameters.AddWithValue(
-                    "@MaBBT", txtMabienbantra.Text);
-
-                int dem = Convert.ToInt32(cmd.ExecuteScalar());
-
-                if (dem > 0)
-                {
-                    MessageBox.Show(
-                        "Biên bản đã lập hóa đơn, không được sửa!",
-                        "Thông báo",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    return;
-                }
             }
 
             sua = true;
@@ -1010,56 +1128,279 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             btnBoqua.Enabled = true;
             btnTimkiem.Enabled = false;
 
-            // Khóa thông tin không được sửa
-            cbMabangiao.Enabled = false;
-            cbTinhtrangthietbi.Enabled = false;
-            mskNgaytrathucte.ReadOnly = true;
+            // Khóa các thông tin không được sửa
+            txtMabienbantra.ReadOnly = true;
+            txtManhanvien.ReadOnly = true;
+            txtTenkhachhang.ReadOnly = true;
+            txtMadonthue.ReadOnly = true;
+            txtTiencoc.ReadOnly = true;
 
+            cbMabangiao.Enabled = false;
+
+            mskNgaybangiao.ReadOnly = false;
+            mskNgayhentra.ReadOnly = false;
+
+            // Mở các thông tin được phép sửa
+            mskNgaytrathucte.ReadOnly = false;
+            cbTinhtrangthietbi.Enabled = true;
+            txtSongaytre.ReadOnly = false;
+            txtPhitratre.ReadOnly = true;
+            txtPhihuhong.ReadOnly = false;
+            txtGhichu.ReadOnly = false;
+
+            // Không cho chuyển sang biên bản khác khi đang sửa
+            Load_DataGridViewChitiet();
+
+            // Không cho chuyển sang biên bản khác
             datagridviewChitietthietbitra.Enabled = false;
 
-            // Cho phép sửa ghi chú
-            txtGhichu.ReadOnly = false;
-            txtGhichu.Focus();
+            mskNgaytrathucte.Focus();
         }
         private void CapNhatBienBanTra()
         {
+
+
+            string sql;
+            DateTime ngayTra;
+            DateTime ngayBanGiao;
+            decimal phiTre;
+            decimal phiHong;
+
+            // Kiểm tra ngày trả thực tế
+            if (!DateTime.TryParseExact(
+                mskNgaytrathucte.Text,
+                "dd/MM/yyyy",
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None,
+                out ngayTra))
+            {
+                MessageBox.Show("Ngày trả thực tế không hợp lệ!");
+                mskNgaytrathucte.Focus();
+                return;
+            }
+
+            // Kiểm tra ngày bàn giao
+            if (!DateTime.TryParseExact(
+                mskNgaybangiao.Text,
+                "dd/MM/yyyy",
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None,
+                out ngayBanGiao))
+            {
+                MessageBox.Show("Ngày bàn giao không hợp lệ!");
+                return;
+            }
+
+            if (ngayTra < ngayBanGiao)
+            {
+                MessageBox.Show(
+                    "Ngày trả không được trước ngày bàn giao!");
+                return;
+            }
+
+            if (ngayTra > DateTime.Today)
+            {
+                MessageBox.Show(
+                    "Ngày trả không được lớn hơn ngày hiện tại!");
+                return;
+            }
+
+            // Kiểm tra tình trạng thiết bị
+            if (cbTinhtrangthietbi.SelectedIndex == -1)
+            {
+                MessageBox.Show("Bạn chưa chọn tình trạng thiết bị!");
+                cbTinhtrangthietbi.Focus();
+                return;
+            }
+
+            // Kiểm tra phí trả trễ
+            if (!decimal.TryParse(txtPhitratre.Text, out phiTre)
+                || phiTre < 0)
+            {
+                MessageBox.Show("Phí trả trễ không hợp lệ!");
+                txtPhitratre.Focus();
+                return;
+            }
+
+            // Kiểm tra phí hư hỏng
+            if (!decimal.TryParse(txtPhihuhong.Text, out phiHong)
+                || phiHong < 0)
+            {
+                MessageBox.Show("Phí hư hỏng không hợp lệ!");
+                txtPhihuhong.Focus();
+                return;
+            }
+
+            // Kiểm tra ghi chú
             if (txtGhichu.Text.Length > 250)
             {
-                MessageBox.Show("Ghi chú không được quá 250 ký tự!");
+                MessageBox.Show("Ghi chú không quá 250 ký tự!");
                 txtGhichu.Focus();
                 return;
             }
 
-            string sql;
-
-            sql = @"UPDATE tblBienBanTra
-            SET GhiChu = @GhiChu
-            WHERE MaBienBanTra = @MaBBT
-            AND NOT EXISTS
-            (
-                SELECT 1 FROM tblThanhToan
-                WHERE MaBienBanTra = @MaBBT
-            )";
+            // Xác nhận sửa
+            if (MessageBox.Show(
+                "Bạn có muốn cập nhật biên bản trả này không?",
+                "Thông báo",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) == DialogResult.No)
+            {
+                return;
+            }
 
             try
             {
-                using (SqlCommand cmd =
-                    new SqlCommand(sql, Functions.Conn))
+                using (SqlTransaction tran =
+                    Functions.Conn.BeginTransaction(
+                        IsolationLevel.Serializable))
                 {
-                    cmd.Parameters.AddWithValue("@GhiChu",
-                        txtGhichu.Text.Trim());
+                    // Lấy tổng phí cũ
+                    sql = @"SELECT PhiTraTre + PhiHuHong
+                    FROM tblBienBanTra WITH (UPDLOCK)
+                    WHERE MaBienBanTra = @MaBBT";
 
-                    cmd.Parameters.AddWithValue("@MaBBT",
-                        txtMabienbantra.Text);
+                    decimal phiCu;
 
-                    int ketQua = cmd.ExecuteNonQuery();
-
-                    if (ketQua == 0)
+                    using (SqlCommand cmd =
+                        new SqlCommand(sql, Functions.Conn, tran))
                     {
-                        MessageBox.Show(
-                            "Biên bản không tồn tại hoặc đã lập hóa đơn!");
-                        return;
+                        cmd.Parameters.AddWithValue("@MaBBT",
+                            txtMabienbantra.Text.Trim());
+
+                        object ketQua = cmd.ExecuteScalar();
+
+                        if (ketQua == null)
+                        {
+                            tran.Rollback();
+                            MessageBox.Show("Biên bản không tồn tại!");
+                            return;
+                        }
+
+                        phiCu = Convert.ToDecimal(ketQua);
                     }
+
+                    decimal chenhLech = phiTre + phiHong - phiCu;
+
+                    // Kiểm tra hóa đơn đã thanh toán
+                    sql = @"SELECT TrangThai
+                    FROM tblThanhToan
+                    WHERE MaBienBanTra = @MaBBT";
+
+                    string trangThai = "";
+
+                    using (SqlCommand cmd =
+                        new SqlCommand(sql, Functions.Conn, tran))
+                    {
+                        cmd.Parameters.AddWithValue("@MaBBT",
+                            txtMabienbantra.Text.Trim());
+
+                        trangThai = Convert.ToString(
+                            cmd.ExecuteScalar()).Trim();
+                    }
+
+                    if (trangThai == "Đã thanh toán"
+                        && chenhLech != 0)
+                    {
+                        string thongBao;
+
+                        if (chenhLech > 0)
+                            thongBao = "Cần thu thêm: "
+                                + chenhLech.ToString("N0") + " VNĐ";
+                        else
+                            thongBao = "Cần hoàn lại: "
+                                + Math.Abs(chenhLech).ToString("N0")
+                                + " VNĐ";
+
+                        if (MessageBox.Show(
+                            thongBao +
+                            "\nBạn đã xử lý khoản chênh lệch chưa?",
+                            "Xác nhận",
+                            MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Warning,
+                            MessageBoxDefaultButton.Button2)
+                            != DialogResult.Yes)
+                        {
+                            tran.Rollback();
+                            return;
+                        }
+                    }
+
+                    // Cập nhật biên bản trả
+                    sql = @"UPDATE tblBienBanTra
+                    SET NgayTraThucTe = @NgayTra,
+                        TinhTrang = @TinhTrang,
+                        PhiTraTre = @PhiTre,
+                        PhiHuHong = @PhiHong,
+                        GhiChu = @GhiChu
+                    WHERE MaBienBanTra = @MaBBT
+                    AND NOT EXISTS
+                    (
+                        SELECT 1 FROM tblThanhToan
+                        WHERE MaBienBanTra = @MaBBT
+                        AND CAST(NgayThanhToan AS DATE)
+                            < @NgayTra
+                    )";
+
+                    using (SqlCommand cmd =
+                        new SqlCommand(sql, Functions.Conn, tran))
+                    {
+                        cmd.Parameters.AddWithValue("@NgayTra",
+                            ngayTra);
+
+                        cmd.Parameters.AddWithValue("@TinhTrang",
+                            cbTinhtrangthietbi.Text);
+
+                        cmd.Parameters.AddWithValue("@PhiTre",
+                            phiTre);
+
+                        cmd.Parameters.AddWithValue("@PhiHong",
+                            phiHong);
+
+                        cmd.Parameters.AddWithValue("@GhiChu",
+                            txtGhichu.Text.Trim());
+
+                        cmd.Parameters.AddWithValue("@MaBBT",
+                            txtMabienbantra.Text.Trim());
+
+                        if (cmd.ExecuteNonQuery() != 1)
+                        {
+                            tran.Rollback();
+                            MessageBox.Show(
+                                "Không thể cập nhật. Kiểm tra ngày thanh toán!");
+                            return;
+                        }
+                    }
+
+                    // Cập nhật phụ phí hóa đơn nếu đã lập
+                    if (trangThai != "" && chenhLech != 0)
+                    {
+                        sql = @"UPDATE tblThanhToan
+                        SET TongPhuPhi =
+                            TongPhuPhi + @ChenhLech
+                        WHERE MaBienBanTra = @MaBBT
+                        AND TongPhuPhi + @ChenhLech >= 0";
+
+                        using (SqlCommand cmd =
+                            new SqlCommand(sql, Functions.Conn, tran))
+                        {
+                            cmd.Parameters.AddWithValue(
+                                "@ChenhLech", chenhLech);
+
+                            cmd.Parameters.AddWithValue("@MaBBT",
+                                txtMabienbantra.Text.Trim());
+
+                            if (cmd.ExecuteNonQuery() != 1)
+                            {
+                                tran.Rollback();
+                                MessageBox.Show(
+                                    "Không thể cập nhật phụ phí hóa đơn!");
+                                return;
+                            }
+                        }
+                    }
+
+                    tran.Commit();
                 }
             }
             catch (Exception ex)
@@ -1069,59 +1410,28 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             }
 
             MessageBox.Show("Cập nhật thành công!",
-                "Thông báo", MessageBoxButtons.OK,
+                "Thông báo",
+                MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
 
-            sua = false;
-
-            cbMabangiao.Enabled = true;
-            cbTinhtrangthietbi.Enabled = true;
-            mskNgaytrathucte.ReadOnly = false;
-
-            datagridviewChitietthietbitra.Enabled = true;
-
-            btnThem.Enabled = true;
-            btnSua.Enabled = false;
-            btnLuu.Enabled = false;
-            btnBoqua.Enabled = false;
-            btnTimkiem.Enabled = true;
-
-            ResetValues();
-            Load_DataGridView();
+            btnBoqua_Click(this, EventArgs.Empty);
         }
         private void btnBoqua_Click(object sender, EventArgs e)
         {
 
-        
+
             themMoi = false;
             sua = false;
 
-            
-            btnThem.Enabled = true;
-            btnSua.Enabled = false;
-            btnLuu.Enabled = false;
-            btnBoqua.Enabled = false;
-            btnTimkiem.Enabled = true;
-            btnDong.Enabled = true;
-
-            
-            cbMabangiao.Enabled = true;
-            cbTinhtrangthietbi.Enabled = true;
-            mskNgaytrathucte.ReadOnly = false;
-
-            datagridviewChitietthietbitra.Enabled = true;
-
-            
+            // Nạp lại danh sách mã bàn giao
             Functions.FillCombo(
                 "SELECT MaBanGiao FROM tblBanGiao",
                 cbMabangiao,
                 "MaBanGiao",
                 "MaBanGiao");
 
-            
-            ResetValues();
-
-            Load_DataGridView();
+            // Khôi phục trạng thái nhập mới
+            btnThem_Click(sender, e);
         }
         private void btnTimkiem_Click(object sender, EventArgs e)
         {
@@ -1211,9 +1521,51 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             {
                 this.Close();
             }
-        }  
+        }
+
+        private void txtSongaytre_Leave(object sender, EventArgs e)
+        {
+            if (themMoi == false && sua == false)
+                return;
+
+            int soNgayTre;
+            DateTime ngayHenTra;
+
+            if (!int.TryParse(txtSongaytre.Text, out soNgayTre)
+                || soNgayTre < 0)
+            {
+                MessageBox.Show("Số ngày trễ không hợp lệ!");
+                txtSongaytre.Focus();
+                return;
+            }
+
+            if (!DateTime.TryParseExact(
+                mskNgayhentra.Text,
+                "dd/MM/yyyy",
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None,
+                out ngayHenTra))
+            {
+                return;
+            }
+
+            if (soNgayTre > (DateTime.MaxValue - ngayHenTra).Days)
+            {
+                MessageBox.Show("Số ngày trễ quá lớn!");
+                return;
+            }
+
+            // Tự động cập nhật ngày trả thực tế
+            mskNgaytrathucte.Text =
+                ngayHenTra.AddDays(soNgayTre)
+                .ToString("dd/MM/yyyy");
+
+            // Tính lại phí trả trễ
+            TinhPhiTraTre();
+        }
     }
     }
+    
     
     
     

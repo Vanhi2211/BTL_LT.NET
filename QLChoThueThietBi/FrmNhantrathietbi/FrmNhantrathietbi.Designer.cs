@@ -88,6 +88,8 @@
             this.datagridviewChitietthietbitra = new System.Windows.Forms.DataGridView();
             this.lblChitietthietbitra = new System.Windows.Forms.Label();
             this.lblNhantrathietbi = new System.Windows.Forms.Label();
+            this.lblSongaytre = new System.Windows.Forms.Label();
+            this.txtSongaytre = new System.Windows.Forms.TextBox();
             this.groupBox1.SuspendLayout();
             this.grbThongtinnhantrathietbi.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.datagridviewChitietthietbitra)).BeginInit();
@@ -363,6 +365,8 @@
             // 
             // grbThongtinnhantrathietbi
             // 
+            this.grbThongtinnhantrathietbi.Controls.Add(this.txtSongaytre);
+            this.grbThongtinnhantrathietbi.Controls.Add(this.lblSongaytre);
             this.grbThongtinnhantrathietbi.Controls.Add(this.lblPhihuhong);
             this.grbThongtinnhantrathietbi.Controls.Add(this.txtPhitratre);
             this.grbThongtinnhantrathietbi.Controls.Add(this.cbTinhtrangthietbi);
@@ -401,7 +405,7 @@
             // 
             this.lblPhihuhong.AutoSize = true;
             this.lblPhihuhong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPhihuhong.Location = new System.Drawing.Point(465, 305);
+            this.lblPhihuhong.Location = new System.Drawing.Point(465, 344);
             this.lblPhihuhong.Name = "lblPhihuhong";
             this.lblPhihuhong.Size = new System.Drawing.Size(109, 25);
             this.lblPhihuhong.TabIndex = 32;
@@ -410,7 +414,7 @@
             // txtPhitratre
             // 
             this.txtPhitratre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.txtPhitratre.Location = new System.Drawing.Point(626, 262);
+            this.txtPhitratre.Location = new System.Drawing.Point(626, 301);
             this.txtPhitratre.Name = "txtPhitratre";
             this.txtPhitratre.Size = new System.Drawing.Size(210, 31);
             this.txtPhitratre.TabIndex = 31;
@@ -439,7 +443,7 @@
             // txtPhihuhong
             // 
             this.txtPhihuhong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.txtPhihuhong.Location = new System.Drawing.Point(626, 305);
+            this.txtPhihuhong.Location = new System.Drawing.Point(626, 344);
             this.txtPhihuhong.Name = "txtPhihuhong";
             this.txtPhihuhong.Size = new System.Drawing.Size(210, 31);
             this.txtPhihuhong.TabIndex = 28;
@@ -448,7 +452,7 @@
             // 
             this.lblPhitratre.AutoSize = true;
             this.lblPhitratre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPhitratre.Location = new System.Drawing.Point(465, 262);
+            this.lblPhitratre.Location = new System.Drawing.Point(465, 305);
             this.lblPhitratre.Name = "lblPhitratre";
             this.lblPhitratre.Size = new System.Drawing.Size(88, 25);
             this.lblPhitratre.TabIndex = 27;
@@ -675,7 +679,6 @@
             this.datagridviewChitietthietbitra.Size = new System.Drawing.Size(906, 171);
             this.datagridviewChitietthietbitra.TabIndex = 29;
             this.datagridviewChitietthietbitra.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.datagridviewChitietthietbitra_CellClick);
-           // this.datagridviewChitietthietbitra.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.datagridviewChitietthietbitra_CellContentClick);
             // 
             // lblChitietthietbitra
             // 
@@ -697,6 +700,25 @@
             this.lblNhantrathietbi.Size = new System.Drawing.Size(479, 48);
             this.lblNhantrathietbi.TabIndex = 26;
             this.lblNhantrathietbi.Text = "PHIẾU NHẬN TRẢ THIẾT BỊ";
+            // 
+            // lblSongaytre
+            // 
+            this.lblSongaytre.AutoSize = true;
+            this.lblSongaytre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSongaytre.Location = new System.Drawing.Point(465, 262);
+            this.lblSongaytre.Name = "lblSongaytre";
+            this.lblSongaytre.Size = new System.Drawing.Size(103, 25);
+            this.lblSongaytre.TabIndex = 33;
+            this.lblSongaytre.Text = "Số ngày trễ";
+            // 
+            // txtSongaytre
+            // 
+            this.txtSongaytre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.txtSongaytre.Location = new System.Drawing.Point(626, 259);
+            this.txtSongaytre.Name = "txtSongaytre";
+            this.txtSongaytre.Size = new System.Drawing.Size(210, 31);
+            this.txtSongaytre.TabIndex = 34;
+            this.txtSongaytre.Leave += new System.EventHandler(this.txtSongaytre_Leave);
             // 
             // FrmNhantrathietbi
             // 
@@ -792,5 +814,7 @@
         private System.Windows.Forms.Label lblTinhtrangthietbi;
         private System.Windows.Forms.Label lblPhihuhong;
         private System.Windows.Forms.TextBox txtPhitratre;
+        private System.Windows.Forms.TextBox txtSongaytre;
+        private System.Windows.Forms.Label lblSongaytre;
     }
 }

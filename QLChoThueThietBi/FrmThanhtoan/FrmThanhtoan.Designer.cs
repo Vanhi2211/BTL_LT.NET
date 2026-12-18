@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnXoa = new System.Windows.Forms.Button();
             this.lblTrangthai = new System.Windows.Forms.Label();
             this.lblTongphuphi = new System.Windows.Forms.Label();
             this.lblTiencockhautru = new System.Windows.Forms.Label();
@@ -70,19 +69,6 @@
             this.grbThongtinthanhtoan.SuspendLayout();
             this.grbThongtinhoadon.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // btnXoa
-            // 
-            this.btnXoa.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnXoa.ForeColor = System.Drawing.Color.Black;
-            this.btnXoa.Location = new System.Drawing.Point(294, 703);
-            this.btnXoa.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(100, 51);
-            this.btnXoa.TabIndex = 25;
-            this.btnXoa.Text = "Xóa";
-            this.btnXoa.UseVisualStyleBackColor = false;
-            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // lblTrangthai
             // 
@@ -141,7 +127,7 @@
             // 
             this.btnInhoadon.BackColor = System.Drawing.Color.SkyBlue;
             this.btnInhoadon.ForeColor = System.Drawing.Color.Black;
-            this.btnInhoadon.Location = new System.Drawing.Point(573, 703);
+            this.btnInhoadon.Location = new System.Drawing.Point(544, 703);
             this.btnInhoadon.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnInhoadon.Name = "btnInhoadon";
             this.btnInhoadon.Size = new System.Drawing.Size(136, 51);
@@ -154,7 +140,7 @@
             // 
             this.btnThanhtoan.BackColor = System.Drawing.Color.SkyBlue;
             this.btnThanhtoan.ForeColor = System.Drawing.Color.Black;
-            this.btnThanhtoan.Location = new System.Drawing.Point(420, 703);
+            this.btnThanhtoan.Location = new System.Drawing.Point(377, 703);
             this.btnThanhtoan.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnThanhtoan.Name = "btnThanhtoan";
             this.btnThanhtoan.Size = new System.Drawing.Size(123, 51);
@@ -167,7 +153,7 @@
             // 
             this.btnThem.BackColor = System.Drawing.Color.SkyBlue;
             this.btnThem.ForeColor = System.Drawing.Color.Black;
-            this.btnThem.Location = new System.Drawing.Point(46, 703);
+            this.btnThem.Location = new System.Drawing.Point(92, 703);
             this.btnThem.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(96, 51);
@@ -474,7 +460,7 @@
             // 
             this.btnSua.BackColor = System.Drawing.Color.SkyBlue;
             this.btnSua.ForeColor = System.Drawing.Color.Black;
-            this.btnSua.Location = new System.Drawing.Point(166, 703);
+            this.btnSua.Location = new System.Drawing.Point(232, 703);
             this.btnSua.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(100, 51);
@@ -487,7 +473,7 @@
             // 
             this.btnLammoi.BackColor = System.Drawing.Color.SkyBlue;
             this.btnLammoi.ForeColor = System.Drawing.Color.Black;
-            this.btnLammoi.Location = new System.Drawing.Point(738, 703);
+            this.btnLammoi.Location = new System.Drawing.Point(726, 703);
             this.btnLammoi.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnLammoi.Name = "btnLammoi";
             this.btnLammoi.Size = new System.Drawing.Size(102, 51);
@@ -503,7 +489,6 @@
             this.ClientSize = new System.Drawing.Size(1025, 780);
             this.Controls.Add(this.btnLammoi);
             this.Controls.Add(this.btnSua);
-            this.Controls.Add(this.btnXoa);
             this.Controls.Add(this.btnDong);
             this.Controls.Add(this.btnInhoadon);
             this.Controls.Add(this.lblChitiettienthuethietbi);
@@ -531,8 +516,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.Button btnXoa;
         private System.Windows.Forms.Label lblTrangthai;
         private System.Windows.Forms.Label lblTongphuphi;
         private System.Windows.Forms.Label lblTiencockhautru;
