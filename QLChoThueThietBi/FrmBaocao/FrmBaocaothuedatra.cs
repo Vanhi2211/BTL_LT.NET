@@ -8,6 +8,7 @@ using System.Text;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using QLChoThueThietBi;
+using QLChoThueThietBi.Class;
 
 namespace QLChoThueThietBi.FrmBaocao
 {
@@ -21,7 +22,7 @@ namespace QLChoThueThietBi.FrmBaocao
 
         private void FrmBaocaothuedatra_Load(object sender, EventArgs e)
         {
-            Function.Connect();
+            Functions.Connect();
 
             cbotrangthai.DropDownStyle = ComboBoxStyle.DropDownList;
             LoadTrangThai();
@@ -42,7 +43,7 @@ namespace QLChoThueThietBi.FrmBaocao
                            FROM tblThanhToan
                            WHERE TrangThai IS NOT NULL AND LTRIM(RTRIM(TrangThai)) <> N''
                            ORDER BY TrangThai";
-            DataTable dt = Function.GetDataToTable(sql);
+            DataTable dt = Functions.GetDataToTable(sql);
 
             foreach (DataRow row in dt.Rows)
             {
@@ -70,7 +71,7 @@ namespace QLChoThueThietBi.FrmBaocao
             {
                 string sql = BuildSqlQuery();
 
-                DataTable dt = Function.GetDataToTable(sql);
+                DataTable dt = Functions.GetDataToTable(sql);
                 dataGridView1.DataSource = dt;
 
                 if (dataGridView1.Columns.Count > 0)
@@ -178,7 +179,7 @@ namespace QLChoThueThietBi.FrmBaocao
 
                 sql += " GROUP BY " + trangThaiExpr + " ORDER BY TrangThai";
 
-                DataTable dt = Function.GetDataToTable(sql);
+                DataTable dt = Functions.GetDataToTable(sql);
 
                 foreach (DataRow row in dt.Rows)
                 {

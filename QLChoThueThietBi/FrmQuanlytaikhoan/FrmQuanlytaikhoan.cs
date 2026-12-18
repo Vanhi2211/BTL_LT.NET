@@ -199,8 +199,7 @@ namespace QLChoThueThietBi.FrmQuanlytaikhoan
             btnLammoi.Enabled = true;
             btnLuu.Enabled = false;
             txtManhanvien.Enabled = false;
-            cboVaitro.Enabled = false;
-            cboTrangthai.Enabled = false;
+           
         }
         private void btnSua_Click(object sender, EventArgs e)
         {

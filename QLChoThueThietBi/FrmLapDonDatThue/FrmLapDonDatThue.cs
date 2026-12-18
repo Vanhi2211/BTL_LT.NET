@@ -1,36 +1,34 @@
 ﻿using QLChoThueThietBi.Class;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
-using System.Drawing;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace QLChoThueThietBi.FrmLapDonDatThue
 {
     public partial class FrmLapDonDatThue : Form
-    {// Bảng tạm lưu danh sách thiết bị thêm vào đơn trước khi bấm "Lưu đơn đặt thuê"
-        private DataTable dtChiTiet = new DataTable();
+    {
+        private readonly DataTable dtChiTiet = new DataTable();
+        private bool _isLoadingCombo = false;
+
         public FrmLapDonDatThue()
         {
             InitializeComponent();
             this.Load += FrmLapDonDatThue_Load;
         }
+
         private void FrmLapDonDatThue_Load(object sender, EventArgs e)
         {
             try
             {
                 Functions.Connect();
 
+                KhoiTaoBangChiTiet();
                 LoadComboKhachThue();
                 LoadComboNhanVien();
                 LoadComboThietBi();
-                KhoiTaoBangChiTiet();
+                CauHinhGridChiTiet();
             }
             catch (Exception ex)
             {
@@ -39,47 +37,66 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             }
         }
 
+        private void CauHinhGridChiTiet()
+        {
+            dgvChitietthietbithue.AutoGenerateColumns = true;
+            dgvChitietthietbithue.ReadOnly = true;
+            dgvChitietthietbithue.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvChitietthietbithue.MultiSelect = false;
+            dgvChitietthietbithue.AllowUserToAddRows = false;
+        }
+
         private void LoadComboKhachThue()
         {
-            // Đổi tên bảng & cột cho đúng CSDL của nhóm (VD: tblKhachThue: MaKH, TenKH)
-            string sql = "SELECT MaKH, TenKH FROM tblKhachThue";
+            // Kiểm tra lại tên bảng/cột thật trong CSDL của nhóm
+            const string sql = "SELECT MaKH, TenKH FROM tblKhachThue ORDER BY TenKH";
             using (SqlDataAdapter da = new SqlDataAdapter(sql, Functions.Conn))
             {
                 DataTable dt = new DataTable();
                 da.Fill(dt);
-                cboKhachthue.DataSource = dt;
+
+                _isLoadingCombo = true;
                 cboKhachthue.DisplayMember = "TenKH";
                 cboKhachthue.ValueMember = "MaKH";
+                cboKhachthue.DataSource = dt;
                 cboKhachthue.SelectedIndex = -1;
+                _isLoadingCombo = false;
             }
         }
 
         private void LoadComboNhanVien()
         {
-            // Kiểm tra lại tên cột thật trong tblTaiKhoan (VD: MaNV, TenNV hoặc TenDangNhap, HoTen)
-            string sql = "SELECT MaNV, TenNV FROM tblTaiKhoan";
+            // Kiểm tra lại tên bảng/cột thật trong CSDL của nhóm
+            const string sql = "SELECT MaNV, TenNV FROM tblTaiKhoan ORDER BY TenNV";
             using (SqlDataAdapter da = new SqlDataAdapter(sql, Functions.Conn))
             {
                 DataTable dt = new DataTable();
                 da.Fill(dt);
-                cboNhanvien.DataSource = dt;
+
+                _isLoadingCombo = true;
                 cboNhanvien.DisplayMember = "TenNV";
                 cboNhanvien.ValueMember = "MaNV";
+                cboNhanvien.DataSource = dt;
                 cboNhanvien.SelectedIndex = -1;
+                _isLoadingCombo = false;
             }
         }
 
         private void LoadComboThietBi()
         {
-            string sql = "SELECT MaTB, TenTB, GiaThietBi FROM tblThietBi";
+            const string sql = "SELECT MaTB, TenTB, GiaThietBi FROM tblThietBi ORDER BY TenTB";
             using (SqlDataAdapter da = new SqlDataAdapter(sql, Functions.Conn))
             {
                 DataTable dt = new DataTable();
                 da.Fill(dt);
-                cboThietbi.DataSource = dt;
+
+                _isLoadingCombo = true;
                 cboThietbi.DisplayMember = "TenTB";
                 cboThietbi.ValueMember = "MaTB";
+                cboThietbi.DataSource = dt;
                 cboThietbi.SelectedIndex = -1;
+                _isLoadingCombo = false;
+
                 txtDongia.Clear();
             }
         }
@@ -94,32 +111,59 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             dtChiTiet.Columns.Add("SoNgay", typeof(int));
             dtChiTiet.Columns.Add("ThanhTien", typeof(decimal));
 
-            // Đổi dgvChiTiet thành tên DataGridView thật trên form của bạn
             dgvChitietthietbithue.DataSource = dtChiTiet;
-            TinhTongTien();
+            CapNhatTongTienHienThi();
         }
 
-        private void TinhTongTien()
+        private decimal TinhTongTienDecimal()
         {
-            decimal tong = 0;
+            decimal tong = 0m;
             foreach (DataRow r in dtChiTiet.Rows)
             {
                 tong += Convert.ToDecimal(r["ThanhTien"]);
             }
-            txtTongtiendatthue.Text = tong.ToString("N0");
+            return tong;
         }
-        // Khi chọn thiết bị ở ComboBox -> tự điền Đơn giá
+
+        private void CapNhatTongTienHienThi()
+        {
+            txtTongtiendatthue.Text = TinhTongTienDecimal().ToString("N0", CultureInfo.InvariantCulture);
+        }
+
+        // Nhớ kiểm tra Designer xem event SelectedIndexChanged của cboThietbi đã trỏ đúng hàm này chưa
         private void cboThietBi_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cboThietbi.SelectedIndex < 0 || !(cboThietbi.SelectedItem is DataRowView drv))
+            if (_isLoadingCombo || cboThietbi.SelectedIndex < 0 || !(cboThietbi.SelectedItem is DataRowView drv))
             {
                 txtDongia.Clear();
                 return;
             }
-            txtDongia.Text = drv["GiaThietBi"]?.ToString() ?? "0";
+
+            decimal gia = drv["GiaThietBi"] == DBNull.Value ? 0m : Convert.ToDecimal(drv["GiaThietBi"]);
+            txtDongia.Text = gia.ToString("N0", CultureInfo.InvariantCulture);
         }
 
-        // Nút "Kiểm tra lịch trống"
+        private bool CoTrungLich(string maTB, DateTime ngayThue, DateTime ngayTra, SqlTransaction tran = null)
+        {
+            const string sql = @"
+                SELECT COUNT(*)
+                FROM tblChiTietDonDat ct
+                INNER JOIN tblDonDatThue d ON ct.MaDon = d.MaDon
+                WHERE ct.MaTB = @MaTB
+                  AND d.NgayThue < @NgayTra
+                  AND d.NgayTra > @NgayThue";
+
+            using (SqlCommand cmd = new SqlCommand(sql, Functions.Conn, tran))
+            {
+                cmd.Parameters.Add("@MaTB", SqlDbType.NVarChar, 50).Value = maTB;
+                cmd.Parameters.Add("@NgayThue", SqlDbType.DateTime).Value = ngayThue;
+                cmd.Parameters.Add("@NgayTra", SqlDbType.DateTime).Value = ngayTra;
+
+                int soDonTrung = Convert.ToInt32(cmd.ExecuteScalar());
+                return soDonTrung > 0;
+            }
+        }
+
         private void btnKiemTraLichTrong_Click(object sender, EventArgs e)
         {
             if (cboThietbi.SelectedValue == null)
@@ -135,32 +179,17 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             try
             {
                 Functions.Connect();
-                // Đổi tên bảng đơn đặt thuê / chi tiết đơn cho khớp SQL của nhóm
-                string sql = @"
-                    SELECT COUNT(*)
-                    FROM tblChiTietDonDat ct
-                    JOIN tblDonDatThue d ON ct.MaDon = d.MaDon
-                    WHERE ct.MaTB = @MaTB
-                      AND d.NgayThue < @NgayTra
-                      AND d.NgayTra > @NgayThue";
+                string maTB = cboThietbi.SelectedValue.ToString();
 
-                using (SqlCommand cmd = new SqlCommand(sql, Functions.Conn))
+                if (CoTrungLich(maTB, ngayThue, ngayTra))
                 {
-                    cmd.Parameters.AddWithValue("@MaTB", cboThietbi.SelectedValue.ToString());
-                    cmd.Parameters.AddWithValue("@NgayThue", ngayThue);
-                    cmd.Parameters.AddWithValue("@NgayTra", ngayTra);
-
-                    int soDonTrung = Convert.ToInt32(cmd.ExecuteScalar());
-                    if (soDonTrung > 0)
-                    {
-                        MessageBox.Show("Thiết bị đã có lịch đặt trùng trong khoảng thời gian này!",
-                            "Trùng lịch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    }
-                    else
-                    {
-                        MessageBox.Show("Thiết bị đang trống lịch trong khoảng thời gian này.",
-                            "Còn trống", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
+                    MessageBox.Show("Thiết bị đã có lịch đặt trùng trong khoảng thời gian này!",
+                        "Trùng lịch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    MessageBox.Show("Thiết bị đang trống lịch trong khoảng thời gian này.",
+                        "Còn trống", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)
@@ -170,7 +199,6 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             }
         }
 
-        // Nút "Thêm vào đơn"
         private void btnThemVaoDon_Click(object sender, EventArgs e)
         {
             if (cboThietbi.SelectedValue == null || !(cboThietbi.SelectedItem is DataRowView drv))
@@ -183,36 +211,63 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             if (!TryLayKhoangThoiGian(out DateTime ngayThue, out DateTime ngayTra))
                 return;
 
-            decimal donGia = decimal.TryParse(txtDongia.Text, out decimal dg) ? dg : 0;
+            if (!decimal.TryParse(txtDongia.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal donGia)
+                && !decimal.TryParse(txtDongia.Text.Trim(), NumberStyles.Any, CultureInfo.CurrentCulture, out donGia))
+            {
+                donGia = drv["GiaThietBi"] == DBNull.Value ? 0m : Convert.ToDecimal(drv["GiaThietBi"]);
+            }
+
             int soNgay = Math.Max(1, (int)Math.Ceiling((ngayTra - ngayThue).TotalDays));
             decimal thanhTien = donGia * soNgay;
             string maTB = cboThietbi.SelectedValue.ToString();
-            string tenTB = drv["TenTB"]?.ToString() ?? "";
+            string tenTB = drv["TenTB"]?.ToString() ?? string.Empty;
 
-            dtChiTiet.Rows.Add(maTB, tenTB, donGia, soNgay, thanhTien);
-            TinhTongTien();
+            DataRow existingRow = null;
+            foreach (DataRow r in dtChiTiet.Rows)
+            {
+                if (string.Equals(r["MaTB"]?.ToString(), maTB, StringComparison.OrdinalIgnoreCase))
+                {
+                    existingRow = r;
+                    break;
+                }
+            }
+
+            if (existingRow != null)
+            {
+                existingRow["DonGia"] = donGia;
+                existingRow["SoNgay"] = soNgay;
+                existingRow["ThanhTien"] = thanhTien;
+            }
+            else
+            {
+                dtChiTiet.Rows.Add(maTB, tenTB, donGia, soNgay, thanhTien);
+            }
+
+            CapNhatTongTienHienThi();
         }
 
-        // Nút "Xóa" (xóa dòng đang chọn trên DataGridView chi tiết)
         private void btnXoa_Click(object sender, EventArgs e)
         {
-            if (dgvChitietthietbithue.CurrentRow == null || dgvChitietthietbithue.CurrentRow.Index < 0)
+            if (dgvChitietthietbithue.CurrentRow?.DataBoundItem is DataRowView drv)
             {
-                MessageBox.Show("Vui lòng chọn dòng thiết bị cần xóa.", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                drv.Row.Delete();
+                dtChiTiet.AcceptChanges();
+                CapNhatTongTienHienThi();
                 return;
             }
 
-            dtChiTiet.Rows.RemoveAt(dgvChitietthietbithue.CurrentRow.Index);
-            TinhTongTien();
+            MessageBox.Show("Vui lòng chọn dòng thiết bị cần xóa.", "Thông báo",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
-        // Nút "Lưu đơn đặt thuê"
+
         private void btnLuuDon_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtMadondat.Text))
+            string maDon = txtMadondat.Text.Trim();
+            if (string.IsNullOrWhiteSpace(maDon))
             {
                 MessageBox.Show("Vui lòng nhập Mã đơn đặt.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMadondat.Focus();
                 return;
             }
 
@@ -233,9 +288,20 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             if (!TryLayKhoangThoiGian(out DateTime ngayThue, out DateTime ngayTra))
                 return;
 
-            decimal tienCoc = decimal.TryParse(txtTiencoc.Text, out decimal coc) ? coc : 0;
-            decimal tongTien = decimal.TryParse(txtTongtiendatthue.Text, NumberStyles.Any,
-                CultureInfo.CurrentCulture, out decimal tt) ? tt : 0;
+            decimal tienCoc = 0m;
+            if (!string.IsNullOrWhiteSpace(txtTiencoc.Text))
+            {
+                if (!decimal.TryParse(txtTiencoc.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out tienCoc)
+                    && !decimal.TryParse(txtTiencoc.Text.Trim(), NumberStyles.Any, CultureInfo.CurrentCulture, out tienCoc))
+                {
+                    MessageBox.Show("Tiền cọc không hợp lệ.", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtTiencoc.Focus();
+                    return;
+                }
+            }
+
+            decimal tongTien = TinhTongTienDecimal();
 
             try
             {
@@ -244,37 +310,49 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
                 {
                     try
                     {
-                        // 1. Lưu bảng đơn đặt thuê (đổi tên bảng/cột cho khớp SQL)
-                        string sqlDon = @"INSERT INTO tblDonDatThue
-                            (MaDon, MaKH, MaNV, NgayThue, NgayTra, TienCoc, TongTien)
-                            VALUES (@MaDon, @MaKH, @MaNV, @NgayThue, @NgayTra, @TienCoc, @TongTien)";
+                        // Kiểm tra trùng lịch ngay trong transaction để tránh race condition
+                        foreach (DataRow r in dtChiTiet.Rows)
+                        {
+                            string maTB = r["MaTB"].ToString();
+                            if (CoTrungLich(maTB, ngayThue, ngayTra, tran))
+                            {
+                                throw new InvalidOperationException($"Thiết bị [{maTB}] đã bị trùng lịch trong khoảng thời gian đã chọn.");
+                            }
+                        }
+
+                        const string sqlDon = @"
+                            INSERT INTO tblDonDatThue
+                                (MaDon, MaKH, MaNV, NgayThue, NgayTra, TienCoc, TongTien)
+                            VALUES
+                                (@MaDon, @MaKH, @MaNV, @NgayThue, @NgayTra, @TienCoc, @TongTien)";
 
                         using (SqlCommand cmdDon = new SqlCommand(sqlDon, Functions.Conn, tran))
                         {
-                            cmdDon.Parameters.AddWithValue("@MaDon", txtMadondat.Text.Trim());
-                            cmdDon.Parameters.AddWithValue("@MaKH", cboKhachthue.SelectedValue.ToString());
-                            cmdDon.Parameters.AddWithValue("@MaNV", cboNhanvien.SelectedValue.ToString());
-                            cmdDon.Parameters.AddWithValue("@NgayThue", ngayThue);
-                            cmdDon.Parameters.AddWithValue("@NgayTra", ngayTra);
-                            cmdDon.Parameters.AddWithValue("@TienCoc", tienCoc);
-                            cmdDon.Parameters.AddWithValue("@TongTien", tongTien);
+                            cmdDon.Parameters.Add("@MaDon", SqlDbType.NVarChar, 50).Value = maDon;
+                            cmdDon.Parameters.Add("@MaKH", SqlDbType.NVarChar, 50).Value = cboKhachthue.SelectedValue.ToString();
+                            cmdDon.Parameters.Add("@MaNV", SqlDbType.NVarChar, 50).Value = cboNhanvien.SelectedValue.ToString();
+                            cmdDon.Parameters.Add("@NgayThue", SqlDbType.DateTime).Value = ngayThue;
+                            cmdDon.Parameters.Add("@NgayTra", SqlDbType.DateTime).Value = ngayTra;
+                            cmdDon.Parameters.Add("@TienCoc", SqlDbType.Decimal).Value = tienCoc;
+                            cmdDon.Parameters.Add("@TongTien", SqlDbType.Decimal).Value = tongTien;
                             cmdDon.ExecuteNonQuery();
                         }
 
-                        // 2. Lưu từng dòng chi tiết thiết bị thuê
-                        string sqlCT = @"INSERT INTO tblChiTietDonDat
-                            (MaDon, MaTB, DonGia, SoNgay, ThanhTien)
-                            VALUES (@MaDon, @MaTB, @DonGia, @SoNgay, @ThanhTien)";
+                        const string sqlCT = @"
+                            INSERT INTO tblChiTietDonDat
+                                (MaDon, MaTB, DonGia, SoNgay, ThanhTien)
+                            VALUES
+                                (@MaDon, @MaTB, @DonGia, @SoNgay, @ThanhTien)";
 
                         foreach (DataRow r in dtChiTiet.Rows)
                         {
                             using (SqlCommand cmdCT = new SqlCommand(sqlCT, Functions.Conn, tran))
                             {
-                                cmdCT.Parameters.AddWithValue("@MaDon", txtMadondat.Text.Trim());
-                                cmdCT.Parameters.AddWithValue("@MaTB", r["MaTB"].ToString());
-                                cmdCT.Parameters.AddWithValue("@DonGia", Convert.ToDecimal(r["DonGia"]));
-                                cmdCT.Parameters.AddWithValue("@SoNgay", Convert.ToInt32(r["SoNgay"]));
-                                cmdCT.Parameters.AddWithValue("@ThanhTien", Convert.ToDecimal(r["ThanhTien"]));
+                                cmdCT.Parameters.Add("@MaDon", SqlDbType.NVarChar, 50).Value = maDon;
+                                cmdCT.Parameters.Add("@MaTB", SqlDbType.NVarChar, 50).Value = r["MaTB"].ToString();
+                                cmdCT.Parameters.Add("@DonGia", SqlDbType.Decimal).Value = Convert.ToDecimal(r["DonGia"]);
+                                cmdCT.Parameters.Add("@SoNgay", SqlDbType.Int).Value = Convert.ToInt32(r["SoNgay"]);
+                                cmdCT.Parameters.Add("@ThanhTien", SqlDbType.Decimal).Value = Convert.ToDecimal(r["ThanhTien"]);
                                 cmdCT.ExecuteNonQuery();
                             }
                         }
@@ -298,18 +376,20 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             }
         }
 
-        // Nút "Hủy đơn đặt"
         private void btnHuyDon_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtMadondat.Text))
+            string maDon = txtMadondat.Text.Trim();
+            if (string.IsNullOrWhiteSpace(maDon))
             {
                 MessageBox.Show("Vui lòng nhập Mã đơn đặt cần hủy.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMadondat.Focus();
                 return;
             }
 
-            if (MessageBox.Show($"Hủy đơn đặt [{txtMadondat.Text.Trim()}]?", "Xác nhận",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            if (MessageBox.Show($"Hủy đơn đặt [{maDon}]?", "Xác nhận",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
 
             try
             {
@@ -321,15 +401,24 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
                         using (SqlCommand cmdCT = new SqlCommand(
                             "DELETE FROM tblChiTietDonDat WHERE MaDon = @MaDon", Functions.Conn, tran))
                         {
-                            cmdCT.Parameters.AddWithValue("@MaDon", txtMadondat.Text.Trim());
+                            cmdCT.Parameters.Add("@MaDon", SqlDbType.NVarChar, 50).Value = maDon;
                             cmdCT.ExecuteNonQuery();
                         }
 
+                        int rowsDon;
                         using (SqlCommand cmdDon = new SqlCommand(
                             "DELETE FROM tblDonDatThue WHERE MaDon = @MaDon", Functions.Conn, tran))
                         {
-                            cmdDon.Parameters.AddWithValue("@MaDon", txtMadondat.Text.Trim());
-                            cmdDon.ExecuteNonQuery();
+                            cmdDon.Parameters.Add("@MaDon", SqlDbType.NVarChar, 50).Value = maDon;
+                            rowsDon = cmdDon.ExecuteNonQuery();
+                        }
+
+                        if (rowsDon == 0)
+                        {
+                            tran.Rollback();
+                            MessageBox.Show("Không tìm thấy mã đơn đặt cần hủy.", "Thông báo",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
                         }
 
                         tran.Commit();
@@ -351,13 +440,11 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             }
         }
 
-        // Nút "Làm mới"
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             LamMoiForm();
         }
 
-        // Nút "Đóng"
         private void btnDong_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -367,13 +454,16 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
         {
             txtMadondat.Clear();
             txtTiencoc.Clear();
-            txtTongtiendatthue.Clear();
             txtDongia.Clear();
             mskNgaythue.Clear();
             mskNgaytra.Clear();
+
+            _isLoadingCombo = true;
             cboKhachthue.SelectedIndex = -1;
             cboNhanvien.SelectedIndex = -1;
             cboThietbi.SelectedIndex = -1;
+            _isLoadingCombo = false;
+
             KhoiTaoBangChiTiet();
             txtMadondat.Focus();
         }
@@ -407,5 +497,3 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
         }
     }
 }
-    
-
