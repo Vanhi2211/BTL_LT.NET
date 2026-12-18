@@ -53,7 +53,7 @@ namespace QLChoThueThietBi.FrmThanhtoan
             // Thiết lập trạng thái các nút
             btnThem.Enabled = true;
             btnSua.Enabled = false;
-            btnXoa.Enabled = false;
+            
             btnThanhtoan.Enabled = false;
             btnInhoadon.Enabled = false;
             btnLammoi.Enabled = true;
@@ -108,7 +108,17 @@ namespace QLChoThueThietBi.FrmThanhtoan
             mskNgaythanhtoan.ReadOnly = true;
 
             // Hiển thị dữ liệu
+            // Trạng thái ban đầu
+            themMoi = false;
+            sua = false;
+
+            // Xóa thông tin trên form
+            ResetValues();
+
+            // Hiển thị danh sách hóa đơn
             Load_DataGridView();
+
+            datagridviewChitiettienthuethietbi.ClearSelection();
         }
         private void Load_DataGridView()
         {
@@ -267,7 +277,7 @@ namespace QLChoThueThietBi.FrmThanhtoan
                 ResetValues();
 
                 btnSua.Enabled = false;
-                btnXoa.Enabled = false;
+               
                 btnThanhtoan.Enabled = false;
                 btnInhoadon.Enabled = false;
 
@@ -337,22 +347,22 @@ namespace QLChoThueThietBi.FrmThanhtoan
 
             if (cbTrangthai.Text == "Đã thanh toán")
             {
-                btnSua.Enabled = false;
-                btnXoa.Enabled = false;
+                btnSua.Enabled = true;
+                
                 btnThanhtoan.Enabled = false;
                 btnInhoadon.Enabled = true;
             }
             else if (cbTrangthai.Text == "Chưa thanh toán")
             {
                 btnSua.Enabled = true;
-                btnXoa.Enabled = true;
+                
                 btnThanhtoan.Enabled = true;
                 btnInhoadon.Enabled = false;
             }
             else
             {
                 btnSua.Enabled = false;
-                btnXoa.Enabled = false;
+                
                 btnThanhtoan.Enabled = false;
                 btnInhoadon.Enabled = false;
             }
@@ -371,12 +381,18 @@ namespace QLChoThueThietBi.FrmThanhtoan
             txtTenkhachhang.Text = "";
 
             // Xóa thông tin thanh toán
-            txtTongtiengoc.Text = "0";
-            txtTongphuphi.Text = "0";
-            txtTiencockhautru.Text = "0";
-            txtSotiencanthanhtoan.Text = "0";
+            txtTongtiengoc.Text = "";
+            txtTongphuphi.Text = "";
+            txtTiencockhautru.Text = "";
+            txtSotiencanthanhtoan.Text = "";
 
             cbTrangthai.SelectedIndex = -1;
+
+            // Đặt lại các biến tính tiền
+            tongTienGoc = 0;
+            tongPhuPhi = 0;
+            tienCoc = 0;
+            soTienCanThanhToan = 0;
         }
         private string TaoMaThanhToan()
         {
@@ -431,7 +447,7 @@ namespace QLChoThueThietBi.FrmThanhtoan
             // Thiết lập trạng thái các nút
             btnThem.Enabled = false;
             btnSua.Enabled = false;
-            btnXoa.Enabled = false;
+            
             btnThanhtoan.Enabled = true;
             btnInhoadon.Enabled = false;
             btnLammoi.Enabled = true;
@@ -481,7 +497,7 @@ namespace QLChoThueThietBi.FrmThanhtoan
             // Khôi phục trạng thái các nút
             btnThem.Enabled = true;
             btnSua.Enabled = false;
-            btnXoa.Enabled = false;
+            
             btnThanhtoan.Enabled = false;
             btnInhoadon.Enabled = false;
             btnLammoi.Enabled = true;
@@ -515,6 +531,7 @@ namespace QLChoThueThietBi.FrmThanhtoan
 
             // Hiển thị lại danh sách hóa đơn
             Load_DataGridView();
+            datagridviewChitiettienthuethietbi.ClearSelection();
         }
 
         private void cbMabienbantra_SelectionChangeCommitted(object sender, EventArgs e)
@@ -1205,80 +1222,80 @@ namespace QLChoThueThietBi.FrmThanhtoan
                 MessageBox.Show("Bạn chưa chọn hóa đơn cần sửa!",
                     "Thông báo",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                    MessageBoxIcon.Warning);
                 return;
             }
 
-            // Kiểm tra trạng thái hóa đơn trong CSDL
-            string sql;
-
-            sql = @"SELECT TrangThai FROM tblThanhToan
-            WHERE MaThanhToan = @MaTT";
-
-            using (SqlCommand cmd =
-                new SqlCommand(sql, Functions.Conn))
-            {
-                cmd.Parameters.AddWithValue(
-                    "@MaTT", txtMathanhtoan.Text.Trim());
-
-                string trangThai =
-                    Convert.ToString(cmd.ExecuteScalar()).Trim();
-
-                if (trangThai != "Chưa thanh toán")
-                {
-                    MessageBox.Show(
-                        "Hóa đơn không tồn tại hoặc đã thanh toán!",
-                        "Thông báo",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-
-                    return;
-                }
-            }
-
-            // Chuyển sang chế độ sửa
             sua = true;
             themMoi = false;
 
             // Thiết lập trạng thái các nút
             btnThem.Enabled = false;
             btnSua.Enabled = false;
-            btnXoa.Enabled = false;
+            
             btnThanhtoan.Enabled = true;
             btnInhoadon.Enabled = false;
             btnLammoi.Enabled = true;
             btnDong.Enabled = true;
 
-            // Khóa các thông tin không được sửa
-            cbManhanvien.Enabled = false;
+            // Khóa các thông tin định danh
+            txtMathanhtoan.ReadOnly = true;
+            txtMakhachhang.ReadOnly = true;
+            txtTenkhachhang.ReadOnly = true;
+
             cbMabienbantra.Enabled = false;
             cbMadonthue.Enabled = false;
-            cbTrangthai.Enabled = false;
 
-            // Cho phép sửa thông tin
-            cbHinhthucthanhtoan.Enabled = true;
+            // Cho phép chỉnh sửa thông tin
+            cbManhanvien.Enabled = true;
             mskNgaythanhtoan.ReadOnly = false;
+            cbHinhthucthanhtoan.Enabled = true;
+
+            // Khóa các khoản tiền tự động tính
+            txtTongtiengoc.ReadOnly = true;
+            txtTongphuphi.ReadOnly = true;
+            txtTiencockhautru.ReadOnly = true;
+            txtSotiencanthanhtoan.ReadOnly = true;
+
+            // Trạng thái do chức năng thanh toán xử lý
+            cbTrangthai.Enabled = false;
 
             // Khóa bảng khi đang sửa
             datagridviewChitiettienthuethietbi.Enabled = false;
 
-            // Đổi tên nút để lưu thông tin sửa
+            // Đổi tên nút Thanh toán thành Lưu
             btnThanhtoan.Text = "Lưu";
 
-            cbHinhthucthanhtoan.Focus();
+            cbManhanvien.Focus();
         }
         private void CapNhatHoaDon()
-        {
+        { // Kiểm tra dữ liệu
             if (KiemTraDuLieu() == false)
                 return;
 
             string sql;
 
+            DateTime ngayThanhToan = DateTime.ParseExact(
+                mskNgaythanhtoan.Text,
+                "dd/MM/yyyy",
+                System.Globalization.CultureInfo.InvariantCulture);
+
+            // Xác nhận sửa
+            if (MessageBox.Show(
+                "Bạn có muốn cập nhật hóa đơn này không?",
+                "Thông báo",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) == DialogResult.No)
+            {
+                return;
+            }
+
+            // Cập nhật thông tin hóa đơn
             sql = @"UPDATE tblThanhToan
-            SET NgayThanhToan = @NgayThanhToan,
+            SET MaNV = @MaNV,
+                NgayThanhToan = @NgayThanhToan,
                 HinhThucThanhToan = @HinhThuc
             WHERE MaThanhToan = @MaTT
-            AND TrangThai = N'Chưa thanh toán'
             AND EXISTS
             (
                 SELECT 1
@@ -1289,18 +1306,14 @@ namespace QLChoThueThietBi.FrmThanhtoan
                     <= @NgayThanhToan
             )";
 
-            DateTime ngayThanhToan = DateTime.ParseExact(
-                mskNgaythanhtoan.Text,
-                "dd/MM/yyyy",
-                System.Globalization.CultureInfo.InvariantCulture);
-
             try
             {
-                int ketQua;
-
                 using (SqlCommand cmd =
                     new SqlCommand(sql, Functions.Conn))
                 {
+                    cmd.Parameters.AddWithValue("@MaNV",
+                        cbManhanvien.SelectedValue.ToString());
+
                     cmd.Parameters.AddWithValue("@NgayThanhToan",
                         ngayThanhToan);
 
@@ -1310,19 +1323,18 @@ namespace QLChoThueThietBi.FrmThanhtoan
                     cmd.Parameters.AddWithValue("@MaTT",
                         txtMathanhtoan.Text.Trim());
 
-                    ketQua = cmd.ExecuteNonQuery();
-                }
+                    int ketQua = cmd.ExecuteNonQuery();
 
-                if (ketQua == 0)
-                {
-                    MessageBox.Show(
-                        "Không thể sửa hóa đơn. Kiểm tra lại "
-                        + "ngày thanh toán hoặc trạng thái hóa đơn!",
-                        "Thông báo",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-
-                    return;
+                    if (ketQua == 0)
+                    {
+                        MessageBox.Show(
+                            "Hóa đơn không tồn tại hoặc ngày thanh toán "
+                            + "nhỏ hơn ngày trả thiết bị!",
+                            "Thông báo",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        return;
+                    }
                 }
             }
             catch (Exception ex)
@@ -1332,7 +1344,6 @@ namespace QLChoThueThietBi.FrmThanhtoan
                     "Thông báo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-
                 return;
             }
 
@@ -1344,104 +1355,13 @@ namespace QLChoThueThietBi.FrmThanhtoan
 
             sua = false;
 
+            // Làm mới giao diện
             btnLammoi_Click(this, EventArgs.Empty);
         }
 
-        private void btnXoa_Click(object sender, EventArgs e)
-        {
-            // Kiểm tra đã chọn hóa đơn chưa
-            if (txtMathanhtoan.Text.Trim() == "")
-            {
-                MessageBox.Show(
-                    "Bạn chưa chọn hóa đơn cần xóa!",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+       
 
-                return;
-            }
-
-            // Kiểm tra trạng thái thanh toán
-            if (cbTrangthai.Text != "Chưa thanh toán")
-            {
-                MessageBox.Show(
-                    "Chỉ được xóa hóa đơn chưa thanh toán!",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
-
-            // Xác nhận xóa
-            if (MessageBox.Show(
-                "Bạn có muốn xóa hóa đơn này không?",
-                "Thông báo",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2)
-                != DialogResult.Yes)
-            {
-                return;
-            }
-
-            string sql;
-
-            sql = @"DELETE FROM tblThanhToan
-            WHERE MaThanhToan = @MaTT
-            AND TrangThai = N'Chưa thanh toán'";
-
-            int ketQua;
-
-            try
-            {
-                using (SqlCommand cmd =
-                    new SqlCommand(sql, Functions.Conn))
-                {
-                    cmd.Parameters.AddWithValue("@MaTT",
-                        txtMathanhtoan.Text.Trim());
-
-                    ketQua = cmd.ExecuteNonQuery();
-                }
-            }
-            catch (SqlException ex)
-            {
-                if (ex.Number == 547)
-                {
-                    MessageBox.Show(
-                        "Dữ liệu đang được sử dụng, không thể xóa!",
-                        "Thông báo",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Stop);
-                }
-                else
-                {
-                    MessageBox.Show("Lỗi xóa: " + ex.Message);
-                }
-
-                return;
-            }
-
-            if (ketQua == 0)
-            {
-                MessageBox.Show(
-                    "Hóa đơn không tồn tại hoặc đã thanh toán!",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
-
-            MessageBox.Show(
-                "Xóa hóa đơn thành công!",
-                "Thông báo",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-
-            // Làm mới giao diện
-            btnLammoi_Click(sender, e);
-        }
+        
         private void btnDong_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show(
