@@ -25,7 +25,6 @@ namespace QLChoThueThietBi.FrmBaocao
             LoadComboKhachHang();
             msktungay.Text = DateTime.Now.AddMonths(-1).ToString("dd/MM/yyyy");
             mskdenngay.Text = DateTime.Now.ToString("dd/MM/yyyy");
-w
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersVisible = false;
