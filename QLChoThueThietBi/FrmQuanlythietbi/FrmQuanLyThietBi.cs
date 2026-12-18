@@ -1,17 +1,19 @@
 ﻿using System;
 using System.Data;
-using System.Data.SqlClient;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
+using QLChoThueThietBi.Class;
 
 namespace QLChoThueThietBi
 {
     public partial class FrmQuanLyThietBi : Form
     {
-        private readonly string _connectionString = Class.Functions.connString;
-        //@"Data Source=LAPTOP-DKK2Q8ET\SQLEXPRESS;Initial Catalog=Quanlychothuethietbi;Integrated Security=True;TrustServerCertificate=True";
-        private bool _isLoading = false;
+        private DataTable tblTB;
+        private bool isLoading = false;
+        private bool isAdding = false;
+        private string duongDanAnh = "";
+
         public FrmQuanLyThietBi()
         {
             InitializeComponent();
@@ -19,20 +21,35 @@ namespace QLChoThueThietBi
 
         private void FrmQuanLyThietBi_Load(object sender, EventArgs e)
         {
-            try
-            {
-                _isLoading = true;
-                LoadNhomThietBi();
-                KhoiTaoComboTrangThai();
-                _isLoading = false;
+            isLoading = true;
 
-                LoadDanhSachThietBi();
-            }
-            catch (Exception ex)
-            {
-                _isLoading = false;
-                MessageBox.Show("Lỗi kết nối hoặc tải dữ liệu:\n" + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            txtMathietbi.Enabled = false;
+            btnLuu.Enabled = false;
+            
+
+            KhoiTaoComboTrangThai();
+
+            string sqlNhom = "SELECT MaNhom, TenNhom FROM tblNhomThietBi";
+            Functions.FillCombo(sqlNhom, cboNhomthietbi, "MaNhom", "TenNhom");
+            cboNhomthietbi.SelectedIndex = -1;
+
+            DataTable dtLoc = Functions.GetDataToTable(sqlNhom);
+            DataRow drAll = dtLoc.NewRow();
+            drAll["MaNhom"] = "";
+            drAll["TenNhom"] = "Tất cả nhóm thiết bị";
+            dtLoc.Rows.InsertAt(drAll, 0);
+
+            cboLocnhom.DataSource = dtLoc;
+            cboLocnhom.DisplayMember = "TenNhom";
+            cboLocnhom.ValueMember = "MaNhom";
+            cboLocnhom.SelectedIndex = 0;
+
+            picAnhthietbi.SizeMode = PictureBoxSizeMode.Zoom;
+
+            Load_DataGridView();
+            ResetValues();
+
+            isLoading = false;
         }
 
         private void KhoiTaoComboTrangThai()
@@ -52,64 +69,310 @@ namespace QLChoThueThietBi
             }
         }
 
+        private void Load_DataGridView()
+        {
+            string sql;
+            sql = "SELECT a.MaTB, a.TenTB, a.MaNhom, b.TenNhom, a.GiaThietBi, a.PhiTraTre, a.PhiHuHong, a.TinhTrang, a.Mota, a.HinhAnh " +
+                  "FROM tblThietBi AS a LEFT JOIN tblNhomThietBi AS b ON a.MaNhom = b.MaNhom";
+
+            tblTB = Functions.GetDataToTable(sql);
+            dgridThietbi.DataSource = tblTB;
+
+            dgridThietbi.Columns[0].HeaderText = "Mã thiết bị";
+            dgridThietbi.Columns[1].HeaderText = "Tên thiết bị";
+            dgridThietbi.Columns[2].HeaderText = "Mã nhóm";
+            dgridThietbi.Columns[3].HeaderText = "Nhóm thiết bị";
+            dgridThietbi.Columns[4].HeaderText = "Giá thiết bị";
+            dgridThietbi.Columns[5].HeaderText = "Phí trả trễ";
+            dgridThietbi.Columns[6].HeaderText = "Phí hư hỏng";
+            dgridThietbi.Columns[7].HeaderText = "Tình trạng";
+            dgridThietbi.Columns[8].HeaderText = "Mô tả";
+            dgridThietbi.Columns[9].HeaderText = "Hình ảnh";
+
+            dgridThietbi.AllowUserToAddRows = false;
+            dgridThietbi.EditMode = DataGridViewEditMode.EditProgrammatically;
+        }
+
+        private void ResetValues()
+        {
+            txtMathietbi.Text = "";
+            txtTenthietbi.Text = "";
+            cboNhomthietbi.SelectedIndex = -1;
+            txtGiathietbi.Text = "0";
+            txtPhitratre.Text = "0";
+            txtMota.Text = "";
+            cboTinhtrang.SelectedIndex = 0;
+            duongDanAnh = "";
+
+            if (picAnhthietbi.Image != null)
+            {
+                picAnhthietbi.Image.Dispose();
+                picAnhthietbi.Image = null;
+            }
+        }
+
+        private void HienThiAnhThietBi(string pathAnh)
+        {
+            if (picAnhthietbi.Image != null)
+            {
+                picAnhthietbi.Image.Dispose();
+                picAnhthietbi.Image = null;
+            }
+
+            if (string.IsNullOrWhiteSpace(pathAnh)) return;
+
+            string fullPath = Path.IsPathRooted(pathAnh)
+                ? pathAnh
+                : Path.Combine(Application.StartupPath, pathAnh);
+
+            if (File.Exists(fullPath))
+            {
+                using (var fs = new FileStream(fullPath, FileMode.Open, FileAccess.Read))
+                using (var imgTemp = Image.FromStream(fs))
+                {
+                    picAnhthietbi.Image = new Bitmap(imgTemp);
+                }
+                picAnhthietbi.SizeMode = PictureBoxSizeMode.Zoom;
+            }
+        }
+
+        private void dgridThietbi_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string ma;
+            if (btnThem.Enabled == false)
+            {
+                MessageBox.Show("Đang ở chế độ thêm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtMathietbi.Focus();
+                return;
+            }
+            if (tblTB.Rows.Count == 0)
+            {
+                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (e.RowIndex < 0) return;
+
+            txtMathietbi.Text = dgridThietbi.CurrentRow.Cells["MaTB"].Value.ToString();
+            txtTenthietbi.Text = dgridThietbi.CurrentRow.Cells["TenTB"].Value.ToString();
+            ma = dgridThietbi.CurrentRow.Cells["MaNhom"].Value.ToString();
+            cboNhomthietbi.Text = Functions.GetFieldValues("SELECT TenNhom FROM tblNhomThietBi WHERE MaNhom = N'" + ma + "'");
+            txtGiathietbi.Text = dgridThietbi.CurrentRow.Cells["GiaThietBi"].Value.ToString();
+            txtPhitratre.Text = dgridThietbi.CurrentRow.Cells["PhiTraTre"].Value.ToString();
+            cboTinhtrang.Text = dgridThietbi.CurrentRow.Cells["TinhTrang"].Value.ToString();
+
+            duongDanAnh = dgridThietbi.CurrentRow.Cells["HinhAnh"].Value?.ToString() ?? "";
+            if (string.IsNullOrEmpty(duongDanAnh))
+                duongDanAnh = Functions.GetFieldValues("SELECT HinhAnh FROM tblThietBi WHERE MaTB = N'" + txtMathietbi.Text + "'");
+            HienThiAnhThietBi(duongDanAnh);
+
+            txtMota.Text = Functions.GetFieldValues("SELECT Mota FROM tblThietBi WHERE MaTB = N'" + txtMathietbi.Text + "'");
+
+            btnSua.Enabled = true;
+            btnXoa.Enabled = true;
+           
+        }
+
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            isAdding = true;
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
+            
+            btnLuu.Enabled = true;
+            btnThem.Enabled = false;
+            ResetValues();
+            txtMathietbi.Enabled = true;
+            txtMathietbi.Focus();
+        }
+
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            if (tblTB.Rows.Count == 0)
+            {
+                MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (txtMathietbi.Text == "")
+            {
+                MessageBox.Show("Bạn chưa chọn bản ghi nào", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            isAdding = false;
+            txtMathietbi.Enabled = false;
+            btnLuu.Enabled = true;
+            
+            txtTenthietbi.Focus();
+        }
+
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            string sql;
+            if (txtMathietbi.Text.Trim().Length == 0)
+            {
+                MessageBox.Show("Bạn phải nhập mã thiết bị", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMathietbi.Focus();
+                return;
+            }
+            if (txtTenthietbi.Text.Trim().Length == 0)
+            {
+                MessageBox.Show("Bạn phải nhập tên thiết bị", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTenthietbi.Focus();
+                return;
+            }
+            if (cboNhomthietbi.Text.Trim().Length == 0)
+            {
+                MessageBox.Show("Bạn phải nhập nhóm thiết bị", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cboNhomthietbi.Focus();
+                return;
+            }
+            if (!decimal.TryParse(txtGiathietbi.Text.Trim(), out decimal giaTB))
+            {
+                MessageBox.Show("Giá thiết bị phải là số hợp lệ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtGiathietbi.Focus();
+                return;
+            }
+            if (!decimal.TryParse(txtPhitratre.Text.Trim(), out decimal phiTre))
+            {
+                MessageBox.Show("Phí trả trễ phải là số hợp lệ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPhitratre.Focus();
+                return;
+            }
+
+            string maNhom = cboNhomthietbi.SelectedValue?.ToString() ?? "";
+            string tinhTrang = cboTinhtrang.Text.Trim();
+            string moTa = txtMota.Text.Trim().Replace("'", "''");
+            string anhSql = duongDanAnh.Replace("'", "''");
+
+            if (isAdding)
+            {
+                sql = "SELECT MaTB FROM tblThietBi WHERE MaTB = N'" + txtMathietbi.Text.Trim() + "'";
+                if (Functions.CheckKey(sql))
+                {
+                    MessageBox.Show("Mã thiết bị này đã có, bạn phải nhập mã khác", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtMathietbi.Focus();
+                    txtMathietbi.Text = "";
+                    return;
+                }
+
+                sql = "INSERT INTO tblThietBi(MaTB, TenTB, MaNhom, GiaThietBi, PhiTraTre, PhiHuHong, TinhTrang, Mota, HinhAnh) VALUES(" +
+                      "N'" + txtMathietbi.Text.Trim() + "'," +
+                      "N'" + txtTenthietbi.Text.Trim() + "'," +
+                      "N'" + maNhom + "'," +
+                      giaTB.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
+                      phiTre.ToString(System.Globalization.CultureInfo.InvariantCulture) + ",0," +
+                      "N'" + tinhTrang + "'," +
+                      "N'" + moTa + "'," +
+                      "N'" + anhSql + "')";
+
+                Functions.RunSql(sql);
+                Load_DataGridView();
+                ResetValues();
+                btnXoa.Enabled = true;
+                btnThem.Enabled = true;
+                btnSua.Enabled = true;
+               
+                btnLuu.Enabled = false;
+                txtMathietbi.Enabled = false;
+                isAdding = false;
+            }
+            else
+            {
+                sql = "UPDATE tblThietBi SET " +
+                      "TenTB = N'" + txtTenthietbi.Text.Trim() + "'," +
+                      "MaNhom = N'" + maNhom + "'," +
+                      "GiaThietBi = " + giaTB.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
+                      "PhiTraTre = " + phiTre.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
+                      "TinhTrang = N'" + tinhTrang + "'," +
+                      "Mota = N'" + moTa + "'," +
+                      "HinhAnh = N'" + anhSql + "' " +
+                      "WHERE MaTB = N'" + txtMathietbi.Text.Trim() + "'";
+
+                Functions.RunSql(sql);
+                Load_DataGridView();
+                ResetValues();
+               
+                btnLuu.Enabled = false;
+                txtMathietbi.Enabled = false;
+            }
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            string sql;
+            if (tblTB.Rows.Count == 0)
+            {
+                MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (txtMathietbi.Text == "")
+            {
+                MessageBox.Show("Bạn chưa chọn bản ghi nào", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (MessageBox.Show("Bạn có muốn xoá không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                sql = "DELETE tblThietBi WHERE MaTB = N'" + txtMathietbi.Text + "'";
+                Functions.RunSqlDel(sql);
+                Load_DataGridView();
+                ResetValues();
+            }
+        }
+
+        private void btnLammoi_Click(object sender, EventArgs e)
+        {
+            ResetValues();
+            txtTimkiem.Text = "";
+            if (cboLocnhom.Items.Count > 0) cboLocnhom.SelectedIndex = 0;
+            if (cboLoctrangthai.Items.Count > 0) cboLoctrangthai.SelectedIndex = 0;
+            Load_DataGridView();
+        }
+
+        private void btnChonanh_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog dlgOpen = new OpenFileDialog();
+            dlgOpen.Title = "Chọn ảnh thiết bị";
+            dlgOpen.Filter = "Bitmap(*.bmp)|*.bmp|JPEG(*.jpg)|*.jpg|PNG(*.png)|*.png|All files(*.*)|*.*";
+            if (dlgOpen.ShowDialog() == DialogResult.OK)
+            {
+                string sourcePath = dlgOpen.FileName;
+                string imagesDir = Path.Combine(Application.StartupPath, "Images");
+                if (!Directory.Exists(imagesDir))
+                    Directory.CreateDirectory(imagesDir);
+
+                string fileName = Path.GetFileName(sourcePath);
+                string destPath = Path.Combine(imagesDir, fileName);
+                if (!string.Equals(sourcePath, destPath, StringComparison.OrdinalIgnoreCase))
+                    File.Copy(sourcePath, destPath, true);
+
+                duongDanAnh = Path.Combine("Images", fileName);
+                HienThiAnhThietBi(duongDanAnh);
+            }
+        }
+
         private void LocDanhSachThietBi()
         {
-            if (_isLoading) return;
+            if (isLoading) return;
 
-            string tuKhoa = txtTimkiem.Text.Trim();
+            string sql = "SELECT a.MaTB, a.TenTB, a.MaNhom, b.TenNhom, a.GiaThietBi, a.PhiTraTre, a.PhiHuHong, a.TinhTrang, a.Mota, a.HinhAnh " +
+                         "FROM tblThietBi AS a LEFT JOIN tblNhomThietBi AS b ON a.MaNhom = b.MaNhom WHERE 1=1";
+
+            string tuKhoa = txtTimkiem.Text.Trim().Replace("'", "''");
+            if (tuKhoa != "")
+                sql += " AND (a.TenTB LIKE N'%" + tuKhoa + "%' OR a.MaTB LIKE N'%" + tuKhoa + "%')";
+
             string maNhom = cboLocnhom.SelectedValue?.ToString() ?? "";
-            string trangThai = cboLoctrangthai.SelectedIndex > 0
-                ? cboLoctrangthai.SelectedItem?.ToString() ?? ""
-                : "";
+            if (maNhom != "")
+                sql += " AND a.MaNhom = N'" + maNhom.Replace("'", "''") + "'";
 
-            string query = @"
-        SELECT 
-            tb.MaTB,
-            tb.TenTB,
-            tb.MaNhom,
-            n.TenNhom,
-            tb.GiaThietBi,
-            tb.PhiTraTre,
-            tb.PhiHuHong,
-            tb.TinhTrang,
-            tb.Mota,
-            tb.HinhAnh
-        FROM dbo.tblThietBi tb
-        LEFT JOIN dbo.tblNhomThietBi n ON tb.MaNhom = n.MaNhom
-        WHERE 1 = 1";
-
-            using (SqlConnection conn = new SqlConnection(_connectionString))
-            using (SqlCommand cmd = new SqlCommand())
+            if (cboLoctrangthai.SelectedIndex > 0)
             {
-                cmd.Connection = conn;
-
-                if (!string.IsNullOrEmpty(tuKhoa))
-                {
-                    query += " AND (tb.TenTB LIKE @TuKhoa OR tb.MaTB LIKE @TuKhoa)";
-                    cmd.Parameters.AddWithValue("@TuKhoa", "%" + tuKhoa + "%");
-                }
-
-                if (!string.IsNullOrEmpty(maNhom))
-                {
-                    query += " AND tb.MaNhom = @MaNhom";
-                    cmd.Parameters.AddWithValue("@MaNhom", maNhom);
-                }
-
-                if (!string.IsNullOrEmpty(trangThai))
-                {
-                    query += " AND tb.TinhTrang = @TrangThai";
-                    cmd.Parameters.AddWithValue("@TrangThai", trangThai);
-                }
-
-                cmd.CommandText = query;
-
-                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                {
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
-                    dgridThietbi.DataSource = dt;
-                }
+                string tt = cboLoctrangthai.SelectedItem.ToString().Replace("'", "''");
+                sql += " AND a.TinhTrang = N'" + tt + "'";
             }
+
+            tblTB = Functions.GetDataToTable(sql);
+            dgridThietbi.DataSource = tblTB;
         }
 
         private void btnTimkiem_Click(object sender, EventArgs e)
@@ -125,353 +388,6 @@ namespace QLChoThueThietBi
         private void cboLoctrangthai_SelectedIndexChanged(object sender, EventArgs e)
         {
             LocDanhSachThietBi();
-        }
-
-        private string _duongDanAnhHienTai = "";
-
-        private void LamMoiForm()
-        {
-            txtMathietbi.Clear();
-            txtTenthietbi.Clear();
-            txtGiathietbi.Clear();
-            txtPhitratre.Clear();
-            txtMota.Clear();
-
-            if (cboNhomthietbi.Items.Count > 0)
-                cboNhomthietbi.SelectedIndex = 0;
-
-            if (cboTinhtrang.Items.Count > 0)
-                cboTinhtrang.SelectedIndex = 0;
-
-            _duongDanAnhHienTai = "";
-
-            if (picAnhthietbi.Image != null)
-            {
-                picAnhthietbi.Image.Dispose();
-                picAnhthietbi.Image = null;
-            }
-
-            txtMathietbi.Focus();
-        }
-
-        private void btnLammoi_Click(object sender, EventArgs e)
-        {
-            LamMoiForm();
-        }
-
-        //CHỌN ẢNH
-
-        private void btnChonanh_Click(object sender, EventArgs e)
-        {
-            using (OpenFileDialog ofd = new OpenFileDialog())
-            {
-                ofd.Title = "Chọn ảnh thiết bị";
-                ofd.Filter = "Image Files (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp|All Files (*.*)|*.*";
-
-                if (ofd.ShowDialog() == DialogResult.OK)
-                {
-                    string sourcePath = ofd.FileName;
-
-                    // Lưu copy vào thư mục Images cạnh file .exe để dùng đường dẫn tương đối gọn gàng
-                    string imagesDir = Path.Combine(Application.StartupPath, "Images");
-                    if (!Directory.Exists(imagesDir))
-                    {
-                        Directory.CreateDirectory(imagesDir);
-                    }
-
-                    string fileName = Path.GetFileName(sourcePath);
-                    string destPath = Path.Combine(imagesDir, fileName);
-
-                    if (!string.Equals(sourcePath, destPath, StringComparison.OrdinalIgnoreCase))
-                    {
-                        File.Copy(sourcePath, destPath, true);
-                    }
-
-                    // Lưu đường dẫn tương đối kiểu "Images\tenfile.jpg" cho khớp dữ liệu trong DB
-                    _duongDanAnhHienTai = Path.Combine("Images", fileName);
-                    HienThiAnhThietBi(_duongDanAnhHienTai);
-                }
-            }
-        }
-
-        //THÊM, SỬA, LƯU
-
-        //Để form hoạt động logic và không bị nhầm giữa thêm mới với sửa thiết bị đang chọn, mình dùng 1 biến cờ _isAdding
-
-        private bool _isAdding = false;
-
-        private void btnThem_Click(object sender, EventArgs e)
-        {
-            _isAdding = true;
-            LamMoiForm();
-            txtMathietbi.ReadOnly = false;
-            txtMathietbi.Focus();
-        }
-
-        private void btnSua_Click(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(txtMathietbi.Text))
-            {
-                MessageBox.Show("Vui lòng chọn một thiết bị trong danh sách trước khi sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            _isAdding = false;
-            txtMathietbi.ReadOnly = true;
-            txtTenthietbi.Focus();
-        }
-
-        private void btnLuu_Click(object sender, EventArgs e)
-        {
-            string maTB = txtMathietbi.Text.Trim();
-            string tenTB = txtTenthietbi.Text.Trim();
-            string maNhom = cboNhomthietbi.SelectedValue?.ToString() ?? "";
-            string tinhTrang = cboTinhtrang.Text.Trim();
-            string moTa = txtMota.Text.Trim();
-
-            if (string.IsNullOrEmpty(maTB) || string.IsNullOrEmpty(tenTB))
-            {
-                MessageBox.Show("Vui lòng nhập đầy đủ Mã thiết bị và Tên thiết bị!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!decimal.TryParse(txtGiathietbi.Text.Trim(), out decimal giaThietBi))
-            {
-                MessageBox.Show("Giá thiết bị phải là số hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtGiathietbi.Focus();
-                return;
-            }
-
-            if (!decimal.TryParse(txtPhitratre.Text.Trim(), out decimal phiTraTre))
-            {
-                MessageBox.Show("Phí trả trễ phải là số hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtPhitratre.Focus();
-                return;
-            }
-
-            try
-            {
-                using (SqlConnection conn = new SqlConnection(_connectionString))
-                {
-                    conn.Open();
-                    string query;
-
-                    if (_isAdding)
-                    {
-                        // Kiểm tra trùng mã trước khi thêm
-                        using (SqlCommand cmdCheck = new SqlCommand("SELECT COUNT(*) FROM dbo.tblThietBi WHERE MaTB = @MaTB", conn))
-                        {
-                            cmdCheck.Parameters.AddWithValue("@MaTB", maTB);
-                            int count = (int)cmdCheck.ExecuteScalar();
-                            if (count > 0)
-                            {
-                                MessageBox.Show("Mã thiết bị này đã tồn tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                return;
-                            }
-                        }
-
-                        query = @"
-                    INSERT INTO dbo.tblThietBi (MaTB, TenTB, MaNhom, GiaThietBi, PhiTraTre, PhiHuHong, TinhTrang, Mota, HinhAnh)
-                    VALUES (@MaTB, @TenTB, @MaNhom, @GiaThietBi, @PhiTraTre, 0, @TinhTrang, @Mota, @HinhAnh)";
-                    }
-                    else
-                    {
-                        query = @"
-                    UPDATE dbo.tblThietBi
-                    SET TenTB = @TenTB,
-                        MaNhom = @MaNhom,
-                        GiaThietBi = @GiaThietBi,
-                        PhiTraTre = @PhiTraTre,
-                        TinhTrang = @TinhTrang,
-                        Mota = @Mota,
-                        HinhAnh = @HinhAnh
-                    WHERE MaTB = @MaTB";
-                    }
-
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@MaTB", maTB);
-                        cmd.Parameters.AddWithValue("@TenTB", tenTB);
-                        cmd.Parameters.AddWithValue("@MaNhom", maNhom);
-                        cmd.Parameters.AddWithValue("@GiaThietBi", giaThietBi);
-                        cmd.Parameters.AddWithValue("@PhiTraTre", phiTraTre);
-                        cmd.Parameters.AddWithValue("@TinhTrang", tinhTrang);
-                        cmd.Parameters.AddWithValue("@Mota", moTa);
-                        cmd.Parameters.AddWithValue("@HinhAnh", string.IsNullOrEmpty(_duongDanAnhHienTai) ? (object)DBNull.Value : _duongDanAnhHienTai);
-
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-
-                MessageBox.Show(_isAdding ? "Thêm thiết bị thành công!" : "Cập nhật thiết bị thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                _isAdding = false;
-                txtMathietbi.ReadOnly = false;
-                LocDanhSachThietBi();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi khi lưu dữ liệu:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        // XÓA
-
-        private void btnXoa_Click(object sender, EventArgs e)
-        {
-            string maTB = txtMathietbi.Text.Trim();
-            if (string.IsNullOrEmpty(maTB))
-            {
-                MessageBox.Show("Vui lòng chọn một thiết bị trong danh sách để xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            DialogResult confirm = MessageBox.Show(
-                $"Bạn có chắc chắn muốn xóa thiết bị có mã '{maTB}' không?",
-                "Xác nhận xóa",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes) return;
-
-            try
-            {
-                using (SqlConnection conn = new SqlConnection(_connectionString))
-                {
-                    conn.Open();
-                    string query = "DELETE FROM dbo.tblThietBi WHERE MaTB = @MaTB";
-
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@MaTB", maTB);
-                        int rowsAffected = cmd.ExecuteNonQuery();
-
-                        if (rowsAffected > 0)
-                        {
-                            MessageBox.Show("Xóa thiết bị thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            LamMoiForm();
-                            txtMathietbi.ReadOnly = false;
-                            LocDanhSachThietBi();
-                        }
-                        else
-                        {
-                            MessageBox.Show("Không tìm thấy thiết bị cần xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        }
-                    }
-                }
-            }
-            catch (SqlException ex) when (ex.Number == 547)
-            {
-                MessageBox.Show(
-                    "Không thể xóa thiết bị này vì đang có dữ liệu liên quan trong phiếu thuê/bàn giao!",
-                    "Không thể xóa",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi khi xóa thiết bị:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-        private void LoadNhomThietBi()
-        {
-            string query = "SELECT MaNhom, TenNhom FROM dbo.tblNhomThietBi";
-
-            using (SqlConnection conn = new SqlConnection(_connectionString))
-            using (SqlDataAdapter da = new SqlDataAdapter(query, conn))
-            {
-                DataTable dtNhom = new DataTable();
-                da.Fill(dtNhom);
-
-                cboNhomthietbi.DataSource = dtNhom.Copy();
-                cboNhomthietbi.DisplayMember = "TenNhom";
-                cboNhomthietbi.ValueMember = "MaNhom";
-
-                DataTable dtLoc = dtNhom.Copy();
-                DataRow drAll = dtLoc.NewRow();
-                drAll["MaNhom"] = "";
-                drAll["TenNhom"] = "Tất cả nhóm thiết bị";
-                dtLoc.Rows.InsertAt(drAll, 0);
-
-                cboLocnhom.DataSource = dtLoc;
-                cboLocnhom.DisplayMember = "TenNhom";
-                cboLocnhom.ValueMember = "MaNhom";
-                cboLocnhom.SelectedIndex = 0;
-            }
-        }
-
-        private void LoadDanhSachThietBi()
-        {
-            string query = @"
-                SELECT 
-                    tb.MaTB,
-                    tb.TenTB,
-                    tb.MaNhom,
-                    n.TenNhom,
-                    tb.GiaThietBi,
-                    tb.PhiTraTre,
-                    tb.PhiHuHong,
-                    tb.TinhTrang,
-                    tb.Mota,
-                    tb.HinhAnh
-                FROM dbo.tblThietBi tb
-                LEFT JOIN dbo.tblNhomThietBi n ON tb.MaNhom = n.MaNhom";
-
-            using (SqlConnection conn = new SqlConnection(_connectionString))
-            using (SqlDataAdapter da = new SqlDataAdapter(query, conn))
-            {
-                DataTable dtThietBi = new DataTable();
-                da.Fill(dtThietBi);
-                dgridThietbi.DataSource = dtThietBi;
-            }
-        }
-
-        private void dgridThietbi_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0) return;
-
-            DataGridViewRow row = dgridThietbi.Rows[e.RowIndex];
-
-            txtMathietbi.Text = row.Cells["MaTB"].Value?.ToString() ?? "";
-            txtTenthietbi.Text = row.Cells["TenTB"].Value?.ToString() ?? "";
-            txtGiathietbi.Text = row.Cells["GiaThietBi"].Value?.ToString() ?? "";
-            txtPhitratre.Text = row.Cells["PhiTraTre"].Value?.ToString() ?? "";
-            txtMota.Text = row.Cells["Mota"].Value?.ToString() ?? "";
-
-            if (row.Cells["MaNhom"].Value != null && row.Cells["MaNhom"].Value != DBNull.Value)
-            {
-                cboNhomthietbi.SelectedValue = row.Cells["MaNhom"].Value.ToString();
-            }
-
-            string tinhTrang = row.Cells["TinhTrang"].Value?.ToString() ?? "";
-            cboTinhtrang.Text = tinhTrang;
-
-            string duongDanAnh = row.Cells["HinhAnh"].Value?.ToString() ?? "";
-            HienThiAnhThietBi(duongDanAnh);
-        }
-
-        private void HienThiAnhThietBi(string duongDanAnh)
-        {
-            if (picAnhthietbi.Image != null)
-            {
-                picAnhthietbi.Image.Dispose();
-                picAnhthietbi.Image = null;
-            }
-
-            if (string.IsNullOrWhiteSpace(duongDanAnh)) return;
-
-            string fullPath = Path.IsPathRooted(duongDanAnh)
-                ? duongDanAnh
-                : Path.Combine(Application.StartupPath, duongDanAnh);
-
-            if (File.Exists(fullPath))
-            {
-                using (var fs = new FileStream(fullPath, FileMode.Open, FileAccess.Read))
-                using (var imgTemp = Image.FromStream(fs))
-                {
-                    picAnhthietbi.Image = new Bitmap(imgTemp);
-                }
-                picAnhthietbi.SizeMode = PictureBoxSizeMode.Zoom;
-            }
         }
     }
 }
