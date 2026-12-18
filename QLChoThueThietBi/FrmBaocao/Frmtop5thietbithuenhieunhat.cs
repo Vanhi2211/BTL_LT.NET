@@ -1,4 +1,6 @@
-﻿using System;
+﻿using QLChoThueThietBi;
+using QLChoThueThietBi.Class;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +12,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
-using QLChoThueThietBi;
 
 namespace QLChoThueThietBi.FrmBaocao
 {
@@ -30,7 +31,7 @@ namespace QLChoThueThietBi.FrmBaocao
             isLoading = true;
             try
             {
-                Function.Connect();
+                Functions.Connect();
                 txttongsoluotthue.Enabled = false;
                 cboloaithietbi.DropDownStyle = ComboBoxStyle.DropDownList;
 
@@ -60,7 +61,7 @@ namespace QLChoThueThietBi.FrmBaocao
             cboloaithietbi.Items.Add("Tất cả");
 
             string sql = "SELECT DISTINCT TenNhom FROM tblNhomThietBi WHERE TenNhom IS NOT NULL ORDER BY TenNhom";
-            DataTable dt = Function.GetDataToTable(sql);
+            DataTable dt = Functions.GetDataToTable(sql);
 
             foreach (DataRow row in dt.Rows)
             {
@@ -138,7 +139,7 @@ namespace QLChoThueThietBi.FrmBaocao
                              "GROUP BY tb.MaTB, tb.TenTB, ntb.TenNhom " +
                              "ORDER BY SoLuotThue DESC, TongSoLuongThue DESC, tb.TenTB ASC";
 
-                tblTop5 = Function.GetDataToTable(sql);
+                tblTop5 = Functions.GetDataToTable(sql);
                 dataGridView1.DataSource = tblTop5;
 
                 string sqlTong = "SELECT ISNULL(COUNT(DISTINCT ctt.MaDonDat), 0) AS TongLuot " +
@@ -148,7 +149,7 @@ namespace QLChoThueThietBi.FrmBaocao
                                  "LEFT JOIN tblNhomThietBi ntb ON tb.MaNhom = ntb.MaNhom" +
                                  filter;
 
-                DataTable dtTong = Function.GetDataToTable(sqlTong);
+                DataTable dtTong = Functions.GetDataToTable(sqlTong);
                 int tongLuot = (dtTong != null && dtTong.Rows.Count > 0 && dtTong.Rows[0]["TongLuot"] != DBNull.Value)
                     ? Convert.ToInt32(dtTong.Rows[0]["TongLuot"])
                     : 0;

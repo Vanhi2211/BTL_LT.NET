@@ -10,6 +10,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using QLChoThueThietBi;
+using System.Windows.Forms.DataVisualization.Charting;
+using QLChoThueThietBi.Class;
 
 namespace QLChoThueThietBi.FrmBaocao
 {
@@ -24,7 +26,7 @@ namespace QLChoThueThietBi.FrmBaocao
 
         private void FrmBaocaothuechuatra_Load(object sender, EventArgs e)
         {
-            Function.Connect();
+            Functions.Connect();
 
             LoadComboKhachHang();
 
@@ -39,7 +41,7 @@ namespace QLChoThueThietBi.FrmBaocao
         private void LoadComboKhachHang()
         {
             string sql = "SELECT MaKH, TenKH FROM tblKhachThue ORDER BY TenKH";
-            Function.FillCombo(sql, cbokhachhang, "MaKH", "TenKH");
+            Functions.FillCombo(sql, cbokhachhang, "MaKH", "TenKH");
             cbokhachhang.SelectedIndex = -1;
         }
 
@@ -104,7 +106,7 @@ namespace QLChoThueThietBi.FrmBaocao
                 sql += " AND dt.MaKH = N'" + maKH + "'";
             }
 
-            tblThueTreHan = Function.GetDataToTable(sql);
+            tblThueTreHan = Functions.GetDataToTable(sql);
             dataGridView1.DataSource = tblThueTreHan;
 
             if (dataGridView1.Columns.Count >= 10)
@@ -234,5 +236,7 @@ namespace QLChoThueThietBi.FrmBaocao
         private void groupBox1_Enter(object sender, EventArgs e) { }
         private void label3_Click(object sender, EventArgs e) { }
         private void label8_Click(object sender, EventArgs e) { }
-    }
+
+       
+}
 }

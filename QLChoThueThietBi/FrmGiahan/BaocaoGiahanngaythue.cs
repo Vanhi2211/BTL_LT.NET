@@ -1,4 +1,6 @@
-﻿using System;
+﻿using QLChoThueThietBi;
+using QLChoThueThietBi.Class;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,7 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using QLChoThueThietBi;
 
 namespace QLChoThueThietBi.FrmBaocao
 {
@@ -23,7 +24,7 @@ namespace QLChoThueThietBi.FrmBaocao
 
         private void BaocaoGiahanngaythue_Load(object sender, EventArgs e)
         {
-            Function.Connect();
+            Functions.Connect();
 
             LoadComboMaDon();
 
@@ -38,7 +39,7 @@ namespace QLChoThueThietBi.FrmBaocao
         private void LoadComboMaDon()
         {
             string sql = "SELECT MaDonDat FROM tblDonDatThue ORDER BY MaDonDat DESC";
-            Function.FillCombo(sql, cboMaDon, "MaDonDat", "MaDonDat");
+            Functions.FillCombo(sql, cboMaDon, "MaDonDat", "MaDonDat");
             cboMaDon.SelectedIndex = -1;
         }
 
@@ -62,7 +63,7 @@ namespace QLChoThueThietBi.FrmBaocao
                          "INNER JOIN tblThietBi tb ON ct.MaTB = tb.MaTB " +
                          "WHERE ct.MaDonDat = N'" + maDonDat.Replace("'", "''") + "'";
 
-            tblThietBiDangThue = Function.GetDataToTable(sql);
+            tblThietBiDangThue = Functions.GetDataToTable(sql);
             dataGridView2.DataSource = tblThietBiDangThue;
 
             if (dataGridView2.Columns.Count >= 5)
@@ -98,19 +99,19 @@ namespace QLChoThueThietBi.FrmBaocao
 
             string maSafe = maDonDat.Replace("'", "''");
 
-            txttenkhachhang.Text = Function.GetFieldValues(
+            txttenkhachhang.Text = Functions.GetFieldValues(
                 "SELECT kh.TenKH FROM tblDonDatThue dt " +
                 "INNER JOIN tblKhachThue kh ON dt.MaKH = kh.MaKH " +
                 "WHERE dt.MaDonDat = N'" + maSafe + "'");
 
-            string ngayTraRaw = Function.GetFieldValues(
+            string ngayTraRaw = Functions.GetFieldValues(
                 "SELECT NgayTra FROM tblDonDatThue WHERE MaDonDat = N'" + maSafe + "'");
             if (DateTime.TryParse(ngayTraRaw, out DateTime dtNgayTra))
                 mskngaytrahientai.Text = dtNgayTra.ToString("dd/MM/yyyy");
             else
                 mskngaytrahientai.Text = ngayTraRaw;
 
-            txttrangthaidonthue.Text = Function.GetFieldValues(
+            txttrangthaidonthue.Text = Functions.GetFieldValues(
                 "SELECT TrangThai FROM tblThanhToan WHERE MaDonDat = N'" + maSafe + "'");
 
             mskngaytramoi.Text = "";
@@ -187,7 +188,7 @@ namespace QLChoThueThietBi.FrmBaocao
                               "AND dtKhac.NgayThue <= '" + denNgaySql + "' " +
                               "AND dtKhac.NgayTra >= '" + tuNgaySql + "'";
 
-            DataTable dtTrung = Function.GetDataToTable(sqlTrung);
+            DataTable dtTrung = Functions.GetDataToTable(sqlTrung);
             if (dtTrung != null && dtTrung.Rows.Count > 0)
             {
                 List<string> dsLoi = new List<string>();
@@ -260,7 +261,7 @@ namespace QLChoThueThietBi.FrmBaocao
                              "SET NgayTra = '" + ngayMoi.ToString("yyyy-MM-dd") + "' " +
                              "WHERE MaDonDat = N'" + maDonDat.Replace("'", "''") + "'";
 
-            Function.RunSql(sqlUpdate);
+            Functions.RunSql(sqlUpdate);
             mskngaytrahientai.Text = ngayMoi.ToString("dd/MM/yyyy");
             mskngaytramoi.Text = "";
 
