@@ -1,22 +1,14 @@
 ﻿using QLChoThueThietBi.Class;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace QLChoThueThietBi.FrmBanGiaoThietBi
 {
     public partial class FrmBanGiaoThietBi : Form
     {
-        //Đổ danh sách Mã đơn vào ComboBox và tự điền thông tin đơn đặt thuê
-        private string _connectionString = Class.Functions.connString;
-        //@"Data Source=LAPTOP-DKK2Q8ET\SQLEXPRESS;Initial Catalog=Quanlychothuethietbi;Integrated Security=True";
+        private DataTable tblChiTiet;
+        private bool isLoading = false;
 
         public FrmBanGiaoThietBi()
         {
@@ -25,233 +17,189 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
 
         private void FrmBanGiaoThietBi_Load(object sender, EventArgs e)
         {
+            isLoading = true;
+
             dtpNgaybangiao.Value = DateTime.Now;
-            LoadDanhSachMaDon();
+            Functions.FillCombo("SELECT MaDonDat FROM tblDonDatThue ORDER BY MaDonDat DESC", cboMadon, "MaDonDat", "MaDonDat");
+            cboMadon.SelectedIndex = -1;
+
+            XoaThongTinDon();
+            isLoading = false;
+
+            txtNhanvienbangiao.Enabled = true;
+            txtNhanvienbangiao.ReadOnly = false;
+            txtNhanvienbangiao.BringToFront();
         }
 
-        private void LoadDanhSachMaDon()
-        {
-            try
-            {
-                using (SqlConnection conn = new SqlConnection(_connectionString))
-                {
-                    string sql = "SELECT MaDonDat FROM dbo.tblDonDatThue ORDER BY MaDonDat DESC";
-                    using (SqlDataAdapter da = new SqlDataAdapter(sql, conn))
-                    {
-                        DataTable dt = new DataTable();
-                        da.Fill(dt);
-
-                        cboMadon.DataSource = dt;
-                        cboMadon.DisplayMember = "MaDonDat";
-                        cboMadon.ValueMember = "MaDonDat";
-                        cboMadon.SelectedIndex = -1;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi tải danh sách mã đơn:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
+    
         private void cboMadon_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (isLoading) return;
             if (cboMadon.SelectedValue == null || cboMadon.SelectedValue is DataRowView)
                 return;
 
-            string maDon = cboMadon.SelectedValue.ToString();
-
-            try
+            string maDon = cboMadon.SelectedValue.ToString().Trim();
+            if (string.IsNullOrEmpty(maDon))
             {
-                using (SqlConnection conn = new SqlConnection(_connectionString))
-                {
-                    string sql = @"
-                SELECT TOP 1 kh.TenKH, dd.NgayThue, dd.NgayTra
-                FROM dbo.tblDonDatThue dd
-                LEFT JOIN dbo.tblKhachThue kh ON dd.MaKH = kh.MaKH
-                WHERE dd.MaDonDat = @MaDonDat";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@MaDonDat", maDon);
-                        conn.Open();
-
-                        using (SqlDataReader reader = cmd.ExecuteReader())
-                        {
-                            if (reader.Read())
-                            {
-                                txtKhachhang.Text = reader["TenKH"]?.ToString() ?? "";
-                                txtNgaybatdau.Text = reader["NgayThue"] != DBNull.Value
-                                    ? Convert.ToDateTime(reader["NgayThue"]).ToString("dd/MM/yyyy")
-                                    : "";
-                                txtNgayketthuc.Text = reader["NgayTra"] != DBNull.Value
-                                    ? Convert.ToDateTime(reader["NgayTra"]).ToString("dd/MM/yyyy")
-                                    : "";
-
-                                LoadChiTietTheoMaDon(maDon);
-                            }
-                            else
-                            {
-                                XoaThongTinDon();
-                            }
-                        }
-                    }
-                }
+                XoaThongTinDon();
+                return;
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi lấy thông tin đơn thuê:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+
+            string maKH = Functions.GetFieldValues("SELECT MaKH FROM tblDonDatThue WHERE MaDonDat = N'" + maDon.Replace("'", "''") + "'");
+            txtKhachhang.Text = Functions.GetFieldValues("SELECT TenKH FROM tblKhachThue WHERE MaKH = N'" + maKH.Replace("'", "''") + "'");
+
+            string ngayThue = Functions.GetFieldValues("SELECT NgayThue FROM tblDonDatThue WHERE MaDonDat = N'" + maDon.Replace("'", "''") + "'");
+            string ngayTra = Functions.GetFieldValues("SELECT NgayTra FROM tblDonDatThue WHERE MaDonDat = N'" + maDon.Replace("'", "''") + "'");
+
+            txtNgaybatdau.Text = DateTime.TryParse(ngayThue, out DateTime dtBD) ? dtBD.ToString("dd/MM/yyyy") : "";
+            txtNgayketthuc.Text = DateTime.TryParse(ngayTra, out DateTime dtKT) ? dtKT.ToString("dd/MM/yyyy") : "";
+
+            LoadChiTietTheoMaDon(maDon);
         }
-        //Khi chọn Mã đơn (cboMadon), đổ danh sách thiết bị thuộc đơn đó lên dgridChiTietBanGiao, đồng thời có hàm XoaThongTinDon() để dọn sạch các ô thông tin đơn và bảng chi tiết khi cần.
+
         private void XoaThongTinDon()
         {
-            txtKhachhang.Clear();
-            txtNgaybatdau.Clear();
-            txtNgayketthuc.Clear();
-            txtGhichu.Clear();
+            txtKhachhang.Text = "";
+            txtNgaybatdau.Text = "";
+            txtNgayketthuc.Text = "";
+            txtGhichu.Text = "";
             dgridChiTietBanGiao.DataSource = null;
+            tblChiTiet = null;
         }
 
         private void LoadChiTietTheoMaDon(string maDon)
         {
-            try
-            {
-                using (SqlConnection conn = new SqlConnection(_connectionString))
-                {
-                    string sql = @"
-                SELECT ct.MaTB, tb.TenTB, ct.GiaThietBi, ct.PhiTraTre, tb.TinhTrang
-                FROM dbo.tblChiTietThue ct
-                LEFT JOIN dbo.tblThietBi tb ON ct.MaTB = tb.MaTB
-                WHERE ct.MaDonDat = @MaDonDat";
+            string sql = "SELECT ct.MaTB, tb.TenTB, ct.GiaThietBi, ct.PhiTraTre, tb.TinhTrang " +
+                         "FROM tblChiTietThue AS ct LEFT JOIN tblThietBi AS tb ON ct.MaTB = tb.MaTB " +
+                         "WHERE ct.MaDonDat = N'" + maDon.Replace("'", "''") + "'";
 
-                    using (SqlDataAdapter da = new SqlDataAdapter(sql, conn))
-                    {
-                        da.SelectCommand.Parameters.AddWithValue("@MaDonDat", maDon);
-                        DataTable dt = new DataTable();
-                        da.Fill(dt);
+            tblChiTiet = Functions.GetDataToTable(sql);
+            dgridChiTietBanGiao.DataSource = tblChiTiet;
 
-                        dgridChiTietBanGiao.DataSource = dt;
-                    }
-                }
-            }
-            catch (Exception ex)
+            if (dgridChiTietBanGiao.Columns.Count >= 5)
             {
-                MessageBox.Show("Lỗi tải chi tiết thiết bị theo mã đơn:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                dgridChiTietBanGiao.Columns[0].HeaderText = "Mã thiết bị";
+                dgridChiTietBanGiao.Columns[1].HeaderText = "Tên thiết bị";
+                dgridChiTietBanGiao.Columns[2].HeaderText = "Giá thiết bị";
+                dgridChiTietBanGiao.Columns[3].HeaderText = "Phí trả trễ";
+                dgridChiTietBanGiao.Columns[4].HeaderText = "Tình trạng";
             }
+
+            dgridChiTietBanGiao.AllowUserToAddRows = false;
+            dgridChiTietBanGiao.EditMode = DataGridViewEditMode.EditProgrammatically;
         }
 
-        // KIỂM TRA
+        private string TaoMaBanGiao()
+        {
+            return "BG" + DateTime.Now.ToString("yyyyMMddHHmmss");
+        }
 
         private void btnKiemTra_Click(object sender, EventArgs e)
         {
-
-        }
-
-        // XÁC NHẬN
-
-        private void btnXacNhan_Click(object sender, EventArgs e)
-        {
-            if (cboMadon.SelectedValue == null || string.IsNullOrWhiteSpace(cboMadon.Text))
+            if (cboMadon.SelectedIndex == -1 || string.IsNullOrWhiteSpace(cboMadon.Text))
             {
-                MessageBox.Show("Vui lòng chọn Mã đơn trước khi xác nhận bàn giao!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Bạn phải chọn mã đơn đặt thuê!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 cboMadon.Focus();
                 return;
             }
 
-            if (dgridChiTietBanGiao.Rows.Count == 0 || (dgridChiTietBanGiao.Rows.Count == 1 && dgridChiTietBanGiao.Rows[0].IsNewRow))
+            string maDon = cboMadon.Text.Trim().Replace("'", "''");
+            if (Functions.CheckKey("SELECT MaDonDat FROM tblBanGiao WHERE MaDonDat = N'" + maDon + "'"))
             {
-                MessageBox.Show("Không có thiết bị nào trong danh sách để bàn giao!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                MessageBox.Show("Đơn này đã được bàn giao trước đó!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-
-            string maDon = cboMadon.SelectedValue.ToString();
-            DateTime ngayBanGiao = dtpNgaybangiao.Value;
-            string nhanVienBanGiao = txtNhanvienbangiao.Text.Trim();
-            string ghiChu = txtGhichu.Text.Trim();
-
-            DialogResult confirm = MessageBox.Show(
-                $"Xác nhận bàn giao thiết bị cho đơn '{maDon}'?",
-                "Xác nhận bàn giao",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes) return;
-
-            using (SqlConnection conn = new SqlConnection(_connectionString))
+            else
             {
-                conn.Open();
-                SqlTransaction tran = conn.BeginTransaction();
-
-                try
-                {
-                    // 1. Lưu phiếu bàn giao (đổi tên cột trong tblBanGiao cho khớp CSDL của bạn nếu cần)
-                    string insertBanGiao = @"
-                INSERT INTO dbo.tblBanGiao (MaDon, NgayBanGiao, NhanVienBanGiao, GhiChu)
-                VALUES (@MaDon, @NgayBanGiao, @NhanVienBanGiao, @GhiChu)";
-
-                    using (SqlCommand cmdBG = new SqlCommand(insertBanGiao, conn, tran))
-                    {
-                        cmdBG.Parameters.AddWithValue("@MaDon", maDon);
-                        cmdBG.Parameters.AddWithValue("@NgayBanGiao", ngayBanGiao);
-                        cmdBG.Parameters.AddWithValue("@NhanVienBanGiao", string.IsNullOrEmpty(nhanVienBanGiao) ? (object)DBNull.Value : nhanVienBanGiao);
-                        cmdBG.Parameters.AddWithValue("@GhiChu", string.IsNullOrEmpty(ghiChu) ? (object)DBNull.Value : ghiChu);
-                        cmdBG.ExecuteNonQuery();
-                    }
-
-                    // 2. Cập nhật tình trạng từng thiết bị thuộc đơn
-                    string updateTB = @"
-                UPDATE dbo.tblThietBi
-                SET TinhTrang = N'Đang cho thuê'
-                WHERE MaTB = @MaTB";
-
-                    foreach (DataGridViewRow row in dgridChiTietBanGiao.Rows)
-                    {
-                        if (row.IsNewRow) continue;
-                        string maTB = row.Cells["MaTB"]?.Value?.ToString();
-                        if (string.IsNullOrWhiteSpace(maTB)) continue;
-
-                        using (SqlCommand cmdTB = new SqlCommand(updateTB, conn, tran))
-                        {
-                            cmdTB.Parameters.AddWithValue("@MaTB", maTB);
-                            cmdTB.ExecuteNonQuery();
-                        }
-                    }
-
-                    tran.Commit();
-                    MessageBox.Show("Xác nhận bàn giao thiết bị thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    cboMadon.SelectedIndex = -1;
-                    XoaThongTinDon();
-                    txtNhanvienbangiao.Clear();
-                    dtpNgaybangiao.Value = DateTime.Now;
-                }
-                catch (Exception ex)
-                {
-                    try { tran.Rollback(); } catch { }
-                    MessageBox.Show("Lỗi khi xác nhận bàn giao:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                MessageBox.Show("Đơn hợp lệ, có thể tiến hành bàn giao!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
-        // HỦY, ĐÓNG
+        private void btnXacNhan_Click(object sender, EventArgs e)
+        {
+            if (cboMadon.SelectedIndex == -1 || string.IsNullOrWhiteSpace(cboMadon.Text))
+            {
+                MessageBox.Show("Bạn phải chọn mã đơn trước khi xác nhận bàn giao!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cboMadon.Focus();
+                return;
+            }
+
+            if (tblChiTiet == null || tblChiTiet.Rows.Count == 0)
+            {
+                MessageBox.Show("Không có thiết bị nào trong đơn để bàn giao!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string maDon = cboMadon.Text.Trim().Replace("'", "''");
+            string maNV = txtNhanvienbangiao.Text.Trim().Replace("'", "''");
+            string ghiChu = txtGhichu.Text.Trim().Replace("'", "''");
+
+            // Nếu người dùng nhập tên NV thay vì mã NV thì thử quy đổi sang MaNV
+            if (!string.IsNullOrEmpty(maNV) && !Functions.CheckKey("SELECT MaNV FROM tblTaiKhoan WHERE MaNV = N'" + maNV + "'"))
+            {
+                string maNVTim = Functions.GetFieldValues("SELECT MaNV FROM tblTaiKhoan WHERE TenNV = N'" + maNV + "'");
+                if (!string.IsNullOrEmpty(maNVTim))
+                    maNV = maNVTim.Replace("'", "''");
+            }
+
+            if (MessageBox.Show("Xác nhận bàn giao thiết bị cho đơn " + maDon + "?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK)
+                return;
+
+            string maBG = TaoMaBanGiao();
+            string ngayBG = dtpNgaybangiao.Value.ToString("yyyy-MM-dd HH:mm:ss");
+            string maNVSql = string.IsNullOrEmpty(maNV) ? "NULL" : "N'" + maNV + "'";
+
+            string sqlInsert = "INSERT INTO tblBanGiao(MaBanGiao, MaDonDat, MaNV, NgayBanGiao, GhiChu) VALUES(" +
+                               "N'" + maBG + "'," +
+                               "N'" + maDon + "'," +
+                               maNVSql + "," +
+                               "'" + ngayBG + "'," +
+                               "N'" + ghiChu + "')";
+
+            Functions.RunSql(sqlInsert);
+
+            foreach (DataRow row in tblChiTiet.Rows)
+            {
+                string maTB = row["MaTB"]?.ToString().Trim() ?? "";
+                if (string.IsNullOrEmpty(maTB)) continue;
+
+                string sqlUpdateTB = "UPDATE tblThietBi SET TinhTrang = N'Đang thuê' WHERE MaTB = N'" + maTB.Replace("'", "''") + "'";
+                Functions.RunSql(sqlUpdateTB);
+            }
+
+            MessageBox.Show("Xác nhận bàn giao thiết bị thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            isLoading = true;
+            cboMadon.SelectedIndex = -1;
+            isLoading = false;
+
+            XoaThongTinDon();
+            txtNhanvienbangiao.Text = "";
+            dtpNgaybangiao.Value = DateTime.Now;
+        }
 
         private void btnHuy_Click(object sender, EventArgs e)
         {
+            isLoading = true;
             cboMadon.SelectedIndex = -1;
+            isLoading = false;
+
             XoaThongTinDon();
-            txtNhanvienbangiao.Clear();
+            txtNhanvienbangiao.Text = "";
             dtpNgaybangiao.Value = DateTime.Now;
             cboMadon.Focus();
+
+            txtNhanvienbangiao.Enabled = true;
+            txtNhanvienbangiao.ReadOnly = false;
+            txtNhanvienbangiao.BringToFront();
         }
 
         private void btnDong_Click(object sender, EventArgs e)
         {
             this.Close();
         }
+
         private void label4_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

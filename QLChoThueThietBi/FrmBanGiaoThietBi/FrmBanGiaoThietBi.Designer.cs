@@ -59,13 +59,13 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Times New Roman", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.label1.Font = new System.Drawing.Font("Times New Roman", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.label1.Location = new System.Drawing.Point(387, 36);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(320, 36);
+            this.label1.Size = new System.Drawing.Size(360, 55);
             this.label1.TabIndex = 0;
-            this.label1.Text = "BÀN GIAO THIẾT BỊ";
+            this.label1.Text = "Bàn giao thiết bị";
             // 
             // grpThongTinDon
             // 
@@ -127,7 +127,6 @@
             // 
             this.txtNhanvienbangiao.Location = new System.Drawing.Point(682, 102);
             this.txtNhanvienbangiao.Name = "txtNhanvienbangiao";
-            this.txtNhanvienbangiao.ReadOnly = true;
             this.txtNhanvienbangiao.Size = new System.Drawing.Size(231, 30);
             this.txtNhanvienbangiao.TabIndex = 7;
             // 
@@ -254,6 +253,7 @@
             this.btnKiemTra.TabIndex = 4;
             this.btnKiemTra.Text = "Kiểm tra";
             this.btnKiemTra.UseVisualStyleBackColor = false;
+            this.btnKiemTra.Click += new System.EventHandler(this.btnKiemTra_Click);
             // 
             // btnXacNhan
             // 
