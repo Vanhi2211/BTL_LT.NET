@@ -239,6 +239,9 @@
     <None Include="Resources\br net nha1.jpg" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Images\applewatch.png" />
+    <Content Include="Images\bodam.png" />
+    <Content Include="Images\camera.png" />
     <Content Include="Images\canon.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -248,27 +251,34 @@
     <Content Include="Images\flycam.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\gimbal.png" />
     <Content Include="Images\instaxmini.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\instaxpal.png" />
     <Content Include="Images\ipad.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\khungcam.png" />
+    <Content Include="Images\lamsang.png" />
     <Content Include="Images\maychieu.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\maydell.png" />
     <Content Include="Images\mic.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\nikon.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\ordro.png" />
     <Content Include="Images\pocket.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\tainghe.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\tramsac.png" />
   </ItemGroup>
   <ItemGroup>
     <COMReference Include="Microsoft.Office.Core">
