@@ -191,7 +191,7 @@ namespace QLChoThueThietBi
 
         private void mnuGiahanthue_Click(object sender, EventArgs e)
         {
-            BaocaoGiahanngaythue a = new BaocaoGiahanngaythue();
+            QLChoThueThietBi.FrmGiahan.BaocaoGiahanngaythue a = new QLChoThueThietBi.FrmGiahan.BaocaoGiahanngaythue();
             a.Show();
         }
 

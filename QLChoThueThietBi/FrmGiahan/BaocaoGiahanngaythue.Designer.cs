@@ -1,4 +1,4 @@
-﻿namespace QLChoThueThietBi.FrmBaocao
+﻿namespace QLChoThueThietBi.FrmGiahan
 {
     partial class BaocaoGiahanngaythue
     {

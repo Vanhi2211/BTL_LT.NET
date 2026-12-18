@@ -38,7 +38,6 @@ namespace QLChoThueThietBi.FrmBaocao
             cbotrangthai.Items.Add("Tất cả");
             cbotrangthai.Items.Add("Chưa trả");
 
-         
             string sql = @"SELECT DISTINCT TrangThai
                            FROM tblThanhToan
                            WHERE TrangThai IS NOT NULL AND LTRIM(RTRIM(TrangThai)) <> N''
@@ -54,7 +53,7 @@ namespace QLChoThueThietBi.FrmBaocao
                 }
             }
 
-            cbotrangthai.SelectedIndex = 0; 
+            cbotrangthai.SelectedIndex = 0;
         }
 
         private string GetTrangThaiSelectExpr()
@@ -93,7 +92,6 @@ namespace QLChoThueThietBi.FrmBaocao
                     dataGridView1.AllowUserToAddRows = false;
                 }
 
-   
                 VeBieuDo();
             }
             catch (Exception ex)
@@ -190,12 +188,10 @@ namespace QLChoThueThietBi.FrmBaocao
 
                 charthopdong.Series.Add(series);
 
-            
                 Title title = new Title("SỐ LƯỢNG HỢP ĐỒNG THEO TRẠNG THÁI");
                 title.Font = new Font("Segoe UI", 12, FontStyle.Bold);
                 charthopdong.Titles.Add(title);
 
-            
                 if (charthopdong.Legends.Count > 0)
                 {
                     charthopdong.Legends[0].Enabled = true;
@@ -207,8 +203,6 @@ namespace QLChoThueThietBi.FrmBaocao
                 MessageBox.Show("Lỗi vẽ biểu đồ: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-      
 
         private void btnlammoi_Click(object sender, EventArgs e)
         {
@@ -241,7 +235,6 @@ namespace QLChoThueThietBi.FrmBaocao
                 {
                     using (StreamWriter sw = new StreamWriter(sfd.FileName, false, Encoding.UTF8))
                     {
-                        
                         for (int i = 0; i < dataGridView1.Columns.Count; i++)
                         {
                             sw.Write(dataGridView1.Columns[i].HeaderText);
@@ -249,7 +242,6 @@ namespace QLChoThueThietBi.FrmBaocao
                         }
                         sw.WriteLine();
 
-                        
                         foreach (DataGridViewRow row in dataGridView1.Rows)
                         {
                             if (!row.IsNewRow)
@@ -273,7 +265,24 @@ namespace QLChoThueThietBi.FrmBaocao
             }
         }
 
-        private void btninra_Click(object sender, EventArgs e)
+        private string EscapeXml(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return "";
+            return value
+                .Replace("&", "&amp;")
+                .Replace("<", "&lt;")
+                .Replace(">", "&gt;")
+                .Replace("\"", "&quot;")
+                .Replace("'", "&apos;");
+        }
+
+        private string FormatCellDate(object value)
+        {
+            if (value == null || value == DBNull.Value) return "";
+            return DateTime.TryParse(value.ToString(), out DateTime d) ? d.ToString("dd/MM/yyyy") : value.ToString();
+        }
+
+        private void XuatBaoCaoExcel()
         {
             if (dataGridView1.Rows.Count == 0)
             {
@@ -281,61 +290,77 @@ namespace QLChoThueThietBi.FrmBaocao
                 return;
             }
 
-         
-            PrintPreviewDialog printPreview = new PrintPreviewDialog();
-            printPreview.Document = new System.Drawing.Printing.PrintDocument();
-            printPreview.Document.PrintPage += (s, ev) =>
+            SaveFileDialog sfd = new SaveFileDialog();
+            sfd.Filter = "Excel Workbook (*.xls)|*.xls";
+            sfd.FileName = "BaoCao_HopDong_TheoTrangThai_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".xls";
+
+            if (sfd.ShowDialog() == DialogResult.OK)
             {
-               
-                ev.Graphics.DrawString("BÁO CÁO HỢP ĐỒNG THEO TRẠNG THÁI",
-                    new Font("Arial", 16, FontStyle.Bold),
-                    Brushes.Black, 50, 30);
-
-                ev.Graphics.DrawString("Ngày in: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm"),
-                    new Font("Arial", 10),
-                    Brushes.Black, 50, 70);
-
-               
-                int y = 110;
-                int x = 50;
-                Font fontHeader = new Font("Arial", 9, FontStyle.Bold);
-                Font fontData = new Font("Arial", 8);
-
-               
-                foreach (DataGridViewColumn col in dataGridView1.Columns)
+                try
                 {
-                    ev.Graphics.DrawString(col.HeaderText, fontHeader, Brushes.Black, x, y);
-                    x += 120;
-                }
+                    StringBuilder sb = new StringBuilder();
+                    sb.AppendLine("<?xml version=\"1.0\"?>");
+                    sb.AppendLine("<?mso-application progid=\"Excel.Sheet\"?>");
+                    sb.AppendLine("<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\">");
+                    sb.AppendLine("<Worksheet ss:Name=\"BaoCaoHopDong\"><Table>");
 
-                y += 25;
-             
-                int rowCount = 0;
-                foreach (DataGridViewRow row in dataGridView1.Rows)
-                {
-                    if (row.IsNewRow) continue;
-                    if (rowCount >= 20) break;
+                    sb.AppendLine("<Row><Cell><Data ss:Type=\"String\">BÁO CÁO HỢP ĐỒNG THEO TRẠNG THÁI</Data></Cell></Row>");
+                    sb.AppendLine("<Row>" +
+                        "<Cell><Data ss:Type=\"String\">Từ ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(msktungay.Text) + "</Data></Cell>" +
+                        "<Cell><Data ss:Type=\"String\">Đến ngày</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(mskdenngay.Text) + "</Data></Cell>" +
+                        "<Cell><Data ss:Type=\"String\">Trạng thái</Data></Cell><Cell><Data ss:Type=\"String\">" + EscapeXml(cbotrangthai.Text) + "</Data></Cell>" +
+                        "</Row>");
+                    sb.AppendLine("<Row />");
 
-                    x = 50;
-                    for (int i = 0; i < dataGridView1.Columns.Count; i++)
+                    sb.Append("<Row>");
+                    foreach (DataGridViewColumn col in dataGridView1.Columns)
                     {
-                        string value = row.Cells[i].Value?.ToString() ?? "";
-                        if (value.Length > 15) value = value.Substring(0, 15) + "..";
-                        ev.Graphics.DrawString(value, fontData, Brushes.Black, x, y);
-                        x += 120;
+                        sb.Append("<Cell><Data ss:Type=\"String\">" + EscapeXml(col.HeaderText) + "</Data></Cell>");
                     }
-                    y += 20;
-                    rowCount++;
-                }
+                    sb.AppendLine("</Row>");
 
-                if (dataGridView1.Rows.Count > 20)
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        if (row.IsNewRow) continue;
+
+                        sb.Append("<Row>");
+                        for (int i = 0; i < dataGridView1.Columns.Count; i++)
+                        {
+                            string colName = dataGridView1.Columns[i].Name;
+                            object val = row.Cells[i].Value;
+
+                            if (colName == "NgayThue" || colName == "NgayTra")
+                            {
+                                sb.Append("<Cell><Data ss:Type=\"String\">" + EscapeXml(FormatCellDate(val)) + "</Data></Cell>");
+                            }
+                            else if (colName == "TienCoc" && val != null && val != DBNull.Value &&
+                                     decimal.TryParse(val.ToString(), out decimal tienCoc))
+                            {
+                                sb.Append("<Cell><Data ss:Type=\"Number\">" + tienCoc.ToString(CultureInfo.InvariantCulture) + "</Data></Cell>");
+                            }
+                            else
+                            {
+                                sb.Append("<Cell><Data ss:Type=\"String\">" + EscapeXml(val?.ToString() ?? "") + "</Data></Cell>");
+                            }
+                        }
+                        sb.AppendLine("</Row>");
+                    }
+
+                    sb.AppendLine("</Table></Worksheet></Workbook>");
+                    File.WriteAllText(sfd.FileName, sb.ToString(), Encoding.UTF8);
+
+                    MessageBox.Show("Xuất file Excel thành công!\n" + sfd.FileName, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
                 {
-                    ev.Graphics.DrawString("... (còn " + (dataGridView1.Rows.Count - 20) + " dòng khác)",
-                        fontData, Brushes.Gray, 50, y + 10);
+                    MessageBox.Show("Lỗi xuất file Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-            };
+            }
+        }
 
-            printPreview.ShowDialog();
+        private void btninra_Click(object sender, EventArgs e)
+        {
+            XuatBaoCaoExcel();
         }
 
         private void cbotrangthai_SelectedIndexChanged(object sender, EventArgs e)
@@ -355,8 +380,5 @@ namespace QLChoThueThietBi.FrmBaocao
             if (!string.IsNullOrWhiteSpace(mskdenngay.Text) && mskdenngay.Text != "  /  /")
                 LoadData();
         }
-
-       
     }
 }
-

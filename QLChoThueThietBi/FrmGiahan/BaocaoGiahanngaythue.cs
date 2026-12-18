@@ -1,21 +1,16 @@
-﻿using QLChoThueThietBi;
-using QLChoThueThietBi.Class;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using QLChoThueThietBi.Class;
 
-namespace QLChoThueThietBi.FrmBaocao
+namespace QLChoThueThietBi.FrmGiahan
 {
     public partial class BaocaoGiahanngaythue : Form
     {
-        DataTable tblThietBiDangThue;
+        private DataTable dtChiTiet;
+        private bool dangTaiDuLieu;
 
         public BaocaoGiahanngaythue()
         {
@@ -24,277 +19,302 @@ namespace QLChoThueThietBi.FrmBaocao
 
         private void BaocaoGiahanngaythue_Load(object sender, EventArgs e)
         {
-            Functions.Connect();
-
-            LoadComboMaDon();
-
-            txttenkhachhang.Enabled = false;
+            txttenkhachhang.ReadOnly = true;
+            txttrangthaidonthue.ReadOnly = true;
+            txtphigiahan.ReadOnly = true;
             mskngaytrahientai.Enabled = false;
-            txttrangthaidonthue.Enabled = false;
-            txtphigiahan.Enabled = false;
 
-            ResetValues();
+            KhoiTaoKetNoiVaCombo();
+            LamMoiForm();
         }
 
-        private void LoadComboMaDon()
+        private void KhoiTaoKetNoiVaCombo()
         {
-            string sql = "SELECT MaDonDat FROM tblDonDatThue ORDER BY MaDonDat DESC";
-            Functions.FillCombo(sql, cboMaDon, "MaDonDat", "MaDonDat");
-            cboMaDon.SelectedIndex = -1;
-        }
-
-        private void ResetValues()
-        {
-            cboMaDon.SelectedIndex = -1;
-            txttenkhachhang.Text = "";
-            mskngaytrahientai.Text = "";
-            txttrangthaidonthue.Text = "";
-            mskngaytramoi.Text = "";
-            txtphigiahan.Text = "";
-            dataGridView2.DataSource = null;
-            tblThietBiDangThue = null;
-        }
-
-        private void Load_DataGridView(string maDonDat)
-        {
-            string sql = "SELECT ct.MaTB, tb.TenTB, ct.PhiTraTre AS SoLuong, tb.GiaThietBi AS GiaThueTheoNgay, " +
-                         "(CAST(1 AS BIGINT) * tb.GiaThietBi) AS ThanhTienNgay " +
-                         "FROM tblChiTietThue ct " +
-                         "INNER JOIN tblThietBi tb ON ct.MaTB = tb.MaTB " +
-                         "WHERE ct.MaDonDat = N'" + maDonDat.Replace("'", "''") + "'";
-
-            tblThietBiDangThue = Functions.GetDataToTable(sql);
-            dataGridView2.DataSource = tblThietBiDangThue;
-
-            if (dataGridView2.Columns.Count >= 5)
+            try
             {
-                dataGridView2.Columns[0].HeaderText = "Mã thiết bị";
-                dataGridView2.Columns[1].HeaderText = "Tên thiết bị";
-                dataGridView2.Columns[2].HeaderText = "Số lượng";
-                dataGridView2.Columns[3].HeaderText = "Giá thuê/ngày";
-                dataGridView2.Columns[4].HeaderText = "Thành tiền/ngày";
-
-                dataGridView2.Columns[0].Width = 110;
-                dataGridView2.Columns[1].Width = 250;
-                dataGridView2.Columns[2].Width = 100;
-                dataGridView2.Columns[3].Width = 140;
-                dataGridView2.Columns[4].Width = 150;
-
-                dataGridView2.Columns[3].DefaultCellStyle.Format = "N0";
-                dataGridView2.Columns[4].DefaultCellStyle.Format = "N0";
+                Functions.Connect();
+                string sql = "SELECT MaDonDat FROM tblDonDatThue ORDER BY MaDonDat DESC";
+                Functions.FillCombo(sql, cboMaDon, "MaDonDat", "MaDonDat");
             }
-
-            dataGridView2.AllowUserToAddRows = false;
-            dataGridView2.EditMode = DataGridViewEditMode.EditProgrammatically;
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không tải được danh sách mã đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
-        private void cboMaDon_SelectedIndexChanged(object sender, EventArgs e)
+        private void LamMoiForm()
         {
-            if (cboMaDon.SelectedIndex == -1 || cboMaDon.SelectedValue == null || cboMaDon.SelectedValue is DataRowView)
-                return;
+            dangTaiDuLieu = true;
+            cboMaDon.SelectedIndex = -1;
+            dangTaiDuLieu = false;
 
-            string maDonDat = cboMaDon.SelectedValue.ToString().Trim();
-            if (string.IsNullOrEmpty(maDonDat))
-                return;
+            txttenkhachhang.Clear();
+            mskngaytrahientai.Clear();
+            txttrangthaidonthue.Clear();
+            mskngaytramoi.Clear();
+            txtphigiahan.Clear();
 
-            string maSafe = maDonDat.Replace("'", "''");
-
-            txttenkhachhang.Text = Functions.GetFieldValues(
-                "SELECT kh.TenKH FROM tblDonDatThue dt " +
-                "INNER JOIN tblKhachThue kh ON dt.MaKH = kh.MaKH " +
-                "WHERE dt.MaDonDat = N'" + maSafe + "'");
-
-            string ngayTraRaw = Functions.GetFieldValues(
-                "SELECT NgayTra FROM tblDonDatThue WHERE MaDonDat = N'" + maSafe + "'");
-            if (DateTime.TryParse(ngayTraRaw, out DateTime dtNgayTra))
-                mskngaytrahientai.Text = dtNgayTra.ToString("dd/MM/yyyy");
-            else
-                mskngaytrahientai.Text = ngayTraRaw;
-
-            txttrangthaidonthue.Text = Functions.GetFieldValues(
-                "SELECT TrangThai FROM tblThanhToan WHERE MaDonDat = N'" + maSafe + "'");
-
-            mskngaytramoi.Text = "";
-            txtphigiahan.Text = "";
-
-            Load_DataGridView(maDonDat);
+            dtChiTiet = null;
+            dataGridView2.DataSource = null;
         }
 
-        private bool KiemTraDuLieuGiaHan(out string maDonDat, out DateTime ngayCu, out DateTime ngayMoi)
+        private void TaiThongTinDon(string maDon)
         {
-            maDonDat = "";
+            string maSafe = maDon.Trim().Replace("'", "''");
+            if (string.IsNullOrEmpty(maSafe)) return;
+
+            try
+            {
+                txttenkhachhang.Text = Functions.GetFieldValues(
+                    "SELECT TOP 1 kh.TenKH FROM tblDonDatThue dt " +
+                    "INNER JOIN tblKhachThue kh ON dt.MaKH = kh.MaKH " +
+                    "WHERE dt.MaDonDat = N'" + maSafe + "'");
+
+                string ngayTraRaw = Functions.GetFieldValues(
+                    "SELECT TOP 1 NgayTra FROM tblDonDatThue WHERE MaDonDat = N'" + maSafe + "'");
+                mskngaytrahientai.Text = DateTime.TryParse(ngayTraRaw, out DateTime ngayTra)
+                    ? ngayTra.ToString("dd/MM/yyyy")
+                    : ngayTraRaw;
+
+                string trangThaiTT = Functions.GetFieldValues(
+                    "SELECT TOP 1 TrangThai FROM tblThanhToan WHERE MaDonDat = N'" + maSafe + "'");
+                if (!string.IsNullOrWhiteSpace(trangThaiTT))
+                {
+                    txttrangthaidonthue.Text = trangThaiTT;
+                }
+                else
+                {
+                    string coBienBanTra = Functions.GetFieldValues(
+                        "SELECT TOP 1 bbt.MaBienBanTra FROM tblBanGiao bg " +
+                        "INNER JOIN tblBienBanTra bbt ON bg.MaBanGiao = bbt.MaBanGiao " +
+                        "WHERE bg.MaDonDat = N'" + maSafe + "'");
+                    txttrangthaidonthue.Text = string.IsNullOrWhiteSpace(coBienBanTra)
+                        ? "Đang thuê"
+                        : "Đã trả (chưa thanh toán)";
+                }
+
+                string sqlGrid =
+                    "SELECT ct.MaTB AS [Mã thiết bị], " +
+                    "       tb.TenTB AS [Tên thiết bị], " +
+                    "       CAST(1 AS INT) AS [Số lượng], " +
+                    "       tb.GiaThietBi AS [Giá thuê/ngày], " +
+                    "       CAST(tb.GiaThietBi AS BIGINT) AS [Thành tiền/ngày] " +
+                    "FROM tblChiTietThue ct " +
+                    "INNER JOIN tblThietBi tb ON ct.MaTB = tb.MaTB " +
+                    "WHERE ct.MaDonDat = N'" + maSafe + "'";
+
+                dtChiTiet = Functions.GetDataToTable(sqlGrid);
+                dataGridView2.DataSource = dtChiTiet;
+                dataGridView2.AllowUserToAddRows = false;
+                dataGridView2.ReadOnly = true;
+
+                if (dataGridView2.Columns.Count >= 5)
+                {
+                    dataGridView2.Columns[3].DefaultCellStyle.Format = "N0";
+                    dataGridView2.Columns[4].DefaultCellStyle.Format = "N0";
+                }
+
+                mskngaytramoi.Clear();
+                txtphigiahan.Clear();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tải chi tiết đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private bool DocVaKiemTraGiaHan(out string maDon, out DateTime ngayCu, out DateTime ngayMoi)
+        {
+            maDon = "";
             ngayCu = DateTime.MinValue;
             ngayMoi = DateTime.MinValue;
 
-            if (cboMaDon.SelectedIndex == -1 || cboMaDon.SelectedValue == null)
+            if (cboMaDon.SelectedIndex == -1 || cboMaDon.SelectedValue == null || cboMaDon.SelectedValue is DataRowView)
             {
-                MessageBox.Show("Bạn phải chọn mã đơn đặt thuê!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                cboMaDon.Focus();
+                MessageBox.Show("Vui lòng chọn mã đơn.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
-            maDonDat = cboMaDon.SelectedValue.ToString().Trim();
+            maDon = cboMaDon.SelectedValue.ToString().Trim();
 
             if (!DateTime.TryParseExact(mskngaytrahientai.Text.Trim(), "dd/MM/yyyy",
                 CultureInfo.InvariantCulture, DateTimeStyles.None, out ngayCu))
             {
-                MessageBox.Show("Ngày trả hiện tại của đơn không hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Ngày trả hiện tại không hợp lệ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
-            string ngayMoiStr = mskngaytramoi.Text.Trim();
-            if (!DateTime.TryParseExact(ngayMoiStr, "dd/MM/yyyy",
+            string rawMoi = mskngaytramoi.Text.Trim();
+            if (!DateTime.TryParseExact(rawMoi, "dd/MM/yyyy",
                 CultureInfo.InvariantCulture, DateTimeStyles.None, out ngayMoi))
             {
-                MessageBox.Show("Vui lòng nhập ngày trả mới đúng định dạng dd/MM/yyyy!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Nhập ngày trả mới theo định dạng dd/MM/yyyy.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 mskngaytramoi.Focus();
                 return false;
             }
 
             if (ngayMoi.Date <= ngayCu.Date)
             {
-                MessageBox.Show("Ngày trả mới phải lớn hơn ngày trả hiện tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Ngày trả mới phải lớn hơn ngày trả hiện tại.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 mskngaytramoi.Focus();
                 return false;
             }
 
-            if (tblThietBiDangThue == null || tblThietBiDangThue.Rows.Count == 0)
+            if (dtChiTiet == null || dtChiTiet.Rows.Count == 0)
             {
-                MessageBox.Show("Đơn đặt thuê này chưa có chi tiết thiết bị để gia hạn!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Đơn này chưa có thiết bị để gia hạn.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
             return true;
         }
 
-        private bool KiemTraLichTrongThietBi(string maDonDat, DateTime tuNgay, DateTime denNgay, out string thongBao)
-        {
-            string maSafe = maDonDat.Replace("'", "''");
-            string tuNgaySql = tuNgay.ToString("yyyy-MM-dd");
-            string denNgaySql = denNgay.ToString("yyyy-MM-dd");
-
-            string sqlTrung = "SELECT DISTINCT ctKhac.MaTB, tb.TenTB, dtKhac.MaDonDat " +
-                              "FROM tblChiTietThue ctHienTai " +
-                              "INNER JOIN tblChiTietThue ctKhac ON ctHienTai.MaTB = ctKhac.MaTB " +
-                              "INNER JOIN tblDonDatThue dtKhac ON ctKhac.MaDonDat = dtKhac.MaDonDat " +
-                              "INNER JOIN tblThietBi tb ON ctKhac.MaTB = tb.MaTB " +
-                              "WHERE ctHienTai.MaDonDat = N'" + maSafe + "' " +
-                              "AND dtKhac.MaDonDat <> N'" + maSafe + "' " +
-                              "AND NOT EXISTS (" +
-                              "    SELECT 1 FROM tblBanGiao bg " +
-                              "    INNER JOIN tblBienBanTra bbt ON bg.MaBanGiao = bbt.MaBanGiao " +
-                              "    WHERE bg.MaDonDat = dtKhac.MaDonDat" +
-                              ") " +
-                              "AND dtKhac.NgayThue <= '" + denNgaySql + "' " +
-                              "AND dtKhac.NgayTra >= '" + tuNgaySql + "'";
-
-            DataTable dtTrung = Functions.GetDataToTable(sqlTrung);
-            if (dtTrung != null && dtTrung.Rows.Count > 0)
-            {
-                List<string> dsLoi = new List<string>();
-                foreach (DataRow r in dtTrung.Rows)
-                {
-                    dsLoi.Add(r["MaTB"].ToString() + " - " + r["TenTB"].ToString() + " (trùng đơn " + r["MaDonDat"].ToString() + ")");
-                }
-                thongBao = "Không thể gia hạn vì thiết bị bị trùng lịch ở đơn khác:\n- " + string.Join("\n- ", dsLoi);
-                return false;
-            }
-
-            int soNgay = (denNgay.Date - tuNgay.Date).Days;
-            decimal phi = TinhPhiGiaHan(ngayCu: tuNgay, ngayMoi: denNgay);
-            thongBao = "Lịch trống hợp lệ! Có thể gia hạn thêm " + soNgay + " ngày.\n" +
-                       "Phí gia hạn dự kiến: " + phi.ToString("N0") + " VNĐ";
-            return true;
-        }
-
-        private decimal TinhPhiGiaHan(DateTime ngayCu, DateTime ngayMoi)
+        private decimal TinhPhi(DateTime ngayCu, DateTime ngayMoi)
         {
             int soNgay = (ngayMoi.Date - ngayCu.Date).Days;
-            if (soNgay <= 0 || tblThietBiDangThue == null)
-                return 0;
+            if (soNgay <= 0 || dtChiTiet == null) return 0;
 
-            decimal tongMotNgay = 0;
-            foreach (DataRow row in tblThietBiDangThue.Rows)
+            decimal tongNgay = 0;
+            foreach (DataRow r in dtChiTiet.Rows)
             {
-                if (row["ThanhTienNgay"] != DBNull.Value)
-                    tongMotNgay += Convert.ToDecimal(row["ThanhTienNgay"]);
+                if (r["Thành tiền/ngày"] != DBNull.Value)
+                    tongNgay += Convert.ToDecimal(r["Thành tiền/ngày"]);
+            }
+            return tongNgay * soNgay;
+        }
+
+        private bool KiemTraTrungLich(string maDon, DateTime ngayCu, DateTime ngayMoi, out string thongBao)
+        {
+            string maSafe = maDon.Replace("'", "''");
+            string tuSql = ngayCu.AddDays(1).ToString("yyyy-MM-dd") + " 00:00:00";
+            string denSql = ngayMoi.ToString("yyyy-MM-dd") + " 23:59:59";
+
+            string sql =
+                "SELECT DISTINCT ctKhac.MaTB, tb.TenTB, dtKhac.MaDonDat " +
+                "FROM tblChiTietThue ctHT " +
+                "INNER JOIN tblChiTietThue ctKhac ON ctHT.MaTB = ctKhac.MaTB " +
+                "INNER JOIN tblDonDatThue dtKhac ON ctKhac.MaDonDat = dtKhac.MaDonDat " +
+                "INNER JOIN tblThietBi tb ON ctKhac.MaTB = tb.MaTB " +
+                "WHERE ctHT.MaDonDat = N'" + maSafe + "' " +
+                "  AND dtKhac.MaDonDat <> N'" + maSafe + "' " +
+                "  AND NOT EXISTS (" +
+                "      SELECT 1 FROM tblBanGiao bg " +
+                "      INNER JOIN tblBienBanTra bbt ON bg.MaBanGiao = bbt.MaBanGiao " +
+                "      WHERE bg.MaDonDat = dtKhac.MaDonDat" +
+                "  ) " +
+                "  AND dtKhac.NgayThue <= '" + denSql + "' " +
+                "  AND dtKhac.NgayTra >= '" + tuSql + "'";
+
+            DataTable dtTrung = Functions.GetDataToTable(sql);
+            if (dtTrung != null && dtTrung.Rows.Count > 0)
+            {
+                var ds = new List<string>();
+                foreach (DataRow r in dtTrung.Rows)
+                    ds.Add($"{r["MaTB"]} - {r["TenTB"]} (đơn {r["MaDonDat"]})");
+
+                thongBao = "Bị trùng lịch:\n- " + string.Join("\n- ", ds);
+                return false;
             }
 
-            return tongMotNgay * soNgay;
+            int soNgay = (ngayMoi.Date - ngayCu.Date).Days;
+            decimal phi = TinhPhi(ngayCu, ngayMoi);
+            thongBao = $"Lịch trống hợp lệ (+{soNgay} ngày). Phí dự kiến: {phi:N0} VNĐ.";
+            return true;
+        }
+
+        private void cboMaDon_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (dangTaiDuLieu) return;
+            if (cboMaDon.SelectedIndex == -1 || cboMaDon.SelectedValue == null || cboMaDon.SelectedValue is DataRowView)
+                return;
+
+            TaiThongTinDon(cboMaDon.SelectedValue.ToString());
         }
 
         private void btnkiemtra_Click(object sender, EventArgs e)
         {
-            if (!KiemTraDuLieuGiaHan(out string maDonDat, out DateTime ngayCu, out DateTime ngayMoi))
-                return;
+            if (!DocVaKiemTraGiaHan(out string maDon, out DateTime ngayCu, out DateTime ngayMoi)) return;
 
-            decimal phi = TinhPhiGiaHan(ngayCu, ngayMoi);
+            decimal phi = TinhPhi(ngayCu, ngayMoi);
             txtphigiahan.Text = phi.ToString("N0");
-            bool hopLe = KiemTraLichTrongThietBi(maDonDat, ngayCu.AddDays(1), ngayMoi, out string thongBao);
-            MessageBox.Show(thongBao, "Kiểm tra lịch trống", MessageBoxButtons.OK,
-                hopLe ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+
+            bool ok = KiemTraTrungLich(maDon, ngayCu, ngayMoi, out string msg);
+            MessageBox.Show(msg, "Kiểm tra lịch trống", MessageBoxButtons.OK,
+                ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
         }
 
         private void btngiahan_Click(object sender, EventArgs e)
         {
-            if (!KiemTraDuLieuGiaHan(out string maDonDat, out DateTime ngayCu, out DateTime ngayMoi))
-                return;
+            if (!DocVaKiemTraGiaHan(out string maDon, out DateTime ngayCu, out DateTime ngayMoi)) return;
 
-            decimal phi = TinhPhiGiaHan(ngayCu, ngayMoi);
+            decimal phi = TinhPhi(ngayCu, ngayMoi);
             txtphigiahan.Text = phi.ToString("N0");
 
-            if (!KiemTraLichTrongThietBi(maDonDat, ngayCu.AddDays(1), ngayMoi, out string thongBaoLoi))
+            if (!KiemTraTrungLich(maDon, ngayCu, ngayMoi, out string loi))
             {
-                MessageBox.Show(thongBaoLoi, "Không thể gia hạn", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(loi, "Không thể gia hạn", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            DialogResult confirm = MessageBox.Show(
-                "Xác nhận gia hạn đơn " + maDonDat + " đến ngày " + ngayMoi.ToString("dd/MM/yyyy") +
-                "\nPhí gia hạn: " + phi.ToString("N0") + " VNĐ?",
-                "Xác nhận gia hạn", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult ans = MessageBox.Show(
+                $"Gia hạn đơn {maDon} đến {ngayMoi:dd/MM/yyyy} với phí {phi:N0} VNĐ?",
+                "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (ans != DialogResult.Yes) return;
 
-            if (confirm != DialogResult.Yes)
-                return;
+            try
+            {
+                string maSafe = maDon.Replace("'", "''");
+                Functions.RunSql(
+                    "UPDATE tblDonDatThue SET NgayTra = '" + ngayMoi.ToString("yyyy-MM-dd") + " 18:00:00' " +
+                    "WHERE MaDonDat = N'" + maSafe + "'");
 
-            string sqlUpdate = "UPDATE tblDonDatThue " +
-                             "SET NgayTra = '" + ngayMoi.ToString("yyyy-MM-dd") + "' " +
-                             "WHERE MaDonDat = N'" + maDonDat.Replace("'", "''") + "'";
+                string maGH = ("GH" + DateTime.Now.ToString("HHmmssff"));
+                if (maGH.Length > 10) maGH = maGH.Substring(0, 10);
 
-            Functions.RunSql(sqlUpdate);
-            mskngaytrahientai.Text = ngayMoi.ToString("dd/MM/yyyy");
-            mskngaytramoi.Text = "";
+                string maNV = Functions.GetFieldValues("SELECT TOP 1 MaNV FROM tblDonDatThue WHERE MaDonDat = N'" + maSafe + "'");
+                if (string.IsNullOrWhiteSpace(maNV)) maNV = "NV03";
 
-            MessageBox.Show("Gia hạn ngày thuê thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Functions.RunSql(
+                    "INSERT INTO tblGiaHan (MaGiaHan, MaDonDat, MaNV, NgayGiaHan, NgayTraBanDau, NgayTraMoi, PhiGiaHan) " +
+                    "VALUES (N'" + maGH + "', N'" + maSafe + "', N'" + maNV.Replace("'", "''") + "', GETDATE(), " +
+                    "'" + ngayCu.ToString("yyyy-MM-dd") + " 18:00:00', '" + ngayMoi.ToString("yyyy-MM-dd") + " 18:00:00', " +
+                    phi.ToString(CultureInfo.InvariantCulture) + ")");
+
+                mskngaytrahientai.Text = ngayMoi.ToString("dd/MM/yyyy");
+                mskngaytramoi.Clear();
+                TaiThongTinDon(maDon);
+
+                MessageBox.Show("Gia hạn thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi gia hạn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnlammoi_Click(object sender, EventArgs e)
         {
-            ResetValues();
-            LoadComboMaDon();
+            LamMoiForm();
+            KhoiTaoKetNoiVaCombo();
         }
 
         private void btntimkiem_Click(object sender, EventArgs e)
         {
-            if (cboMaDon.SelectedIndex != -1 && cboMaDon.SelectedValue != null)
+            if (cboMaDon.SelectedIndex == -1 || cboMaDon.SelectedValue == null || cboMaDon.SelectedValue is DataRowView)
             {
-                cboMaDon_SelectedIndexChanged(sender, e);
+                MessageBox.Show("Chọn mã đơn cần tìm.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
-            else
-            {
-                MessageBox.Show("Vui lòng chọn mã đơn đặt thuê cần tìm!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                cboMaDon.Focus();
-            }
+            TaiThongTinDon(cboMaDon.SelectedValue.ToString());
         }
 
         private void btndong_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         private void label8_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

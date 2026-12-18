@@ -1,4 +1,5 @@
 ﻿using QLChoThueThietBi.FrmBaocao;
+using QLChoThueThietBi.FrmGiahan;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +18,7 @@ namespace QLChoThueThietBi
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmMain());
+            Application.Run(new BaocaoGiahanngaythue());
         }
     }
 }
