@@ -15,7 +15,8 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
     public partial class FrmBanGiaoThietBi : Form
     {
         //Đổ danh sách Mã đơn vào ComboBox và tự điền thông tin đơn đặt thuê
-        private string _connectionString = @"Data Source=LAPTOP-DKK2Q8ET\SQLEXPRESS;Initial Catalog=Quanlychothuethietbi;Integrated Security=True";
+        private string _connectionString = Class.Functions.connString;
+        //@"Data Source=LAPTOP-DKK2Q8ET\SQLEXPRESS;Initial Catalog=Quanlychothuethietbi;Integrated Security=True";
 
         public FrmBanGiaoThietBi()
         {

@@ -9,8 +9,8 @@ namespace QLChoThueThietBi
 {
     public partial class FrmQuanLyThietBi : Form
     {
-        private readonly string _connectionString =
-            @"Data Source=LAPTOP-DKK2Q8ET\SQLEXPRESS;Initial Catalog=Quanlychothuethietbi;Integrated Security=True;TrustServerCertificate=True";
+        private readonly string _connectionString = Class.Functions.connString;
+        //@"Data Source=LAPTOP-DKK2Q8ET\SQLEXPRESS;Initial Catalog=Quanlychothuethietbi;Integrated Security=True;TrustServerCertificate=True";
         private bool _isLoading = false;
         public FrmQuanLyThietBi()
         {

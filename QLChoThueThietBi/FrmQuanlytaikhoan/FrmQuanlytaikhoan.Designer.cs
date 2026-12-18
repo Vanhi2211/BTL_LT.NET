@@ -48,7 +48,6 @@
             this.btnLammoi = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.btnDong = new System.Windows.Forms.Button();
-            this.btnKhoa = new System.Windows.Forms.Button();
             this.btnLuu = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgridQltkhoan)).BeginInit();
@@ -215,11 +214,11 @@
             this.btnThem.BackColor = System.Drawing.Color.SkyBlue;
             this.btnThem.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThem.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.btnThem.Location = new System.Drawing.Point(68, 467);
+            this.btnThem.Location = new System.Drawing.Point(124, 467);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(75, 38);
             this.btnThem.TabIndex = 10;
-            this.btnThem.Text = "Thêm ";
+            this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = false;
             this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
@@ -227,29 +226,31 @@
             // 
             this.btnLammoi.BackColor = System.Drawing.Color.SkyBlue;
             this.btnLammoi.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLammoi.Location = new System.Drawing.Point(715, 467);
+            this.btnLammoi.Location = new System.Drawing.Point(627, 467);
             this.btnLammoi.Name = "btnLammoi";
             this.btnLammoi.Size = new System.Drawing.Size(103, 38);
             this.btnLammoi.TabIndex = 11;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = false;
+            this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
             // 
             // btnSua
             // 
             this.btnSua.BackColor = System.Drawing.Color.SkyBlue;
             this.btnSua.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSua.Location = new System.Drawing.Point(202, 467);
+            this.btnSua.Location = new System.Drawing.Point(287, 467);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(75, 38);
             this.btnSua.TabIndex = 12;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnDong
             // 
             this.btnDong.BackColor = System.Drawing.Color.SkyBlue;
             this.btnDong.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDong.Location = new System.Drawing.Point(884, 467);
+            this.btnDong.Location = new System.Drawing.Point(821, 467);
             this.btnDong.Name = "btnDong";
             this.btnDong.Size = new System.Drawing.Size(75, 38);
             this.btnDong.TabIndex = 13;
@@ -257,22 +258,11 @@
             this.btnDong.UseVisualStyleBackColor = false;
             this.btnDong.Click += new System.EventHandler(this.btnDong_Click);
             // 
-            // btnKhoa
-            // 
-            this.btnKhoa.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnKhoa.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnKhoa.Location = new System.Drawing.Point(481, 467);
-            this.btnKhoa.Name = "btnKhoa";
-            this.btnKhoa.Size = new System.Drawing.Size(172, 38);
-            this.btnKhoa.TabIndex = 14;
-            this.btnKhoa.Text = "Khóa tài khoản";
-            this.btnKhoa.UseVisualStyleBackColor = false;
-            // 
             // btnLuu
             // 
             this.btnLuu.BackColor = System.Drawing.Color.SkyBlue;
             this.btnLuu.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLuu.Location = new System.Drawing.Point(345, 467);
+            this.btnLuu.Location = new System.Drawing.Point(455, 467);
             this.btnLuu.Name = "btnLuu";
             this.btnLuu.Size = new System.Drawing.Size(75, 38);
             this.btnLuu.TabIndex = 15;
@@ -286,7 +276,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1040, 527);
             this.Controls.Add(this.btnLuu);
-            this.Controls.Add(this.btnKhoa);
             this.Controls.Add(this.btnDong);
             this.Controls.Add(this.btnSua);
             this.Controls.Add(this.btnLammoi);
@@ -328,7 +317,6 @@
         private System.Windows.Forms.Button btnLammoi;
         private System.Windows.Forms.Button btnSua;
         private System.Windows.Forms.Button btnDong;
-        private System.Windows.Forms.Button btnKhoa;
         private System.Windows.Forms.Button btnLuu;
     }
 }
