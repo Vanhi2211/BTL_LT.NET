@@ -65,12 +65,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             themMoi = true;
             sua = false;
 
-            string sql = "SELECT MaBanGiao FROM tblBanGiao";
-
-            Functions.FillCombo(sql, cbMabangiao,
-                                "MaBanGiao", "MaBanGiao");
-
-            cbMabangiao.SelectedIndex = -1;
+            Load_MaBanGiaoChuaTra();
 
             cbTinhtrangthietbi.Items.Clear();
             cbTinhtrangthietbi.Items.Add("Tốt");
@@ -94,6 +89,22 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             btnLuu.Enabled = false;
             btnBoqua.Enabled = false;
             btnTimkiem.Enabled = true;
+        }
+        private void Load_MaBanGiaoChuaTra()
+        {
+            string sql = @"SELECT MaBanGiao
+                   FROM tblBanGiao
+                   WHERE MaBanGiao NOT IN
+                   (
+                       SELECT MaBanGiao
+                       FROM tblBienBanTra
+                       WHERE MaBanGiao IS NOT NULL
+                   )";
+
+            Functions.FillCombo(sql, cbMabangiao,
+                                "MaBanGiao", "MaBanGiao");
+
+            cbMabangiao.SelectedIndex = -1;
         }
         private void Load_DataGridView()
         {
@@ -291,7 +302,14 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                 txtGhichu.Text =
                     row["GhiChu"].ToString();
 
-                // Hiển thị thông tin bên phải
+               
+                // Nạp đầy đủ mã bàn giao khi xem biên bản cũ
+                Functions.FillCombo(
+                    "SELECT MaBanGiao FROM tblBanGiao",
+                    cbMabangiao,
+                    "MaBanGiao",
+                    "MaBanGiao");
+
                 cbMabangiao.SelectedValue =
                     row["MaBanGiao"].ToString();
 
@@ -398,6 +416,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
 
             // Xóa thông tin cũ
             ResetValues();
+            Load_MaBanGiaoChuaTra();
 
             // Tự động tạo mã biên bản trả
             txtMabienbantra.Text = TaoMaBienBanTra();
@@ -1090,12 +1109,8 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             // Khôi phục trạng thái nhập mới
             btnBoqua_Click(sender, e);
 
-            // Khôi phục danh sách mã bàn giao
-            Functions.FillCombo(
-                "SELECT MaBanGiao FROM tblBanGiao",
-                cbMabangiao,
-                "MaBanGiao",
-                "MaBanGiao");
+            // Nạp lại danh sách mã bàn giao chưa trả
+            Load_MaBanGiaoChuaTra();
 
             ResetValues();
 
@@ -1423,15 +1438,9 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             themMoi = false;
             sua = false;
 
-            // Nạp lại danh sách mã bàn giao
-            Functions.FillCombo(
-                "SELECT MaBanGiao FROM tblBanGiao",
-                cbMabangiao,
-                "MaBanGiao",
-                "MaBanGiao");
-
             // Khôi phục trạng thái nhập mới
             btnThem_Click(sender, e);
+        
         }
         private void btnTimkiem_Click(object sender, EventArgs e)
         {
