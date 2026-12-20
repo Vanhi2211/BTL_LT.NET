@@ -15,7 +15,9 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
         private bool _isBindingGrid = false;
 
         public FrmQuanLyKhachHang()
-            : this(SessionContext.CurrentRole, SessionContext.CurrentUserId)
+            : this(
+                string.IsNullOrWhiteSpace(Phiendangnhap.VaiTro) ? "Admin" : Phiendangnhap.VaiTro,
+                Phiendangnhap.MaNV ?? string.Empty)
         {
         }
 

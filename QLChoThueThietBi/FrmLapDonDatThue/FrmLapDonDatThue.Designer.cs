@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             this.grpThongtindon = new System.Windows.Forms.GroupBox();
+            this.txtKhachthue = new System.Windows.Forms.TextBox();
             this.mskNgaytra = new System.Windows.Forms.MaskedTextBox();
             this.mskNgaythue = new System.Windows.Forms.MaskedTextBox();
             this.cboNhanvien = new System.Windows.Forms.ComboBox();
-            this.cboKhachthue = new System.Windows.Forms.ComboBox();
             this.txtTiencoc = new System.Windows.Forms.TextBox();
             this.txtMadondat = new System.Windows.Forms.TextBox();
             this.lblTiencoc = new System.Windows.Forms.Label();
@@ -50,7 +50,6 @@
             this.lblThietbi = new System.Windows.Forms.Label();
             this.btnThemvaodon = new System.Windows.Forms.Button();
             this.grpChitietthietbithue = new System.Windows.Forms.GroupBox();
-            this.btnXoa = new System.Windows.Forms.Button();
             this.dgvChitietthietbithue = new System.Windows.Forms.DataGridView();
             this.lblTongtiendatthue = new System.Windows.Forms.Label();
             this.btnLammoi = new System.Windows.Forms.Button();
@@ -66,10 +65,10 @@
             // 
             // grpThongtindon
             // 
+            this.grpThongtindon.Controls.Add(this.txtKhachthue);
             this.grpThongtindon.Controls.Add(this.mskNgaytra);
             this.grpThongtindon.Controls.Add(this.mskNgaythue);
             this.grpThongtindon.Controls.Add(this.cboNhanvien);
-            this.grpThongtindon.Controls.Add(this.cboKhachthue);
             this.grpThongtindon.Controls.Add(this.txtTiencoc);
             this.grpThongtindon.Controls.Add(this.txtMadondat);
             this.grpThongtindon.Controls.Add(this.lblTiencoc);
@@ -85,6 +84,13 @@
             this.grpThongtindon.TabIndex = 0;
             this.grpThongtindon.TabStop = false;
             this.grpThongtindon.Text = "Thông tin đơn đặt thuê";
+            // 
+            // txtKhachthue
+            // 
+            this.txtKhachthue.Location = new System.Drawing.Point(94, 75);
+            this.txtKhachthue.Name = "txtKhachthue";
+            this.txtKhachthue.Size = new System.Drawing.Size(140, 24);
+            this.txtKhachthue.TabIndex = 12;
             // 
             // mskNgaytra
             // 
@@ -111,14 +117,6 @@
             this.cboNhanvien.Name = "cboNhanvien";
             this.cboNhanvien.Size = new System.Drawing.Size(130, 26);
             this.cboNhanvien.TabIndex = 9;
-            // 
-            // cboKhachthue
-            // 
-            this.cboKhachthue.FormattingEnabled = true;
-            this.cboKhachthue.Location = new System.Drawing.Point(94, 75);
-            this.cboKhachthue.Name = "cboKhachthue";
-            this.cboKhachthue.Size = new System.Drawing.Size(130, 26);
-            this.cboKhachthue.TabIndex = 8;
             // 
             // txtTiencoc
             // 
@@ -225,7 +223,7 @@
             this.btnKiemtralichtrong.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnKiemtralichtrong.Location = new System.Drawing.Point(568, 84);
             this.btnKiemtralichtrong.Name = "btnKiemtralichtrong";
-            this.btnKiemtralichtrong.Size = new System.Drawing.Size(163, 39);
+            this.btnKiemtralichtrong.Size = new System.Drawing.Size(205, 39);
             this.btnKiemtralichtrong.TabIndex = 12;
             this.btnKiemtralichtrong.Text = "Kiểm tra lịch trống";
             this.btnKiemtralichtrong.UseVisualStyleBackColor = false;
@@ -272,7 +270,6 @@
             // 
             // grpChitietthietbithue
             // 
-            this.grpChitietthietbithue.Controls.Add(this.btnXoa);
             this.grpChitietthietbithue.Controls.Add(this.dgvChitietthietbithue);
             this.grpChitietthietbithue.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpChitietthietbithue.Location = new System.Drawing.Point(12, 292);
@@ -281,18 +278,6 @@
             this.grpChitietthietbithue.TabIndex = 12;
             this.grpChitietthietbithue.TabStop = false;
             this.grpChitietthietbithue.Text = "Chi tiết thiết bị thuê";
-            // 
-            // btnXoa
-            // 
-            this.btnXoa.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btnXoa.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXoa.Location = new System.Drawing.Point(616, 219);
-            this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(93, 39);
-            this.btnXoa.TabIndex = 16;
-            this.btnXoa.Text = "Xóa";
-            this.btnXoa.UseVisualStyleBackColor = false;
-            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // dgvChitietthietbithue
             // 
@@ -320,11 +305,11 @@
             this.btnLammoi.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLammoi.Location = new System.Drawing.Point(464, 563);
             this.btnLammoi.Name = "btnLammoi";
-            this.btnLammoi.Size = new System.Drawing.Size(117, 46);
+            this.btnLammoi.Size = new System.Drawing.Size(157, 46);
             this.btnLammoi.TabIndex = 13;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = false;
-            this.btnLammoi.Click += new System.EventHandler(this.btnLamMoi_Click);
+            this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
             // 
             // btnLuudondatthue
             // 
@@ -348,7 +333,7 @@
             this.btnHuydondat.TabIndex = 15;
             this.btnHuydondat.Text = "Hủy đơn đặt";
             this.btnHuydondat.UseVisualStyleBackColor = false;
-            this.btnHuydondat.Click += new System.EventHandler(this.btnHuyDon_Click);
+            this.btnHuydondat.Click += new System.EventHandler(this.btnHuydondat_Click);
             // 
             // txtTongtiendatthue
             // 
@@ -411,7 +396,6 @@
         private System.Windows.Forms.MaskedTextBox mskNgaytra;
         private System.Windows.Forms.MaskedTextBox mskNgaythue;
         private System.Windows.Forms.ComboBox cboNhanvien;
-        private System.Windows.Forms.ComboBox cboKhachthue;
         private System.Windows.Forms.ComboBox cboThietbi;
         private System.Windows.Forms.GroupBox grpChonthietbivakiemtralichtr;
         private System.Windows.Forms.Label lblDongiacuthe;
@@ -427,7 +411,7 @@
         private System.Windows.Forms.Button btnHuydondat;
         private System.Windows.Forms.TextBox txtDongia;
         private System.Windows.Forms.TextBox txtTongtiendatthue;
-        private System.Windows.Forms.Button btnXoa;
         private System.Windows.Forms.Button btnDong;
+        private System.Windows.Forms.TextBox txtKhachthue;
     }
 }
