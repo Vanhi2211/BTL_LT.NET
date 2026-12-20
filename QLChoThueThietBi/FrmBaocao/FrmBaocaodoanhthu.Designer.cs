@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
@@ -191,7 +191,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(117, 281);
+            this.label6.Location = new System.Drawing.Point(118, 271);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(134, 20);
             this.label6.TabIndex = 18;
@@ -200,10 +200,10 @@
             // btnThongke
             // 
             this.btnThongke.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnThongke.Location = new System.Drawing.Point(130, 696);
+            this.btnThongke.Location = new System.Drawing.Point(117, 696);
             this.btnThongke.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnThongke.Name = "btnThongke";
-            this.btnThongke.Size = new System.Drawing.Size(83, 54);
+            this.btnThongke.Size = new System.Drawing.Size(135, 54);
             this.btnThongke.TabIndex = 32;
             this.btnThongke.Text = "Thống kê";
             this.btnThongke.UseVisualStyleBackColor = false;
@@ -212,10 +212,10 @@
             // btnInra
             // 
             this.btnInra.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnInra.Location = new System.Drawing.Point(324, 688);
+            this.btnInra.Location = new System.Drawing.Point(295, 696);
             this.btnInra.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnInra.Name = "btnInra";
-            this.btnInra.Size = new System.Drawing.Size(83, 54);
+            this.btnInra.Size = new System.Drawing.Size(136, 54);
             this.btnInra.TabIndex = 33;
             this.btnInra.Text = "In ra";
             this.btnInra.UseVisualStyleBackColor = false;
@@ -224,10 +224,10 @@
             // btnLammoi
             // 
             this.btnLammoi.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnLammoi.Location = new System.Drawing.Point(526, 688);
+            this.btnLammoi.Location = new System.Drawing.Point(474, 696);
             this.btnLammoi.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnLammoi.Name = "btnLammoi";
-            this.btnLammoi.Size = new System.Drawing.Size(83, 54);
+            this.btnLammoi.Size = new System.Drawing.Size(138, 54);
             this.btnLammoi.TabIndex = 35;
             this.btnLammoi.Text = "Làm mới ";
             this.btnLammoi.UseVisualStyleBackColor = false;
@@ -236,10 +236,10 @@
             // btnDong
             // 
             this.btnDong.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnDong.Location = new System.Drawing.Point(922, 688);
+            this.btnDong.Location = new System.Drawing.Point(854, 696);
             this.btnDong.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnDong.Name = "btnDong";
-            this.btnDong.Size = new System.Drawing.Size(83, 54);
+            this.btnDong.Size = new System.Drawing.Size(152, 54);
             this.btnDong.TabIndex = 36;
             this.btnDong.Text = "Đóng";
             this.btnDong.UseVisualStyleBackColor = false;
@@ -248,10 +248,10 @@
             // btnLuu
             // 
             this.btnLuu.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnLuu.Location = new System.Drawing.Point(726, 688);
+            this.btnLuu.Location = new System.Drawing.Point(664, 696);
             this.btnLuu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnLuu.Name = "btnLuu";
-            this.btnLuu.Size = new System.Drawing.Size(83, 54);
+            this.btnLuu.Size = new System.Drawing.Size(143, 54);
             this.btnLuu.TabIndex = 37;
             this.btnLuu.Text = "Lưu";
             this.btnLuu.UseVisualStyleBackColor = false;
@@ -271,28 +271,28 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(122, 314);
+            this.dataGridView1.Location = new System.Drawing.Point(117, 293);
             this.dataGridView1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(885, 131);
+            this.dataGridView1.Size = new System.Drawing.Size(885, 154);
             this.dataGridView1.TabIndex = 39;
             // 
             // chartbaocaodoanhthu
             // 
-            chartArea1.Name = "ChartArea1";
-            this.chartbaocaodoanhthu.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.chartbaocaodoanhthu.Legends.Add(legend1);
-            this.chartbaocaodoanhthu.Location = new System.Drawing.Point(122, 451);
+            chartArea2.Name = "ChartArea1";
+            this.chartbaocaodoanhthu.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.chartbaocaodoanhthu.Legends.Add(legend2);
+            this.chartbaocaodoanhthu.Location = new System.Drawing.Point(117, 451);
             this.chartbaocaodoanhthu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.chartbaocaodoanhthu.Name = "chartbaocaodoanhthu";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            this.chartbaocaodoanhthu.Series.Add(series1);
-            this.chartbaocaodoanhthu.Size = new System.Drawing.Size(885, 216);
+            series2.ChartArea = "ChartArea1";
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            this.chartbaocaodoanhthu.Series.Add(series2);
+            this.chartbaocaodoanhthu.Size = new System.Drawing.Size(885, 241);
             this.chartbaocaodoanhthu.TabIndex = 40;
             this.chartbaocaodoanhthu.Text = "chart1";
             // 

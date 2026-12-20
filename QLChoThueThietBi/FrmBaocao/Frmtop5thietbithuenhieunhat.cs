@@ -191,8 +191,7 @@ namespace QLChoThueThietBi.FrmBaocao
                 Series series = new Series("Số lượt thuê");
                 series.ChartType = SeriesChartType.Column;
                 series.IsValueShownAsLabel = true;
-                series.Label = "#VALY";
-                series.LegendText = "#VALX";
+                series.LegendText = "số lượt thuê";
 
                 if (tblTop5 != null)
                 {

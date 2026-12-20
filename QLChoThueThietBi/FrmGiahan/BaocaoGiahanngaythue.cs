@@ -298,16 +298,6 @@ namespace QLChoThueThietBi.FrmGiahan
             KhoiTaoKetNoiVaCombo();
         }
 
-        private void btntimkiem_Click(object sender, EventArgs e)
-        {
-            if (cboMaDon.SelectedIndex == -1 || cboMaDon.SelectedValue == null || cboMaDon.SelectedValue is DataRowView)
-            {
-                MessageBox.Show("Chọn mã đơn cần tìm.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            TaiThongTinDon(cboMaDon.SelectedValue.ToString());
-        }
-
         private void btndong_Click(object sender, EventArgs e)
         {
             Close();
