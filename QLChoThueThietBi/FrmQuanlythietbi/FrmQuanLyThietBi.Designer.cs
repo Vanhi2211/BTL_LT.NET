@@ -62,6 +62,9 @@
             this.dgridThietbi = new System.Windows.Forms.DataGridView();
             this.btnTimkiem = new System.Windows.Forms.Button();
             this.txtTimkiem = new System.Windows.Forms.TextBox();
+            this.lblPhihuhong = new System.Windows.Forms.Label();
+            this.txtPhihuhong = new System.Windows.Forms.TextBox();
+            this.lblVnđphihuhong = new System.Windows.Forms.Label();
             this.grpThongTin.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAnhthietbi)).BeginInit();
             this.grpDanhSach.SuspendLayout();
@@ -70,6 +73,9 @@
             // 
             // grpThongTin
             // 
+            this.grpThongTin.Controls.Add(this.lblVnđphihuhong);
+            this.grpThongTin.Controls.Add(this.txtPhihuhong);
+            this.grpThongTin.Controls.Add(this.lblPhihuhong);
             this.grpThongTin.Controls.Add(this.label2);
             this.grpThongTin.Controls.Add(this.lblVnđ);
             this.grpThongTin.Controls.Add(this.btnXoa);
@@ -182,7 +188,7 @@
             // 
             // txtMota
             // 
-            this.txtMota.Location = new System.Drawing.Point(736, 192);
+            this.txtMota.Location = new System.Drawing.Point(736, 184);
             this.txtMota.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtMota.Name = "txtMota";
             this.txtMota.Size = new System.Drawing.Size(201, 33);
@@ -274,7 +280,7 @@
             // 
             this.lblMoTa.AutoSize = true;
             this.lblMoTa.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMoTa.Location = new System.Drawing.Point(587, 200);
+            this.lblMoTa.Location = new System.Drawing.Point(587, 186);
             this.lblMoTa.Name = "lblMoTa";
             this.lblMoTa.Size = new System.Drawing.Size(72, 25);
             this.lblMoTa.TabIndex = 5;
@@ -455,6 +461,34 @@
             this.txtTimkiem.Size = new System.Drawing.Size(225, 33);
             this.txtTimkiem.TabIndex = 0;
             // 
+            // lblPhihuhong
+            // 
+            this.lblPhihuhong.AutoSize = true;
+            this.lblPhihuhong.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPhihuhong.Location = new System.Drawing.Point(587, 251);
+            this.lblPhihuhong.Name = "lblPhihuhong";
+            this.lblPhihuhong.Size = new System.Drawing.Size(115, 25);
+            this.lblPhihuhong.TabIndex = 24;
+            this.lblPhihuhong.Text = "Phí hư hỏng";
+            // 
+            // txtPhihuhong
+            // 
+            this.txtPhihuhong.Location = new System.Drawing.Point(736, 248);
+            this.txtPhihuhong.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtPhihuhong.Name = "txtPhihuhong";
+            this.txtPhihuhong.Size = new System.Drawing.Size(201, 33);
+            this.txtPhihuhong.TabIndex = 25;
+            // 
+            // lblVnđphihuhong
+            // 
+            this.lblVnđphihuhong.AutoSize = true;
+            this.lblVnđphihuhong.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVnđphihuhong.Location = new System.Drawing.Point(943, 256);
+            this.lblVnđphihuhong.Name = "lblVnđphihuhong";
+            this.lblVnđphihuhong.Size = new System.Drawing.Size(59, 25);
+            this.lblVnđphihuhong.TabIndex = 26;
+            this.lblVnđphihuhong.Text = "VNĐ";
+            // 
             // FrmQuanLyThietBi
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -515,5 +549,8 @@
         private System.Windows.Forms.Label lblVnđ;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblPhiTraTre;
+        private System.Windows.Forms.TextBox txtPhihuhong;
+        private System.Windows.Forms.Label lblPhihuhong;
+        private System.Windows.Forms.Label lblVnđphihuhong;
     }
 }

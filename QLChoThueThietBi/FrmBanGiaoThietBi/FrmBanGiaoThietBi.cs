@@ -36,6 +36,8 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
         private void cboMadon_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (isLoading) return;
+            btnXacNhan.Enabled = true;
+
             if (cboMadon.SelectedValue == null || cboMadon.SelectedValue is DataRowView)
                 return;
 
@@ -97,21 +99,6 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             return "BG" + DateTime.Now.ToString("HHmmss");
         }
 
-        private bool LayPhiHuHongHopLe(out decimal phiHuHong)
-        {
-            phiHuHong = 0;
-            string raw = txtPhihuhong.Text.Trim();
-            if (string.IsNullOrEmpty(raw))
-                return true;
-
-            if (!decimal.TryParse(raw, out phiHuHong) || phiHuHong < 0)
-            {
-                MessageBox.Show("Phí hư hỏng phải là số >= 0!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtPhihuhong.Focus();
-                return false;
-            }
-            return true;
-        }
         private void btnKiemTra_Click(object sender, EventArgs e)
         {
             string maDon = cboMadon.Text.Trim();
@@ -183,25 +170,36 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             }
 
             string maDon = cboMadon.Text.Trim().Replace("'", "''");
-            DataTable dtBG = Functions.GetDataToTable("SELECT TOP 1 MaBanGiao FROM tblBanGiao WHERE MaDonDat = N'" + maDon + "'");
+            DataTable dtBG = Functions.GetDataToTable(
+                "SELECT TOP 1 MaBanGiao FROM tblBanGiao WHERE LTRIM(RTRIM(MaDonDat)) = N'" + maDon + "'");
             if (dtBG != null && dtBG.Rows.Count > 0)
             {
                 string maBGCu = dtBG.Rows[0]["MaBanGiao"].ToString();
                 MessageBox.Show(
                     "Đơn " + maDon + " đã được bàn giao trước đó (Mã phiếu: " + maBGCu + ").",
-                    "Cảnh báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
+                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 btnXacNhan.Enabled = false;
                 return;
             }
 
+            foreach (DataRow row in tblChiTiet.Rows)
+            {
+                string maTB = row["MaTB"]?.ToString().Trim() ?? "";
+                if (string.IsNullOrEmpty(maTB)) continue;
+
+                string tt = Functions.GetFieldValues(
+                    "SELECT TinhTrang FROM tblThietBi WHERE MaTB = N'" + maTB.Replace("'", "''") + "'").Trim();
+
+                if (!string.Equals(tt, "Sẵn sàng", StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show("Thiết bị " + maTB + " đang ở trạng thái '" + tt + "', không thể bàn giao!",
+                        "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+
             string maNV = txtNhanvienbangiao.Text.Trim().Replace("'", "''");
             string ghiChu = txtGhichu.Text.Trim().Replace("'", "''");
-
-            if (!LayPhiHuHongHopLe(out decimal phiHuHong))
-                return;
 
             if (string.IsNullOrEmpty(maNV))
             {
@@ -210,12 +208,19 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
                 return;
             }
 
-            // Nếu người dùng nhập tên NV thay vì mã NV thì thử quy đổi sang MaNV
-            if (!string.IsNullOrEmpty(maNV) && !Functions.CheckKey("SELECT MaNV FROM tblTaiKhoan WHERE MaNV = N'" + maNV + "'"))
+            if (!Functions.CheckKey("SELECT MaNV FROM tblTaiKhoan WHERE MaNV = N'" + maNV + "'"))
             {
                 string maNVTim = Functions.GetFieldValues("SELECT MaNV FROM tblTaiKhoan WHERE TenNV = N'" + maNV + "'");
                 if (!string.IsNullOrEmpty(maNVTim))
+                {
                     maNV = maNVTim.Replace("'", "''");
+                }
+                else
+                {
+                    MessageBox.Show("Mã nhân viên '" + maNV + "' không tồn tại trong hệ thống!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtNhanvienbangiao.Focus();
+                    return;
+                }
             }
 
             if (MessageBox.Show("Xác nhận bàn giao thiết bị cho đơn " + maDon + "?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK)
@@ -223,29 +228,21 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
 
             string maBG = TaoMaBanGiao();
             string ngayBG = dtpNgaybangiao.Value.ToString("yyyy-MM-dd HH:mm:ss");
-            string maNVSql = "N'" + maNV + "'";
 
             string sqlInsert = "INSERT INTO tblBanGiao(MaBanGiao, MaDonDat, MaNV, NgayBanGiao, GhiChu) VALUES(" +
                                "N'" + maBG + "'," +
                                "N'" + maDon + "'," +
-                               maNVSql + "," +
+                               "N'" + maNV + "'," +
                                "'" + ngayBG + "'," +
                                "N'" + ghiChu + "')";
-
             Functions.RunSql(sqlInsert);
-
-            string phiSql = phiHuHong.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
             foreach (DataRow row in tblChiTiet.Rows)
             {
                 string maTB = row["MaTB"]?.ToString().Trim() ?? "";
                 if (string.IsNullOrEmpty(maTB)) continue;
 
-                string sqlUpdateTB = "UPDATE tblThietBi SET " +
-                                     "TinhTrang = N'Đang thuê', " +
-                                     "PhiHuHong = " + phiSql + " " +
-                                     "WHERE MaTB = N'" + maTB.Replace("'", "''") + "'";
-                Functions.RunSql(sqlUpdateTB);
+                Functions.RunSql("UPDATE tblThietBi SET TinhTrang = N'Đang thuê' WHERE MaTB = N'" + maTB.Replace("'", "''") + "'");
             }
 
             MessageBox.Show("Xác nhận bàn giao thiết bị thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -257,6 +254,7 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             XoaThongTinDon();
             txtNhanvienbangiao.Text = "";
             dtpNgaybangiao.Value = DateTime.Now;
+            btnXacNhan.Enabled = true;
         }
         private void btnHuy_Click(object sender, EventArgs e)
         {
@@ -278,10 +276,6 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
         private void btnDong_Click(object sender, EventArgs e)
         {
             this.Close();
-        }
-
-        private void label4_Click(object sender, EventArgs e)
-        {
         }
     }
 }

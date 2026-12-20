@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
-            this.btntimkiem = new System.Windows.Forms.Button();
             this.btndong = new System.Windows.Forms.Button();
             this.btnlammoi = new System.Windows.Forms.Button();
             this.btnkiemtra = new System.Windows.Forms.Button();
@@ -66,25 +65,13 @@
             this.dataGridView2.Size = new System.Drawing.Size(885, 275);
             this.dataGridView2.TabIndex = 60;
             // 
-            // btntimkiem
-            // 
-            this.btntimkiem.BackColor = System.Drawing.Color.SkyBlue;
-            this.btntimkiem.Location = new System.Drawing.Point(706, 677);
-            this.btntimkiem.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.btntimkiem.Name = "btntimkiem";
-            this.btntimkiem.Size = new System.Drawing.Size(93, 68);
-            this.btntimkiem.TabIndex = 59;
-            this.btntimkiem.Text = "Tìm kiếm";
-            this.btntimkiem.UseVisualStyleBackColor = false;
-            this.btntimkiem.Click += new System.EventHandler(this.btntimkiem_Click);
-            // 
             // btndong
             // 
             this.btndong.BackColor = System.Drawing.Color.SkyBlue;
-            this.btndong.Location = new System.Drawing.Point(883, 677);
+            this.btndong.Location = new System.Drawing.Point(849, 677);
             this.btndong.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btndong.Name = "btndong";
-            this.btndong.Size = new System.Drawing.Size(93, 68);
+            this.btndong.Size = new System.Drawing.Size(127, 68);
             this.btndong.TabIndex = 58;
             this.btndong.Text = "Đóng";
             this.btndong.UseVisualStyleBackColor = false;
@@ -93,10 +80,10 @@
             // btnlammoi
             // 
             this.btnlammoi.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnlammoi.Location = new System.Drawing.Point(530, 677);
+            this.btnlammoi.Location = new System.Drawing.Point(597, 677);
             this.btnlammoi.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnlammoi.Name = "btnlammoi";
-            this.btnlammoi.Size = new System.Drawing.Size(93, 68);
+            this.btnlammoi.Size = new System.Drawing.Size(140, 68);
             this.btnlammoi.TabIndex = 57;
             this.btnlammoi.Text = "Làm mới";
             this.btnlammoi.UseVisualStyleBackColor = false;
@@ -105,10 +92,10 @@
             // btnkiemtra
             // 
             this.btnkiemtra.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnkiemtra.Location = new System.Drawing.Point(342, 677);
+            this.btnkiemtra.Location = new System.Drawing.Point(352, 677);
             this.btnkiemtra.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnkiemtra.Name = "btnkiemtra";
-            this.btnkiemtra.Size = new System.Drawing.Size(124, 68);
+            this.btnkiemtra.Size = new System.Drawing.Size(131, 68);
             this.btnkiemtra.TabIndex = 56;
             this.btnkiemtra.Text = "Kiểm tra lịch trống";
             this.btnkiemtra.UseVisualStyleBackColor = false;
@@ -117,10 +104,10 @@
             // btngiahan
             // 
             this.btngiahan.BackColor = System.Drawing.Color.SkyBlue;
-            this.btngiahan.Location = new System.Drawing.Point(170, 677);
+            this.btngiahan.Location = new System.Drawing.Point(91, 677);
             this.btngiahan.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btngiahan.Name = "btngiahan";
-            this.btngiahan.Size = new System.Drawing.Size(93, 68);
+            this.btngiahan.Size = new System.Drawing.Size(138, 68);
             this.btngiahan.TabIndex = 55;
             this.btngiahan.Text = "Gia hạn";
             this.btngiahan.UseVisualStyleBackColor = false;
@@ -137,7 +124,7 @@
             // 
             // mskngaytrahientai
             // 
-            this.mskngaytrahientai.Location = new System.Drawing.Point(495, 39);
+            this.mskngaytrahientai.Location = new System.Drawing.Point(566, 41);
             this.mskngaytrahientai.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.mskngaytrahientai.Mask = "00/00/0000";
             this.mskngaytrahientai.Name = "mskngaytrahientai";
@@ -215,10 +202,10 @@
             // 
             // txttrangthaidonthue
             // 
-            this.txttrangthaidonthue.Location = new System.Drawing.Point(540, 81);
+            this.txttrangthaidonthue.Location = new System.Drawing.Point(566, 85);
             this.txttrangthaidonthue.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txttrangthaidonthue.Name = "txttrangthaidonthue";
-            this.txttrangthaidonthue.Size = new System.Drawing.Size(202, 26);
+            this.txttrangthaidonthue.Size = new System.Drawing.Size(164, 26);
             this.txttrangthaidonthue.TabIndex = 13;
             // 
             // txttenkhachhang
@@ -293,10 +280,9 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1065, 745);
+            this.ClientSize = new System.Drawing.Size(1065, 752);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.dataGridView2);
-            this.Controls.Add(this.btntimkiem);
             this.Controls.Add(this.btndong);
             this.Controls.Add(this.btnlammoi);
             this.Controls.Add(this.btnkiemtra);
@@ -306,7 +292,6 @@
             this.Controls.Add(this.label8);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "BaocaoGiahanngaythue";
-            this.Text = "BaocaoGiahanngaythue";
             this.Load += new System.EventHandler(this.BaocaoGiahanngaythue_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.groupBox2.ResumeLayout(false);
@@ -321,7 +306,6 @@
         #endregion
 
         private System.Windows.Forms.DataGridView dataGridView2;
-        private System.Windows.Forms.Button btntimkiem;
         private System.Windows.Forms.Button btndong;
         private System.Windows.Forms.Button btnlammoi;
         private System.Windows.Forms.Button btnkiemtra;

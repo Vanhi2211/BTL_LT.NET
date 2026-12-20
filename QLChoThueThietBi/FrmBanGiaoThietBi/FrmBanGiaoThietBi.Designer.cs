@@ -50,9 +50,6 @@
             this.btnXacNhan = new System.Windows.Forms.Button();
             this.btnHuy = new System.Windows.Forms.Button();
             this.btnDong = new System.Windows.Forms.Button();
-            this.lblPhihuhong = new System.Windows.Forms.Label();
-            this.txtPhihuhong = new System.Windows.Forms.TextBox();
-            this.lblVnđ = new System.Windows.Forms.Label();
             this.grpThongTinDon.SuspendLayout();
             this.grpChiTiet.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgridChiTietBanGiao)).BeginInit();
@@ -72,9 +69,6 @@
             // 
             // grpThongTinDon
             // 
-            this.grpThongTinDon.Controls.Add(this.lblVnđ);
-            this.grpThongTinDon.Controls.Add(this.txtPhihuhong);
-            this.grpThongTinDon.Controls.Add(this.lblPhihuhong);
             this.grpThongTinDon.Controls.Add(this.lblDen);
             this.grpThongTinDon.Controls.Add(this.txtNgayketthuc);
             this.grpThongTinDon.Controls.Add(this.txtNgaybatdau);
@@ -183,7 +177,7 @@
             this.lblNgayBanGiao.Size = new System.Drawing.Size(139, 25);
             this.lblNgayBanGiao.TabIndex = 2;
             this.lblNgayBanGiao.Text = "Ngày bàn giao";
-            this.lblNgayBanGiao.Click += new System.EventHandler(this.label4_Click);
+            //this.lblNgayBanGiao.Click += new System.EventHandler(this.label4_Click);
             // 
             // lblKhachThue
             // 
@@ -298,31 +292,6 @@
             this.btnDong.UseVisualStyleBackColor = false;
             this.btnDong.Click += new System.EventHandler(this.btnDong_Click);
             // 
-            // lblPhihuhong
-            // 
-            this.lblPhihuhong.AutoSize = true;
-            this.lblPhihuhong.Location = new System.Drawing.Point(526, 197);
-            this.lblPhihuhong.Name = "lblPhihuhong";
-            this.lblPhihuhong.Size = new System.Drawing.Size(115, 25);
-            this.lblPhihuhong.TabIndex = 12;
-            this.lblPhihuhong.Text = "Phí hư hỏng";
-            // 
-            // txtPhihuhong
-            // 
-            this.txtPhihuhong.Location = new System.Drawing.Point(724, 197);
-            this.txtPhihuhong.Name = "txtPhihuhong";
-            this.txtPhihuhong.Size = new System.Drawing.Size(231, 33);
-            this.txtPhihuhong.TabIndex = 13;
-            // 
-            // lblVnđ
-            // 
-            this.lblVnđ.AutoSize = true;
-            this.lblVnđ.Location = new System.Drawing.Point(961, 201);
-            this.lblVnđ.Name = "lblVnđ";
-            this.lblVnđ.Size = new System.Drawing.Size(59, 25);
-            this.lblVnđ.TabIndex = 14;
-            this.lblVnđ.Text = "VNĐ";
-            // 
             // FrmBanGiaoThietBi
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -374,8 +343,5 @@
         private System.Windows.Forms.Label lblNgayThue;
         private System.Windows.Forms.Button btnDong;
         private System.Windows.Forms.Label lblDen;
-        private System.Windows.Forms.Label lblVnđ;
-        private System.Windows.Forms.TextBox txtPhihuhong;
-        private System.Windows.Forms.Label lblPhihuhong;
     }
 }

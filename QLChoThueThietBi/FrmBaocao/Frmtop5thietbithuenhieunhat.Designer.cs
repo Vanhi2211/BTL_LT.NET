@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.label8 = new System.Windows.Forms.Label();
             this.btndong = new System.Windows.Forms.Button();
@@ -77,9 +77,9 @@
             // btndong
             // 
             this.btndong.BackColor = System.Drawing.Color.SkyBlue;
-            this.btndong.Location = new System.Drawing.Point(787, 711);
+            this.btndong.Location = new System.Drawing.Point(889, 710);
             this.btndong.Name = "btndong";
-            this.btndong.Size = new System.Drawing.Size(83, 54);
+            this.btndong.Size = new System.Drawing.Size(140, 54);
             this.btndong.TabIndex = 47;
             this.btndong.Text = "Đóng";
             this.btndong.UseVisualStyleBackColor = false;
@@ -87,9 +87,9 @@
             // btnlammoi
             // 
             this.btnlammoi.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnlammoi.Location = new System.Drawing.Point(605, 710);
+            this.btnlammoi.Location = new System.Drawing.Point(633, 711);
             this.btnlammoi.Name = "btnlammoi";
-            this.btnlammoi.Size = new System.Drawing.Size(83, 54);
+            this.btnlammoi.Size = new System.Drawing.Size(147, 54);
             this.btnlammoi.TabIndex = 46;
             this.btnlammoi.Text = "Làm mới ";
             this.btnlammoi.UseVisualStyleBackColor = false;
@@ -97,9 +97,9 @@
             // btninra
             // 
             this.btninra.BackColor = System.Drawing.Color.SkyBlue;
-            this.btninra.Location = new System.Drawing.Point(400, 710);
+            this.btninra.Location = new System.Drawing.Point(380, 711);
             this.btninra.Name = "btninra";
-            this.btninra.Size = new System.Drawing.Size(83, 54);
+            this.btninra.Size = new System.Drawing.Size(143, 54);
             this.btninra.TabIndex = 45;
             this.btninra.Text = "In ra";
             this.btninra.UseVisualStyleBackColor = false;
@@ -203,25 +203,25 @@
             // btnluu
             // 
             this.btnluu.BackColor = System.Drawing.Color.SkyBlue;
-            this.btnluu.Location = new System.Drawing.Point(214, 710);
+            this.btnluu.Location = new System.Drawing.Point(144, 710);
             this.btnluu.Name = "btnluu";
-            this.btnluu.Size = new System.Drawing.Size(83, 54);
+            this.btnluu.Size = new System.Drawing.Size(136, 54);
             this.btnluu.TabIndex = 44;
             this.btnluu.Text = "Lưu";
             this.btnluu.UseVisualStyleBackColor = false;
             // 
             // charttop5
             // 
-            chartArea2.Name = "ChartArea1";
-            this.charttop5.ChartAreas.Add(chartArea2);
-            legend2.Name = "Legend1";
-            this.charttop5.Legends.Add(legend2);
+            chartArea1.Name = "ChartArea1";
+            this.charttop5.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.charttop5.Legends.Add(legend1);
             this.charttop5.Location = new System.Drawing.Point(144, 430);
             this.charttop5.Name = "charttop5";
-            series2.ChartArea = "ChartArea1";
-            series2.Legend = "Legend1";
-            series2.Name = "Series1";
-            this.charttop5.Series.Add(series2);
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            this.charttop5.Series.Add(series1);
             this.charttop5.Size = new System.Drawing.Size(885, 256);
             this.charttop5.TabIndex = 51;
             this.charttop5.Text = "chart1";
