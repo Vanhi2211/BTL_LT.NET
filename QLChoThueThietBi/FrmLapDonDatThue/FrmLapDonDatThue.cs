@@ -8,11 +8,7 @@ using System.Windows.Forms;
 
 namespace QLChoThueThietBi.FrmLapDonDatThue
 {
-    public static class SessionContext
-    {
-        public static string CurrentUserId { get; set; } = string.Empty;
-        public static string CurrentRole { get; set; } = "Admin"; // Admin | NhanVienKho | NhanVienChoThue | KeToan
-    }
+    
 
     public partial class FrmLapDonDatThue : Form
     {
@@ -75,6 +71,11 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
                 MessageBox.Show("Lỗi tải dữ liệu form: " + ex.Message, "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+        public static class SessionContext
+        {
+            public static string CurrentUserId { get; set; } = string.Empty;
+            public static string CurrentRole { get; set; } = "Admin"; // Admin | NhanVienKho | NhanVienChoThue | KeToan
         }
 
         private void EnsureConnected()
