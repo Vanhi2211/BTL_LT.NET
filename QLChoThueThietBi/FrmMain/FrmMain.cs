@@ -46,59 +46,39 @@ namespace QLChoThueThietBi
         }
         private void Phanquyenmenu()
         {
-            if(Phiendangnhap.DaDangNhap()==false)
+            // Nếu chưa đăng nhập
+            if (Phiendangnhap.DaDangNhap() == false)
             {
                 mnuDanhmuc.Enabled = false;
                 mnuDichvu.Enabled = false;
                 mnuBaocao.Enabled = false;
                 mnuQuanlytaikhoan.Enabled = false;
+
                 mnuDangxuat.Enabled = false;
                 mnuDangnhap.Enabled = true;
-                MessageBox.Show("Hệ thống quản lý cho thuê thiết bị - Chưa đăng nhập", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                MessageBox.Show(
+                    "Hệ thống quản lý cho thuê thiết bị - Chưa đăng nhập",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
                 return;
             }
+
+            // Đã đăng nhập: tất cả nhân viên đều được xem
+            mnuDanhmuc.Enabled = true;
+            mnuDichvu.Enabled = true;
+            mnuBaocao.Enabled = true;
+
+            // Chỉ Admin được quản lý tài khoản
+            mnuQuanlytaikhoan.Enabled = Phanquyen.Admin();
+
             mnuDangnhap.Enabled = false;
             mnuDangxuat.Enabled = true;
-
-        if(Phanquyen.Admin()==true)
-            {
-                mnuDanhmuc.Enabled = true;
-                mnuDichvu.Enabled = true;
-                mnuBaocao.Enabled = true;
-                mnuQuanlytaikhoan.Enabled = true;
-            }
-            else if (Phanquyen.Nhanvienkho() == true)
-            {
-                mnuDanhmuc.Enabled = true;
-                mnuDichvu.Enabled = true;
-                mnuBaocao.Enabled = false;
-                mnuQuanlytaikhoan.Enabled = false;
-            }
-            else if (Phanquyen.Nhanvienchothue() == true)
-            {
-                mnuDanhmuc.Enabled = true;
-                mnuDichvu.Enabled = true;
-                mnuBaocao.Enabled = false;
-                mnuQuanlytaikhoan.Enabled = false;
-            }
-            else if (Phanquyen.Ketoan() == true)
-            {
-                mnuDanhmuc.Enabled = false;
-                mnuDichvu.Enabled = false;
-                mnuBaocao.Enabled = true;
-                mnuQuanlytaikhoan.Enabled = false;
-            }
-            else
-            {
-                mnuDanhmuc.Enabled = false;
-                mnuDichvu.Enabled = false;
-                mnuBaocao.Enabled = false;
-                mnuQuanlytaikhoan.Enabled = false;
-            }
-
-
         }
-        
+
         private void CenterMenu()
         {
             if (mnuTrangchu == null)
@@ -228,7 +208,7 @@ namespace QLChoThueThietBi
         {
            
             FrmDangNhap.FrmDangNhap a = new FrmDangNhap.FrmDangNhap();
-            a.Show();
+            a.ShowDialog();
             Phanquyenmenu();
             Hienthithongtindangnhap();
             CenterMenu();
@@ -249,7 +229,7 @@ namespace QLChoThueThietBi
                 Phiendangnhap.DangXuat();
                 Phanquyenmenu();
                 Hienthithongtindangnhap();
-                this.Close();
+               
             }
         }
 
