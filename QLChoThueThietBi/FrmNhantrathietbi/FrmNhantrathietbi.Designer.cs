@@ -58,6 +58,8 @@
             this.lblNgaytrathucte = new System.Windows.Forms.Label();
             this.lblNgayhentra = new System.Windows.Forms.Label();
             this.grbThongtinnhantrathietbi = new System.Windows.Forms.GroupBox();
+            this.txtSongaytre = new System.Windows.Forms.TextBox();
+            this.lblSongaytre = new System.Windows.Forms.Label();
             this.lblPhihuhong = new System.Windows.Forms.Label();
             this.txtPhitratre = new System.Windows.Forms.TextBox();
             this.cbTinhtrangthietbi = new System.Windows.Forms.ComboBox();
@@ -88,8 +90,8 @@
             this.datagridviewChitietthietbitra = new System.Windows.Forms.DataGridView();
             this.lblChitietthietbitra = new System.Windows.Forms.Label();
             this.lblNhantrathietbi = new System.Windows.Forms.Label();
-            this.lblSongaytre = new System.Windows.Forms.Label();
-            this.txtSongaytre = new System.Windows.Forms.TextBox();
+            this.lblNgayhentragoc = new System.Windows.Forms.Label();
+            this.mskNgayhentragoc = new System.Windows.Forms.MaskedTextBox();
             this.groupBox1.SuspendLayout();
             this.grbThongtinnhantrathietbi.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.datagridviewChitietthietbitra)).BeginInit();
@@ -319,7 +321,7 @@
             // txtTenkhachhang
             // 
             this.txtTenkhachhang.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.txtTenkhachhang.Location = new System.Drawing.Point(162, 135);
+            this.txtTenkhachhang.Location = new System.Drawing.Point(213, 135);
             this.txtTenkhachhang.Name = "txtTenkhachhang";
             this.txtTenkhachhang.Size = new System.Drawing.Size(210, 31);
             this.txtTenkhachhang.TabIndex = 22;
@@ -357,14 +359,16 @@
             // 
             this.lblNgayhentra.AutoSize = true;
             this.lblNgayhentra.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNgayhentra.Location = new System.Drawing.Point(11, 178);
+            this.lblNgayhentra.Location = new System.Drawing.Point(11, 221);
             this.lblNgayhentra.Name = "lblNgayhentra";
-            this.lblNgayhentra.Size = new System.Drawing.Size(114, 25);
+            this.lblNgayhentra.Size = new System.Drawing.Size(196, 25);
             this.lblNgayhentra.TabIndex = 17;
-            this.lblNgayhentra.Text = "Ngày hẹn trả";
+            this.lblNgayhentra.Text = "Ngày hẹn trả cuối cùng";
             // 
             // grbThongtinnhantrathietbi
             // 
+            this.grbThongtinnhantrathietbi.Controls.Add(this.mskNgayhentragoc);
+            this.grbThongtinnhantrathietbi.Controls.Add(this.lblNgayhentragoc);
             this.grbThongtinnhantrathietbi.Controls.Add(this.txtSongaytre);
             this.grbThongtinnhantrathietbi.Controls.Add(this.lblSongaytre);
             this.grbThongtinnhantrathietbi.Controls.Add(this.lblPhihuhong);
@@ -400,6 +404,25 @@
             this.grbThongtinnhantrathietbi.TabIndex = 37;
             this.grbThongtinnhantrathietbi.TabStop = false;
             this.grbThongtinnhantrathietbi.Text = "Thông tin nhận trả thiết bị";
+            // 
+            // txtSongaytre
+            // 
+            this.txtSongaytre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.txtSongaytre.Location = new System.Drawing.Point(626, 259);
+            this.txtSongaytre.Name = "txtSongaytre";
+            this.txtSongaytre.Size = new System.Drawing.Size(210, 31);
+            this.txtSongaytre.TabIndex = 34;
+            this.txtSongaytre.Leave += new System.EventHandler(this.txtSongaytre_Leave);
+            // 
+            // lblSongaytre
+            // 
+            this.lblSongaytre.AutoSize = true;
+            this.lblSongaytre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSongaytre.Location = new System.Drawing.Point(465, 262);
+            this.lblSongaytre.Name = "lblSongaytre";
+            this.lblSongaytre.Size = new System.Drawing.Size(103, 25);
+            this.lblSongaytre.TabIndex = 33;
+            this.lblSongaytre.Text = "Số ngày trễ";
             // 
             // lblPhihuhong
             // 
@@ -460,16 +483,16 @@
             // 
             // txtGhichu
             // 
-            this.txtGhichu.Location = new System.Drawing.Point(162, 268);
+            this.txtGhichu.Location = new System.Drawing.Point(162, 301);
             this.txtGhichu.Multiline = true;
             this.txtGhichu.Name = "txtGhichu";
-            this.txtGhichu.Size = new System.Drawing.Size(271, 89);
+            this.txtGhichu.Size = new System.Drawing.Size(271, 68);
             this.txtGhichu.TabIndex = 26;
             // 
             // txtTiencoc
             // 
             this.txtTiencoc.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.txtTiencoc.Location = new System.Drawing.Point(162, 221);
+            this.txtTiencoc.Location = new System.Drawing.Point(213, 262);
             this.txtTiencoc.Name = "txtTiencoc";
             this.txtTiencoc.Size = new System.Drawing.Size(210, 31);
             this.txtTiencoc.TabIndex = 25;
@@ -478,7 +501,7 @@
             // 
             this.lblGhichu.AutoSize = true;
             this.lblGhichu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGhichu.Location = new System.Drawing.Point(11, 268);
+            this.lblGhichu.Location = new System.Drawing.Point(11, 301);
             this.lblGhichu.Name = "lblGhichu";
             this.lblGhichu.Size = new System.Drawing.Size(71, 25);
             this.lblGhichu.TabIndex = 24;
@@ -488,7 +511,7 @@
             // 
             this.lblTiencoc.AutoSize = true;
             this.lblTiencoc.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTiencoc.Location = new System.Drawing.Point(11, 221);
+            this.lblTiencoc.Location = new System.Drawing.Point(11, 259);
             this.lblTiencoc.Name = "lblTiencoc";
             this.lblTiencoc.Size = new System.Drawing.Size(76, 25);
             this.lblTiencoc.TabIndex = 23;
@@ -498,7 +521,7 @@
             // mskNgayhentra
             // 
             this.mskNgayhentra.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.mskNgayhentra.Location = new System.Drawing.Point(162, 178);
+            this.mskNgayhentra.Location = new System.Drawing.Point(213, 221);
             this.mskNgayhentra.Mask = "00/00/0000";
             this.mskNgayhentra.Name = "mskNgayhentra";
             this.mskNgayhentra.Size = new System.Drawing.Size(210, 31);
@@ -508,7 +531,7 @@
             // txtMabienbantra
             // 
             this.txtMabienbantra.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.txtMabienbantra.Location = new System.Drawing.Point(162, 43);
+            this.txtMabienbantra.Location = new System.Drawing.Point(213, 38);
             this.txtMabienbantra.Name = "txtMabienbantra";
             this.txtMabienbantra.Size = new System.Drawing.Size(210, 31);
             this.txtMabienbantra.TabIndex = 10;
@@ -516,7 +539,7 @@
             // txtManhanvien
             // 
             this.txtManhanvien.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.txtManhanvien.Location = new System.Drawing.Point(162, 89);
+            this.txtManhanvien.Location = new System.Drawing.Point(213, 89);
             this.txtManhanvien.Name = "txtManhanvien";
             this.txtManhanvien.Size = new System.Drawing.Size(210, 31);
             this.txtManhanvien.TabIndex = 9;
@@ -701,24 +724,25 @@
             this.lblNhantrathietbi.TabIndex = 26;
             this.lblNhantrathietbi.Text = "PHIẾU NHẬN TRẢ THIẾT BỊ";
             // 
-            // lblSongaytre
+            // lblNgayhentragoc
             // 
-            this.lblSongaytre.AutoSize = true;
-            this.lblSongaytre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSongaytre.Location = new System.Drawing.Point(465, 262);
-            this.lblSongaytre.Name = "lblSongaytre";
-            this.lblSongaytre.Size = new System.Drawing.Size(103, 25);
-            this.lblSongaytre.TabIndex = 33;
-            this.lblSongaytre.Text = "Số ngày trễ";
+            this.lblNgayhentragoc.AutoSize = true;
+            this.lblNgayhentragoc.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNgayhentragoc.Location = new System.Drawing.Point(11, 178);
+            this.lblNgayhentragoc.Name = "lblNgayhentragoc";
+            this.lblNgayhentragoc.Size = new System.Drawing.Size(184, 25);
+            this.lblNgayhentragoc.TabIndex = 35;
+            this.lblNgayhentragoc.Text = "Ngày hẹn trả ban đầu";
             // 
-            // txtSongaytre
+            // mskNgayhentragoc
             // 
-            this.txtSongaytre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.txtSongaytre.Location = new System.Drawing.Point(626, 259);
-            this.txtSongaytre.Name = "txtSongaytre";
-            this.txtSongaytre.Size = new System.Drawing.Size(210, 31);
-            this.txtSongaytre.TabIndex = 34;
-            this.txtSongaytre.Leave += new System.EventHandler(this.txtSongaytre_Leave);
+            this.mskNgayhentragoc.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.mskNgayhentragoc.Location = new System.Drawing.Point(213, 178);
+            this.mskNgayhentragoc.Mask = "00/00/0000";
+            this.mskNgayhentragoc.Name = "mskNgayhentragoc";
+            this.mskNgayhentragoc.Size = new System.Drawing.Size(210, 31);
+            this.mskNgayhentragoc.TabIndex = 36;
+            this.mskNgayhentragoc.ValidatingType = typeof(System.DateTime);
             // 
             // FrmNhantrathietbi
             // 
@@ -816,5 +840,7 @@
         private System.Windows.Forms.TextBox txtPhitratre;
         private System.Windows.Forms.TextBox txtSongaytre;
         private System.Windows.Forms.Label lblSongaytre;
+        private System.Windows.Forms.MaskedTextBox mskNgayhentragoc;
+        private System.Windows.Forms.Label lblNgayhentragoc;
     }
 }

@@ -40,11 +40,12 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             txtTiencoc.ReadOnly = true;
             mskNgaybangiao.ReadOnly = true;
             mskNgayhentra.ReadOnly = true;
+            mskNgayhentragoc.ReadOnly = true;
 
             // Cho phép nhập thủ công
             txtManhanvien.ReadOnly = false;
             // Tự động tính số ngày trễ và phí trả trễ
-            txtSongaytre.ReadOnly = false;
+            txtSongaytre.ReadOnly = true;
             txtPhitratre.ReadOnly = true;
 
             txtSongaytre.Text = "0";
@@ -140,6 +141,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             datagridviewChitietthietbitra.Columns[5].HeaderText = "Đơn giá";
             datagridviewChitietthietbitra.Columns[6].HeaderText = "Ngày trả thực tế";
             datagridviewChitietthietbitra.Columns[7].HeaderText = "Tình trạng phiếu";
+            datagridviewChitietthietbitra.Columns["TinhTrang"].Visible = false;
 
             datagridviewChitietthietbitra.Columns[5].DefaultCellStyle.Format = "N0";
             datagridviewChitietthietbitra.Columns[6].DefaultCellStyle.Format = "dd/MM/yyyy";
@@ -240,6 +242,12 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             sql = @"SELECT bb.MaBienBanTra,
                    bb.MaNV,
                    kh.TenKH,
+ISNULL(
+    (SELECT MIN(gh.NgayTraBanDau)
+     FROM tblGiaHan gh
+     WHERE gh.MaDonDat = dd.MaDonDat),
+    dd.NgayTra
+) AS NgayHenTraGoc,
                    ISNULL(
     (SELECT MAX(gh.NgayTraMoi)
      FROM tblGiaHan gh
@@ -290,6 +298,9 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
 
                 txtTenkhachhang.Text =
                     row["TenKH"].ToString();
+                mskNgayhentragoc.Text =
+    Convert.ToDateTime(row["NgayHenTraGoc"])
+    .ToString("dd/MM/yyyy");
 
                 mskNgayhentra.Text =
                     Convert.ToDateTime(row["NgayTra"])
@@ -348,7 +359,8 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                     cbTinhtrangthietbi.SelectedItem = "Tốt";
                 }
                 else if (tinhTrang == "Hư hỏng" ||
-                         tinhTrang == "Hỏng/Thiếu nhẹ")
+         tinhTrang == "Hỏng" ||
+         tinhTrang == "Hỏng/Thiếu nhẹ")
                 {
                     cbTinhtrangthietbi.SelectedItem = "Hư hỏng";
                 }
@@ -381,6 +393,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             txtGhichu.Text = "";
 
             mskNgayhentra.Text = "";
+            mskNgayhentragoc.Text = "";
             mskNgaybangiao.Text = "";
             mskNgaytrathucte.Text = "";
 
@@ -424,7 +437,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             // Cho phép nhập thủ công
             txtManhanvien.ReadOnly = false;
             txtGhichu.ReadOnly = false;
-            txtSongaytre.ReadOnly = false;
+            txtSongaytre.ReadOnly = true;
             txtPhitratre.ReadOnly = true;
             txtPhihuhong.ReadOnly = false;
 
@@ -476,8 +489,10 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             sql = @"SELECT bg.MaDonDat,
                    bg.NgayBanGiao,
                    kh.TenKH,
-                   dd.TienCoc,
-                   CASE
+dd.TienCoc,
+ISNULL(MIN(gh.NgayTraBanDau), dd.NgayTra)
+    AS NgayHenTraGoc,
+CASE
                        WHEN MAX(gh.NgayTraMoi) > dd.NgayTra
                        THEN MAX(gh.NgayTraMoi)
                        ELSE dd.NgayTra
@@ -522,6 +537,9 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
                 mskNgaybangiao.Text =
                     Convert.ToDateTime(row["NgayBanGiao"])
                     .ToString("dd/MM/yyyy");
+                mskNgayhentragoc.Text =
+    Convert.ToDateTime(row["NgayHenTraGoc"])
+    .ToString("dd/MM/yyyy");
 
                 mskNgayhentra.Text =
                     Convert.ToDateTime(row["NgayHenTra"])
@@ -620,6 +638,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
 
             datagridviewChitietthietbitra.Columns["HuHong"].ReadOnly =
                 false;
+            datagridviewChitietthietbitra.Columns["HuHong"].Visible = false;
             datagridviewChitietthietbitra.AllowUserToAddRows = false;
         }
         private void TinhPhiTraTre()
@@ -1153,12 +1172,13 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             cbMabangiao.Enabled = false;
 
             mskNgaybangiao.ReadOnly = false;
-            mskNgayhentra.ReadOnly = false;
+            mskNgayhentra.ReadOnly = true;
+            mskNgayhentragoc.ReadOnly = true; 
 
             // Mở các thông tin được phép sửa
             mskNgaytrathucte.ReadOnly = false;
             cbTinhtrangthietbi.Enabled = true;
-            txtSongaytre.ReadOnly = false;
+            txtSongaytre.ReadOnly = true;
             txtPhitratre.ReadOnly = true;
             txtPhihuhong.ReadOnly = false;
             txtGhichu.ReadOnly = false;
@@ -1511,6 +1531,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
             }
             // Hiển thị kết quả tìm kiếm
             datagridviewChitietthietbitra.DataSource = tblNhantra;
+            datagridviewChitietthietbitra.Columns["TinhTrang"].Visible = false;
             ResetValues();
             btnSua.Enabled = false;
             btnBoqua.Enabled = true;

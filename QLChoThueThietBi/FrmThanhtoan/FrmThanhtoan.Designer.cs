@@ -65,6 +65,12 @@
             this.label1 = new System.Windows.Forms.Label();
             this.btnSua = new System.Windows.Forms.Button();
             this.btnLammoi = new System.Windows.Forms.Button();
+            this.lblPhigiahan = new System.Windows.Forms.Label();
+            this.txtPhigiahan = new System.Windows.Forms.TextBox();
+            this.lblPhitratre = new System.Windows.Forms.Label();
+            this.txtPhitratre = new System.Windows.Forms.TextBox();
+            this.lblPhihuhong = new System.Windows.Forms.Label();
+            this.txtPhihuhong = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.datagridviewChitiettienthuethietbi)).BeginInit();
             this.grbThongtinthanhtoan.SuspendLayout();
             this.grbThongtinhoadon.SuspendLayout();
@@ -74,7 +80,7 @@
             // 
             this.lblTrangthai.AutoSize = true;
             this.lblTrangthai.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblTrangthai.Location = new System.Drawing.Point(485, 83);
+            this.lblTrangthai.Location = new System.Drawing.Point(10, 110);
             this.lblTrangthai.Name = "lblTrangthai";
             this.lblTrangthai.Size = new System.Drawing.Size(89, 25);
             this.lblTrangthai.TabIndex = 5;
@@ -84,7 +90,7 @@
             // 
             this.lblTongphuphi.AutoSize = true;
             this.lblTongphuphi.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblTongphuphi.Location = new System.Drawing.Point(485, 45);
+            this.lblTongphuphi.Location = new System.Drawing.Point(484, 147);
             this.lblTongphuphi.Name = "lblTongphuphi";
             this.lblTongphuphi.Size = new System.Drawing.Size(119, 25);
             this.lblTongphuphi.TabIndex = 3;
@@ -94,7 +100,7 @@
             // 
             this.lblTiencockhautru.AutoSize = true;
             this.lblTiencockhautru.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblTiencockhautru.Location = new System.Drawing.Point(29, 83);
+            this.lblTiencockhautru.Location = new System.Drawing.Point(10, 72);
             this.lblTiencockhautru.Name = "lblTiencockhautru";
             this.lblTiencockhautru.Size = new System.Drawing.Size(147, 25);
             this.lblTiencockhautru.TabIndex = 1;
@@ -104,7 +110,7 @@
             // 
             this.lblTongtiengoc.AutoSize = true;
             this.lblTongtiengoc.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblTongtiengoc.Location = new System.Drawing.Point(29, 45);
+            this.lblTongtiengoc.Location = new System.Drawing.Point(10, 35);
             this.lblTongtiengoc.Name = "lblTongtiengoc";
             this.lblTongtiengoc.Size = new System.Drawing.Size(122, 25);
             this.lblTongtiengoc.TabIndex = 0;
@@ -183,12 +189,12 @@
             // datagridviewChitiettienthuethietbi
             // 
             this.datagridviewChitiettienthuethietbi.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.datagridviewChitiettienthuethietbi.Location = new System.Drawing.Point(58, 508);
+            this.datagridviewChitiettienthuethietbi.Location = new System.Drawing.Point(58, 527);
             this.datagridviewChitiettienthuethietbi.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.datagridviewChitiettienthuethietbi.Name = "datagridviewChitiettienthuethietbi";
             this.datagridviewChitiettienthuethietbi.RowHeadersWidth = 62;
             this.datagridviewChitiettienthuethietbi.RowTemplate.Height = 28;
-            this.datagridviewChitiettienthuethietbi.Size = new System.Drawing.Size(924, 142);
+            this.datagridviewChitiettienthuethietbi.Size = new System.Drawing.Size(924, 123);
             this.datagridviewChitiettienthuethietbi.TabIndex = 19;
             this.datagridviewChitiettienthuethietbi.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.datagridviewChitiettienthuethietbi_CellClick);
             // 
@@ -196,7 +202,7 @@
             // 
             this.lblChitiettienthuethietbi.AutoSize = true;
             this.lblChitiettienthuethietbi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblChitiettienthuethietbi.Location = new System.Drawing.Point(66, 476);
+            this.lblChitiettienthuethietbi.Location = new System.Drawing.Point(68, 495);
             this.lblChitiettienthuethietbi.Name = "lblChitiettienthuethietbi";
             this.lblChitiettienthuethietbi.Size = new System.Drawing.Size(248, 28);
             this.lblChitiettienthuethietbi.TabIndex = 18;
@@ -204,6 +210,12 @@
             // 
             // grbThongtinthanhtoan
             // 
+            this.grbThongtinthanhtoan.Controls.Add(this.txtPhihuhong);
+            this.grbThongtinthanhtoan.Controls.Add(this.lblPhihuhong);
+            this.grbThongtinthanhtoan.Controls.Add(this.txtPhitratre);
+            this.grbThongtinthanhtoan.Controls.Add(this.lblPhitratre);
+            this.grbThongtinthanhtoan.Controls.Add(this.txtPhigiahan);
+            this.grbThongtinthanhtoan.Controls.Add(this.lblPhigiahan);
             this.grbThongtinthanhtoan.Controls.Add(this.cbTrangthai);
             this.grbThongtinthanhtoan.Controls.Add(this.txtTongphuphi);
             this.grbThongtinthanhtoan.Controls.Add(this.txtTiencockhautru);
@@ -213,11 +225,11 @@
             this.grbThongtinthanhtoan.Controls.Add(this.lblTiencockhautru);
             this.grbThongtinthanhtoan.Controls.Add(this.lblTongtiengoc);
             this.grbThongtinthanhtoan.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grbThongtinthanhtoan.Location = new System.Drawing.Point(58, 325);
+            this.grbThongtinthanhtoan.Location = new System.Drawing.Point(58, 313);
             this.grbThongtinthanhtoan.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.grbThongtinthanhtoan.Name = "grbThongtinthanhtoan";
             this.grbThongtinthanhtoan.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.grbThongtinthanhtoan.Size = new System.Drawing.Size(924, 138);
+            this.grbThongtinthanhtoan.Size = new System.Drawing.Size(924, 178);
             this.grbThongtinthanhtoan.TabIndex = 17;
             this.grbThongtinthanhtoan.TabStop = false;
             this.grbThongtinthanhtoan.Text = "Thông tin thanh toán";
@@ -226,7 +238,7 @@
             // 
             this.cbTrangthai.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.cbTrangthai.FormattingEnabled = true;
-            this.cbTrangthai.Location = new System.Drawing.Point(651, 83);
+            this.cbTrangthai.Location = new System.Drawing.Point(227, 110);
             this.cbTrangthai.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cbTrangthai.Name = "cbTrangthai";
             this.cbTrangthai.Size = new System.Drawing.Size(186, 29);
@@ -234,7 +246,7 @@
             // 
             // txtTongphuphi
             // 
-            this.txtTongphuphi.Location = new System.Drawing.Point(651, 41);
+            this.txtTongphuphi.Location = new System.Drawing.Point(651, 143);
             this.txtTongphuphi.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTongphuphi.Multiline = true;
             this.txtTongphuphi.Name = "txtTongphuphi";
@@ -243,7 +255,7 @@
             // 
             // txtTiencockhautru
             // 
-            this.txtTiencockhautru.Location = new System.Drawing.Point(227, 83);
+            this.txtTiencockhautru.Location = new System.Drawing.Point(227, 68);
             this.txtTiencockhautru.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTiencockhautru.Multiline = true;
             this.txtTiencockhautru.Name = "txtTiencockhautru";
@@ -252,7 +264,7 @@
             // 
             // txtTongtiengoc
             // 
-            this.txtTongtiengoc.Location = new System.Drawing.Point(227, 41);
+            this.txtTongtiengoc.Location = new System.Drawing.Point(227, 31);
             this.txtTongtiengoc.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTongtiengoc.Multiline = true;
             this.txtTongtiengoc.Name = "txtTongtiengoc";
@@ -400,7 +412,7 @@
             this.grbThongtinhoadon.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.grbThongtinhoadon.Name = "grbThongtinhoadon";
             this.grbThongtinhoadon.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.grbThongtinhoadon.Size = new System.Drawing.Size(924, 225);
+            this.grbThongtinhoadon.Size = new System.Drawing.Size(924, 213);
             this.grbThongtinhoadon.TabIndex = 16;
             this.grbThongtinhoadon.TabStop = false;
             this.grbThongtinhoadon.Text = "Thông tin hóa đơn";
@@ -482,6 +494,63 @@
             this.btnLammoi.UseVisualStyleBackColor = false;
             this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
             // 
+            // lblPhigiahan
+            // 
+            this.lblPhigiahan.AutoSize = true;
+            this.lblPhigiahan.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPhigiahan.Location = new System.Drawing.Point(485, 31);
+            this.lblPhigiahan.Name = "lblPhigiahan";
+            this.lblPhigiahan.Size = new System.Drawing.Size(99, 25);
+            this.lblPhigiahan.TabIndex = 18;
+            this.lblPhigiahan.Text = "Phí gia hạn";
+            // 
+            // txtPhigiahan
+            // 
+            this.txtPhigiahan.Location = new System.Drawing.Point(651, 29);
+            this.txtPhigiahan.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.txtPhigiahan.Multiline = true;
+            this.txtPhigiahan.Name = "txtPhigiahan";
+            this.txtPhigiahan.Size = new System.Drawing.Size(186, 29);
+            this.txtPhigiahan.TabIndex = 19;
+            // 
+            // lblPhitratre
+            // 
+            this.lblPhitratre.AutoSize = true;
+            this.lblPhitratre.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPhitratre.Location = new System.Drawing.Point(485, 72);
+            this.lblPhitratre.Name = "lblPhitratre";
+            this.lblPhitratre.Size = new System.Drawing.Size(88, 25);
+            this.lblPhitratre.TabIndex = 20;
+            this.lblPhitratre.Text = "Phí trả trễ";
+            // 
+            // txtPhitratre
+            // 
+            this.txtPhitratre.Location = new System.Drawing.Point(651, 66);
+            this.txtPhitratre.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.txtPhitratre.Multiline = true;
+            this.txtPhitratre.Name = "txtPhitratre";
+            this.txtPhitratre.Size = new System.Drawing.Size(186, 29);
+            this.txtPhitratre.TabIndex = 21;
+            // 
+            // lblPhihuhong
+            // 
+            this.lblPhihuhong.AutoSize = true;
+            this.lblPhihuhong.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPhihuhong.Location = new System.Drawing.Point(485, 110);
+            this.lblPhihuhong.Name = "lblPhihuhong";
+            this.lblPhihuhong.Size = new System.Drawing.Size(109, 25);
+            this.lblPhihuhong.TabIndex = 22;
+            this.lblPhihuhong.Text = "Phí hư hỏng";
+            // 
+            // txtPhihuhong
+            // 
+            this.txtPhihuhong.Location = new System.Drawing.Point(651, 106);
+            this.txtPhihuhong.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.txtPhihuhong.Multiline = true;
+            this.txtPhihuhong.Name = "txtPhihuhong";
+            this.txtPhihuhong.Size = new System.Drawing.Size(186, 29);
+            this.txtPhihuhong.TabIndex = 23;
+            // 
             // FrmThanhtoan
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
@@ -553,5 +622,11 @@
         private System.Windows.Forms.MaskedTextBox mskNgaythanhtoan;
         private System.Windows.Forms.ComboBox cbTrangthai;
         private System.Windows.Forms.Button btnLammoi;
+        private System.Windows.Forms.Label lblPhigiahan;
+        private System.Windows.Forms.TextBox txtPhihuhong;
+        private System.Windows.Forms.Label lblPhihuhong;
+        private System.Windows.Forms.TextBox txtPhitratre;
+        private System.Windows.Forms.Label lblPhitratre;
+        private System.Windows.Forms.TextBox txtPhigiahan;
     }
 }

@@ -25,6 +25,7 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             cboMadon.SelectedIndex = -1;
 
             XoaThongTinDon();
+            LoadDanhSachBanGiao();
             isLoading = false;
 
             txtNhanvienbangiao.Enabled = true;
@@ -60,16 +61,62 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             txtNgayketthuc.Text = DateTime.TryParse(ngayTra, out DateTime dtKT) ? dtKT.ToString("dd/MM/yyyy") : "";
 
             LoadChiTietTheoMaDon(maDon);
+           
+            DataTable dtBG = Functions.GetDataToTable(
+            "SELECT TOP 1 MaBanGiao, MaNV, NgayBanGiao, GhiChu " +
+            "FROM tblBanGiao WHERE LTRIM(RTRIM(MaDonDat)) = N'" + maDon.Replace("'", "''") + "'");
+
+            if (dtBG != null && dtBG.Rows.Count > 0)
+            {
+                DataRow r = dtBG.Rows[0];
+                txtMabangiao.Text = r["MaBanGiao"]?.ToString().Trim() ?? "";
+                txtNhanvienbangiao.Text = r["MaNV"]?.ToString().Trim() ?? "";
+                txtGhichu.Text = r["GhiChu"]?.ToString() ?? "";
+                if (DateTime.TryParse(r["NgayBanGiao"]?.ToString(), out DateTime dtBGTime))
+                    dtpNgaybangiao.Value = dtBGTime;
+
+                txtMabangiao.ReadOnly = true;
+                btnXacNhan.Enabled = false;
+            }
+            else
+            {
+                txtMabangiao.Text = "";
+                txtMabangiao.ReadOnly = false;
+                btnXacNhan.Enabled = true;
+            }
         }
 
+        private void LoadDanhSachBanGiao()
+        {
+            string sql = "SELECT MaBanGiao, MaDonDat, MaNV, NgayBanGiao, GhiChu " +
+                         "FROM tblBanGiao " +
+                         "ORDER BY MaBanGiao DESC";
+
+            DataTable dt = Functions.GetDataToTable(sql);
+            dgridChiTietBanGiao.DataSource = dt;
+
+            if (dgridChiTietBanGiao.Columns.Count >= 5)
+            {
+                dgridChiTietBanGiao.Columns[0].HeaderText = "Mã bàn giao";
+                dgridChiTietBanGiao.Columns[1].HeaderText = "Mã đơn đặt";
+                dgridChiTietBanGiao.Columns[2].HeaderText = "Mã nhân viên";
+                dgridChiTietBanGiao.Columns[3].HeaderText = "Ngày bàn giao";
+                dgridChiTietBanGiao.Columns[4].HeaderText = "Ghi chú";
+            }
+
+            dgridChiTietBanGiao.AllowUserToAddRows = false;
+            dgridChiTietBanGiao.EditMode = DataGridViewEditMode.EditProgrammatically;
+        }
         private void XoaThongTinDon()
         {
             txtKhachhang.Text = "";
             txtNgaybatdau.Text = "";
             txtNgayketthuc.Text = "";
             txtGhichu.Text = "";
-            dgridChiTietBanGiao.DataSource = null;
+           // dgridChiTietBanGiao.DataSource = null;
             tblChiTiet = null;
+            txtMabangiao.Text = "";
+            txtMabangiao.ReadOnly = false;
         }
 
         private void LoadChiTietTheoMaDon(string maDon)
@@ -226,11 +273,24 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             if (MessageBox.Show("Xác nhận bàn giao thiết bị cho đơn " + maDon + "?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK)
                 return;
 
-            string maBG = TaoMaBanGiao();
+            string maBanGiao = txtMabangiao.Text.Trim().Replace("'", "''");
+            if (string.IsNullOrEmpty(maBanGiao))
+            {
+                MessageBox.Show("Vui lòng nhập mã bàn giao (vd: BG06)!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMabangiao.Focus();
+                return;
+            }
+
+            if (Functions.CheckKey("SELECT MaBanGiao FROM tblBanGiao WHERE LTRIM(RTRIM(MaBanGiao)) = N'" + maBanGiao + "'"))
+            {
+                MessageBox.Show("Mã bàn giao '" + maBanGiao + "' đã tồn tại!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMabangiao.Focus();
+                return;
+            }
             string ngayBG = dtpNgaybangiao.Value.ToString("yyyy-MM-dd HH:mm:ss");
 
             string sqlInsert = "INSERT INTO tblBanGiao(MaBanGiao, MaDonDat, MaNV, NgayBanGiao, GhiChu) VALUES(" +
-                               "N'" + maBG + "'," +
+                               "N'" + maBanGiao + "'," +
                                "N'" + maDon + "'," +
                                "N'" + maNV + "'," +
                                "'" + ngayBG + "'," +
@@ -253,6 +313,7 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
 
             XoaThongTinDon();
             txtNhanvienbangiao.Text = "";
+            LoadDanhSachBanGiao();
             dtpNgaybangiao.Value = DateTime.Now;
             btnXacNhan.Enabled = true;
         }
@@ -263,6 +324,7 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             isLoading = false;
 
             XoaThongTinDon();
+            LoadDanhSachBanGiao();
             txtNhanvienbangiao.Text = "";
             dtpNgaybangiao.Value = DateTime.Now;
             cboMadon.Focus();
@@ -271,6 +333,9 @@ namespace QLChoThueThietBi.FrmBanGiaoThietBi
             txtNhanvienbangiao.ReadOnly = false;
             btnXacNhan.Enabled = true;
             txtNhanvienbangiao.BringToFront();
+
+            txtMabangiao.Text = "";
+            txtMabangiao.ReadOnly = false;
         }
 
         private void btnDong_Click(object sender, EventArgs e)
