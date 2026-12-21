@@ -30,6 +30,8 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.grpThongTinDon = new System.Windows.Forms.GroupBox();
+            this.txtMabangiao = new System.Windows.Forms.TextBox();
+            this.lblMabangiao = new System.Windows.Forms.Label();
             this.lblDen = new System.Windows.Forms.Label();
             this.txtNgayketthuc = new System.Windows.Forms.TextBox();
             this.txtNgaybatdau = new System.Windows.Forms.TextBox();
@@ -48,7 +50,7 @@
             this.txtGhichu = new System.Windows.Forms.TextBox();
             this.btnKiemTra = new System.Windows.Forms.Button();
             this.btnXacNhan = new System.Windows.Forms.Button();
-            this.btnHuy = new System.Windows.Forms.Button();
+            this.btnLammoi = new System.Windows.Forms.Button();
             this.btnDong = new System.Windows.Forms.Button();
             this.grpThongTinDon.SuspendLayout();
             this.grpChiTiet.SuspendLayout();
@@ -69,6 +71,8 @@
             // 
             // grpThongTinDon
             // 
+            this.grpThongTinDon.Controls.Add(this.txtMabangiao);
+            this.grpThongTinDon.Controls.Add(this.lblMabangiao);
             this.grpThongTinDon.Controls.Add(this.lblDen);
             this.grpThongTinDon.Controls.Add(this.txtNgayketthuc);
             this.grpThongTinDon.Controls.Add(this.txtNgaybatdau);
@@ -89,11 +93,30 @@
             this.grpThongTinDon.TabStop = false;
             this.grpThongTinDon.Text = "Thông tin đơn đặt thuê";
             // 
+            // txtMabangiao
+            // 
+            this.txtMabangiao.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.txtMabangiao.Location = new System.Drawing.Point(185, 49);
+            this.txtMabangiao.Name = "txtMabangiao";
+            this.txtMabangiao.ReadOnly = true;
+            this.txtMabangiao.Size = new System.Drawing.Size(247, 33);
+            this.txtMabangiao.TabIndex = 13;
+            // 
+            // lblMabangiao
+            // 
+            this.lblMabangiao.AutoSize = true;
+            this.lblMabangiao.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMabangiao.Location = new System.Drawing.Point(36, 54);
+            this.lblMabangiao.Name = "lblMabangiao";
+            this.lblMabangiao.Size = new System.Drawing.Size(121, 25);
+            this.lblMabangiao.TabIndex = 12;
+            this.lblMabangiao.Text = "Mã bàn giao";
+            // 
             // lblDen
             // 
             this.lblDen.AutoSize = true;
             this.lblDen.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDen.Location = new System.Drawing.Point(271, 197);
+            this.lblDen.Location = new System.Drawing.Point(968, 194);
             this.lblDen.Name = "lblDen";
             this.lblDen.Size = new System.Drawing.Size(43, 25);
             this.lblDen.TabIndex = 11;
@@ -101,14 +124,14 @@
             // 
             // txtNgayketthuc
             // 
-            this.txtNgayketthuc.Location = new System.Drawing.Point(342, 197);
+            this.txtNgayketthuc.Location = new System.Drawing.Point(1017, 186);
             this.txtNgayketthuc.Name = "txtNgayketthuc";
             this.txtNgayketthuc.Size = new System.Drawing.Size(110, 33);
             this.txtNgayketthuc.TabIndex = 10;
             // 
             // txtNgaybatdau
             // 
-            this.txtNgaybatdau.Location = new System.Drawing.Point(152, 193);
+            this.txtNgaybatdau.Location = new System.Drawing.Point(860, 186);
             this.txtNgaybatdau.Name = "txtNgaybatdau";
             this.txtNgaybatdau.Size = new System.Drawing.Size(102, 33);
             this.txtNgaybatdau.TabIndex = 9;
@@ -117,7 +140,7 @@
             // 
             this.lblNgayThue.AutoSize = true;
             this.lblNgayThue.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNgayThue.Location = new System.Drawing.Point(36, 197);
+            this.lblNgayThue.Location = new System.Drawing.Point(610, 194);
             this.lblNgayThue.Name = "lblNgayThue";
             this.lblNgayThue.Size = new System.Drawing.Size(102, 25);
             this.lblNgayThue.TabIndex = 8;
@@ -125,36 +148,36 @@
             // 
             // txtNhanvienbangiao
             // 
-            this.txtNhanvienbangiao.Location = new System.Drawing.Point(724, 121);
+            this.txtNhanvienbangiao.Location = new System.Drawing.Point(860, 119);
             this.txtNhanvienbangiao.Name = "txtNhanvienbangiao";
-            this.txtNhanvienbangiao.Size = new System.Drawing.Size(231, 33);
+            this.txtNhanvienbangiao.Size = new System.Drawing.Size(267, 33);
             this.txtNhanvienbangiao.TabIndex = 7;
             // 
             // txtKhachhang
             // 
             this.txtKhachhang.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.txtKhachhang.Location = new System.Drawing.Point(152, 121);
+            this.txtKhachhang.Location = new System.Drawing.Point(185, 191);
             this.txtKhachhang.Name = "txtKhachhang";
             this.txtKhachhang.ReadOnly = true;
-            this.txtKhachhang.Size = new System.Drawing.Size(216, 33);
+            this.txtKhachhang.Size = new System.Drawing.Size(247, 33);
             this.txtKhachhang.TabIndex = 6;
             // 
             // dtpNgaybangiao
             // 
             this.dtpNgaybangiao.CustomFormat = "dd/MM/yyyy HH:mm";
             this.dtpNgaybangiao.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNgaybangiao.Location = new System.Drawing.Point(724, 49);
+            this.dtpNgaybangiao.Location = new System.Drawing.Point(860, 46);
             this.dtpNgaybangiao.Name = "dtpNgaybangiao";
-            this.dtpNgaybangiao.Size = new System.Drawing.Size(231, 33);
+            this.dtpNgaybangiao.Size = new System.Drawing.Size(267, 33);
             this.dtpNgaybangiao.TabIndex = 5;
             // 
             // cboMadon
             // 
             this.cboMadon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboMadon.FormattingEnabled = true;
-            this.cboMadon.Location = new System.Drawing.Point(152, 48);
+            this.cboMadon.Location = new System.Drawing.Point(185, 114);
             this.cboMadon.Name = "cboMadon";
-            this.cboMadon.Size = new System.Drawing.Size(216, 33);
+            this.cboMadon.Size = new System.Drawing.Size(247, 33);
             this.cboMadon.TabIndex = 4;
             this.cboMadon.SelectedIndexChanged += new System.EventHandler(this.cboMadon_SelectedIndexChanged);
             // 
@@ -162,7 +185,7 @@
             // 
             this.lblNhanVien.AutoSize = true;
             this.lblNhanVien.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNhanVien.Location = new System.Drawing.Point(521, 127);
+            this.lblNhanVien.Location = new System.Drawing.Point(610, 124);
             this.lblNhanVien.Name = "lblNhanVien";
             this.lblNhanVien.Size = new System.Drawing.Size(181, 25);
             this.lblNhanVien.TabIndex = 3;
@@ -172,18 +195,17 @@
             // 
             this.lblNgayBanGiao.AutoSize = true;
             this.lblNgayBanGiao.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNgayBanGiao.Location = new System.Drawing.Point(521, 54);
+            this.lblNgayBanGiao.Location = new System.Drawing.Point(610, 51);
             this.lblNgayBanGiao.Name = "lblNgayBanGiao";
             this.lblNgayBanGiao.Size = new System.Drawing.Size(139, 25);
             this.lblNgayBanGiao.TabIndex = 2;
             this.lblNgayBanGiao.Text = "Ngày bàn giao";
-            //this.lblNgayBanGiao.Click += new System.EventHandler(this.label4_Click);
             // 
             // lblKhachThue
             // 
             this.lblKhachThue.AutoSize = true;
             this.lblKhachThue.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblKhachThue.Location = new System.Drawing.Point(36, 127);
+            this.lblKhachThue.Location = new System.Drawing.Point(36, 194);
             this.lblKhachThue.Name = "lblKhachThue";
             this.lblKhachThue.Size = new System.Drawing.Size(113, 25);
             this.lblKhachThue.TabIndex = 1;
@@ -193,7 +215,7 @@
             // 
             this.lblMaDon.AutoSize = true;
             this.lblMaDon.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMaDon.Location = new System.Drawing.Point(36, 54);
+            this.lblMaDon.Location = new System.Drawing.Point(36, 122);
             this.lblMaDon.Name = "lblMaDon";
             this.lblMaDon.Size = new System.Drawing.Size(80, 25);
             this.lblMaDon.TabIndex = 0;
@@ -268,23 +290,23 @@
             this.btnXacNhan.UseVisualStyleBackColor = false;
             this.btnXacNhan.Click += new System.EventHandler(this.btnXacNhan_Click);
             // 
-            // btnHuy
+            // btnLammoi
             // 
-            this.btnHuy.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btnHuy.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnHuy.Location = new System.Drawing.Point(716, 667);
-            this.btnHuy.Name = "btnHuy";
-            this.btnHuy.Size = new System.Drawing.Size(75, 44);
-            this.btnHuy.TabIndex = 6;
-            this.btnHuy.Text = "Hủy";
-            this.btnHuy.UseVisualStyleBackColor = false;
-            this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
+            this.btnLammoi.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.btnLammoi.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLammoi.Location = new System.Drawing.Point(716, 667);
+            this.btnLammoi.Name = "btnLammoi";
+            this.btnLammoi.Size = new System.Drawing.Size(124, 44);
+            this.btnLammoi.TabIndex = 6;
+            this.btnLammoi.Text = "Làm mới";
+            this.btnLammoi.UseVisualStyleBackColor = false;
+            this.btnLammoi.Click += new System.EventHandler(this.btnHuy_Click);
             // 
             // btnDong
             // 
             this.btnDong.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnDong.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDong.Location = new System.Drawing.Point(882, 667);
+            this.btnDong.Location = new System.Drawing.Point(921, 667);
             this.btnDong.Name = "btnDong";
             this.btnDong.Size = new System.Drawing.Size(75, 44);
             this.btnDong.TabIndex = 7;
@@ -298,7 +320,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1339, 723);
             this.Controls.Add(this.btnDong);
-            this.Controls.Add(this.btnHuy);
+            this.Controls.Add(this.btnLammoi);
             this.Controls.Add(this.btnXacNhan);
             this.Controls.Add(this.btnKiemTra);
             this.Controls.Add(this.grpGhiChu);
@@ -337,11 +359,13 @@
         private System.Windows.Forms.TextBox txtGhichu;
         private System.Windows.Forms.Button btnKiemTra;
         private System.Windows.Forms.Button btnXacNhan;
-        private System.Windows.Forms.Button btnHuy;
+        private System.Windows.Forms.Button btnLammoi;
         private System.Windows.Forms.TextBox txtNgayketthuc;
         private System.Windows.Forms.TextBox txtNgaybatdau;
         private System.Windows.Forms.Label lblNgayThue;
         private System.Windows.Forms.Button btnDong;
         private System.Windows.Forms.Label lblDen;
+        private System.Windows.Forms.TextBox txtMabangiao;
+        private System.Windows.Forms.Label lblMabangiao;
     }
 }
