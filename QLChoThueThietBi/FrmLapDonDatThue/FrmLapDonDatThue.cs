@@ -152,7 +152,7 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             bool canWrite = CoQuyenNghiepVu("WRITE", out _);
             btnThemvaodon.Enabled = canWrite;
             btnLuudondatthue.Enabled = canWrite;
-            btnHuydondat.Enabled = canWrite;
+            
         }
 
         #endregion

@@ -54,7 +54,6 @@
             this.lblTongtiendatthue = new System.Windows.Forms.Label();
             this.btnLammoi = new System.Windows.Forms.Button();
             this.btnLuudondatthue = new System.Windows.Forms.Button();
-            this.btnHuydondat = new System.Windows.Forms.Button();
             this.txtTongtiendatthue = new System.Windows.Forms.TextBox();
             this.btnDong = new System.Windows.Forms.Button();
             this.grpThongtindon.SuspendLayout();
@@ -262,7 +261,7 @@
             // 
             this.btnThemvaodon.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.btnThemvaodon.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThemvaodon.Location = new System.Drawing.Point(47, 592);
+            this.btnThemvaodon.Location = new System.Drawing.Point(81, 594);
             this.btnThemvaodon.Name = "btnThemvaodon";
             this.btnThemvaodon.Size = new System.Drawing.Size(146, 43);
             this.btnThemvaodon.TabIndex = 13;
@@ -305,7 +304,7 @@
             // 
             this.btnLammoi.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnLammoi.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLammoi.Location = new System.Drawing.Point(598, 589);
+            this.btnLammoi.Location = new System.Drawing.Point(487, 595);
             this.btnLammoi.Name = "btnLammoi";
             this.btnLammoi.Size = new System.Drawing.Size(157, 46);
             this.btnLammoi.TabIndex = 13;
@@ -317,25 +316,13 @@
             // 
             this.btnLuudondatthue.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnLuudondatthue.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLuudondatthue.Location = new System.Drawing.Point(232, 592);
+            this.btnLuudondatthue.Location = new System.Drawing.Point(282, 595);
             this.btnLuudondatthue.Name = "btnLuudondatthue";
             this.btnLuudondatthue.Size = new System.Drawing.Size(145, 43);
             this.btnLuudondatthue.TabIndex = 14;
             this.btnLuudondatthue.Text = "Lưu đơn đặt thuê";
             this.btnLuudondatthue.UseVisualStyleBackColor = false;
             this.btnLuudondatthue.Click += new System.EventHandler(this.btnLuuDon_Click);
-            // 
-            // btnHuydondat
-            // 
-            this.btnHuydondat.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btnHuydondat.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnHuydondat.Location = new System.Drawing.Point(411, 590);
-            this.btnHuydondat.Name = "btnHuydondat";
-            this.btnHuydondat.Size = new System.Drawing.Size(145, 45);
-            this.btnHuydondat.TabIndex = 15;
-            this.btnHuydondat.Text = "Hủy đơn đặt";
-            this.btnHuydondat.UseVisualStyleBackColor = false;
-            this.btnHuydondat.Click += new System.EventHandler(this.btnHuydondat_Click);
             // 
             // txtTongtiendatthue
             // 
@@ -348,7 +335,7 @@
             // 
             this.btnDong.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnDong.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDong.Location = new System.Drawing.Point(798, 589);
+            this.btnDong.Location = new System.Drawing.Point(697, 594);
             this.btnDong.Name = "btnDong";
             this.btnDong.Size = new System.Drawing.Size(145, 43);
             this.btnDong.TabIndex = 17;
@@ -362,7 +349,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(970, 647);
             this.Controls.Add(this.btnDong);
-            this.Controls.Add(this.btnHuydondat);
             this.Controls.Add(this.btnThemvaodon);
             this.Controls.Add(this.btnLuudondatthue);
             this.Controls.Add(this.btnLammoi);
@@ -407,7 +393,6 @@
         private System.Windows.Forms.DataGridView dgvChitietthietbithue;
         private System.Windows.Forms.Button btnLammoi;
         private System.Windows.Forms.Button btnLuudondatthue;
-        private System.Windows.Forms.Button btnHuydondat;
         private System.Windows.Forms.TextBox txtDongia;
         private System.Windows.Forms.TextBox txtTongtiendatthue;
         private System.Windows.Forms.Button btnDong;
