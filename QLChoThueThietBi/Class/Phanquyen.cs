@@ -11,87 +11,110 @@ namespace QLChoThueThietBi.Class
     {
         public static bool Admin()
         {
-            if (Phiendangnhap.VaiTro == "Admin")
-                return true;
-            else
-                return false;
+            return Phiendangnhap.VaiTro == "Admin";
         }
+
         public static bool Nhanvienkho()
         {
-            if (Phiendangnhap.VaiTro == "Nhân viên kho")
-                return true;
-            else
-                return false;
+            return Phiendangnhap.VaiTro == "Nhân viên kho";
         }
+
         public static bool Nhanvienchothue()
         {
-            if (Phiendangnhap.VaiTro == "Nhân viên cho thuê")
-                return true;
-            else
-                return false;
+            return Phiendangnhap.VaiTro == "Nhân viên cho thuê";
         }
+
         public static bool Ketoan()
         {
-            if (Phiendangnhap.VaiTro == "Kế toán")
-                return true;
-            else
-                return false;
+            return Phiendangnhap.VaiTro == "Kế toán";
         }
-        // Quản lý thiết bị: Admin toàn quyền
+        public static bool XemThietBi()
+        {
+            return Admin() || Nhanvienkho()
+                || Nhanvienchothue() || Ketoan();
+        }
+
         public static bool QuanLyThietBi()
         {
             return Admin();
         }
 
-        // Cập nhật tình trạng thiết bị: Admin và nhân viên kho
+
         public static bool CapNhatTinhTrangThietBi()
         {
             return Admin() || Nhanvienkho();
         }
-
-        // Quản lý khách hàng: chỉ Admin
+        public static bool XemKhachHang()
+        {
+            return Admin() || Nhanvienkho()
+                || Nhanvienchothue() || Ketoan();
+        }
         public static bool QuanLyKhachHang()
         {
-            return Admin();
+            return Admin() || Nhanvienchothue();
         }
 
-        // Lập đơn thuê: Admin và nhân viên cho thuê
+        public static bool XemDonDatThue()
+        {
+            return Admin() || Nhanvienkho()
+                || Nhanvienchothue() || Ketoan();
+        }
+
         public static bool LapDonThue()
         {
             return Admin() || Nhanvienchothue();
         }
 
-        // Bàn giao thiết bị: Admin, nhân viên kho, nhân viên cho thuê
-        public static bool BanGiaoThietBi()
-        {
-            return Admin() || Nhanvienkho() || Nhanvienchothue();
-        }
-
-        // Gia hạn thuê: Admin và nhân viên cho thuê
+        // Được gia hạn thuê
         public static bool GiaHanThue()
         {
             return Admin() || Nhanvienchothue();
         }
 
-        // Nhận trả thiết bị: Admin, nhân viên kho, nhân viên cho thuê
+     
+        public static bool XemBanGiao()
+        {
+            return Admin() || Nhanvienkho()
+                || Nhanvienchothue() || Ketoan();
+        }
+
+        public static bool BanGiaoThietBi()
+        {
+            return Admin() || Nhanvienkho() || Nhanvienchothue();
+        }
+
+
+        public static bool XemNhanTra()
+        {
+            return Admin() || Nhanvienkho()
+                || Nhanvienchothue() || Ketoan();
+        }
+
+       
         public static bool NhanTraThietBi()
         {
             return Admin() || Nhanvienkho() || Nhanvienchothue();
         }
 
-        // Thanh toán: Admin và kế toán
+        public static bool XemThanhToan()
+        {
+            return Admin() || Nhanvienkho()
+                || Nhanvienchothue() || Ketoan();
+        }
+
         public static bool ThanhToan()
         {
             return Admin() || Ketoan();
         }
+        public static bool BaoCao()
+        {
+            return Admin() || Ketoan();
+        }
 
-        // Quản lý tài khoản: chỉ Admin
         public static bool QuanLyTaiKhoan()
         {
             return Admin();
         }
-
-        // Kiểm tra quyền trước khi thực hiện thao tác
         public static bool YeuCauQuyen(bool coQuyen)
         {
             if (!coQuyen)
@@ -102,13 +125,13 @@ namespace QLChoThueThietBi.Class
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning
                 );
+
                 return false;
             }
 
             return true;
         }
 
-        // Kiểm tra có phải Admin không, nếu không thì hiện thông báo
         public static bool YeucauAdmin()
         {
             return YeuCauQuyen(Admin());

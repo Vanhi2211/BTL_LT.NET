@@ -50,7 +50,7 @@ namespace QLChoThueThietBi.FrmNhantrathietbi
 
             txtSongaytre.Text = "0";
             txtPhitratre.Text = "0";
-            txtPhihuhong.ReadOnly = false;
+            txtPhihuhong.ReadOnly = true;
             txtGhichu.ReadOnly = false;
             mskNgaytrathucte.ReadOnly = false;
 
@@ -827,13 +827,13 @@ CASE
                 return false;
             }
 
-            if (ngayTra > DateTime.Today)
-            {
-                MessageBox.Show(
-                    "Ngày trả thực tế không được lớn hơn ngày hiện tại!");
-                mskNgaytrathucte.Focus();
-                return false;
-            }
+            //if (ngayTra > DateTime.Today)
+            //{
+            //    MessageBox.Show(
+            //        "Ngày trả thực tế không được lớn hơn ngày hiện tại!");
+            //    mskNgaytrathucte.Focus();
+            //    return false;
+            //}
 
             if (datagridviewChitietthietbitra.Rows.Count == 0 ||
                 !datagridviewChitietthietbitra.Columns.Contains("HuHong"))
@@ -1592,6 +1592,11 @@ CASE
 
             // Tính lại phí trả trễ
             TinhPhiTraTre();
+        }
+
+        private void mskNgaytrathucte_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+        {
+
         }
     }
     }

@@ -46,7 +46,8 @@ namespace QLChoThueThietBi
         }
         private void Phanquyenmenu()
         {
-            // Nếu chưa đăng nhập
+
+            // Chưa đăng nhập
             if (Phiendangnhap.DaDangNhap() == false)
             {
                 mnuDanhmuc.Enabled = false;
@@ -57,23 +58,24 @@ namespace QLChoThueThietBi
                 mnuDangxuat.Enabled = false;
                 mnuDangnhap.Enabled = true;
 
-                MessageBox.Show(
-                    "Hệ thống quản lý cho thuê thiết bị - Chưa đăng nhập",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
-
                 return;
             }
 
-            // Đã đăng nhập: tất cả nhân viên đều được xem
+            // Đã đăng nhập: cho phép truy cập các nhóm danh mục và dịch vụ
             mnuDanhmuc.Enabled = true;
             mnuDichvu.Enabled = true;
-            mnuBaocao.Enabled = true;
+
+            // Chỉ Admin và Kế toán được sử dụng báo cáo
+            mnuBaocao.Enabled = Phanquyen.BaoCao();
 
             // Chỉ Admin được quản lý tài khoản
-            mnuQuanlytaikhoan.Enabled = Phanquyen.Admin();
+            mnuQuanlytaikhoan.Enabled = Phanquyen.QuanLyTaiKhoan();
+
+            // Chỉ Admin và Nhân viên cho thuê được gia hạn
+            mnuGiahanthue.Enabled = Phanquyen.GiaHanThue();
+
+            // Chỉ Admin và Kế toán được thanh toán
+            mnuThanhtoan.Enabled = Phanquyen.ThanhToan();
 
             mnuDangnhap.Enabled = false;
             mnuDangxuat.Enabled = true;
