@@ -18,6 +18,45 @@ namespace QLChoThueThietBi
         {
             InitializeComponent();
         }
+        // Thiết lập form ở chế độ chỉ xem
+        private void DatCheDoXem()
+        {
+            txtMathietbi.ReadOnly = true;
+            txtTenthietbi.ReadOnly = true;
+            txtGiathietbi.ReadOnly = true;
+            txtPhitratre.ReadOnly = true;
+            txtPhihuhong.ReadOnly = true;
+            txtMota.ReadOnly = true;
+
+            cboNhomthietbi.Enabled = false;
+            cboTinhtrang.Enabled = false;
+
+            btnLuu.Enabled = false;
+            btnChonanh.Enabled = false;
+        }
+
+        // Phân quyền các nút trên form
+        private void PhanQuyenForm()
+        {
+            bool laAdmin = Phanquyen.Admin();
+
+            // Chỉ Admin được thêm thiết bị
+            btnThem.Enabled = laAdmin;
+
+            // Chỉ Admin hoặc nhân viên kho được cập nhật tình trạng
+            btnSua.Enabled = false;
+
+            // Chỉ Admin được xóa thiết bị
+            btnXoa.Enabled = false;
+
+            // Chỉ Admin được chọn ảnh
+            btnChonanh.Enabled = false;
+
+            btnLuu.Enabled = false;
+
+            // Tất cả nhân viên chỉ xem thông tin ban đầu
+            DatCheDoXem();
+        }
 
         private void FrmQuanLyThietBi_Load(object sender, EventArgs e)
         {
@@ -50,6 +89,7 @@ namespace QLChoThueThietBi
             ResetValues();
 
             isLoading = false;
+            PhanQuyenForm();
         }
 
         private void KhoiTaoComboTrangThai()

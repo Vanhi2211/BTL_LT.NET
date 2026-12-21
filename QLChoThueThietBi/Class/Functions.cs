@@ -18,7 +18,7 @@ namespace QLChoThueThietBi.Class
             connString = "Data Source=DESKTOP-JJSNBRH\\SQLEXPRESS;Initial Catalog=QLCHOTHUETHIETBI_DULIEU;Integrated Security=True;Encrypt=False"; Conn = new SqlConnection();
             Conn.ConnectionString = connString;
             Conn.Open();
-            MessageBox.Show("Chào mừng bạn đến với Hệ thống quản lý cho thuê thiết bị của nhóm 7!");
+            //MessageBox.Show("Chào mừng bạn đến với Hệ thống quản lý cho thuê thiết bị của nhóm 7!");
         }
         public static void Disconnect()
         {
