@@ -107,7 +107,10 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             grid.MultiSelect = false;
             grid.AllowUserToAddRows = false;
             grid.AllowUserToDeleteRows = false;
-            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            grid.ScrollBars = ScrollBars.Both;
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         }
 
         private void EnsureConnected()
@@ -232,9 +235,31 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
             DataGridView grid = LayGridChiTiet();
             if (grid == null) return;
 
-            string sql = ColumnExists("tblThietBi", "TrangThai")
-                ? "SELECT MaTB, TenTB, GiaThietBi, TrangThai FROM tblThietBi ORDER BY TenTB"
-                : "SELECT MaTB, TenTB, GiaThietBi FROM tblThietBi ORDER BY TenTB";
+            const string sql = @"
+                SELECT
+                    tb.MaTB,
+                    tb.TenTB,
+                    tb.MaNhom,
+                    tb.GiaThietBi,
+                    tb.PhiTraTre,
+                    tb.PhiHuHong,
+                    tb.TinhTrang,
+                    tb.MoTa,
+                    lich.MaDonDat,
+                    lich.NgayThue,
+                    lich.NgayTra
+                FROM tblThietBi tb
+                OUTER APPLY (
+                    SELECT TOP 1
+                        d.MaDonDat,
+                        d.NgayThue,
+                        d.NgayTra
+                    FROM tblChiTietThue ct
+                    INNER JOIN tblDonDatThue d ON ct.MaDonDat = d.MaDonDat
+                    WHERE ct.MaTB = tb.MaTB
+                    ORDER BY d.NgayThue DESC
+                ) lich
+                ORDER BY tb.TenTB";
 
             using (SqlDataAdapter da = new SqlDataAdapter(sql, Functions.Conn))
             {
@@ -246,6 +271,7 @@ namespace QLChoThueThietBi.FrmLapDonDatThue
                 _isLoadingGrid = false;
             }
         }
+
 
         private void KhoiTaoBangChiTiet()
         {

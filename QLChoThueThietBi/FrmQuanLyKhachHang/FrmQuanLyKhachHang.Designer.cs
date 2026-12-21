@@ -50,6 +50,7 @@
             this.btnTim = new System.Windows.Forms.Button();
             this.txtTimkiem = new System.Windows.Forms.TextBox();
             this.lblTimkiem = new System.Windows.Forms.Label();
+            this.btnLuu = new System.Windows.Forms.Button();
             this.grpThongtinkhachhang.SuspendLayout();
             this.grpDanhsachkhachthue.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDanhsachkhachthue)).BeginInit();
@@ -67,6 +68,7 @@
             // 
             // grpThongtinkhachhang
             // 
+            this.grpThongtinkhachhang.Controls.Add(this.btnLuu);
             this.grpThongtinkhachhang.Controls.Add(this.btnDong);
             this.grpThongtinkhachhang.Controls.Add(this.btnLammoi);
             this.grpThongtinkhachhang.Controls.Add(this.btnXoa);
@@ -94,7 +96,7 @@
             // 
             this.btnDong.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnDong.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDong.Location = new System.Drawing.Point(268, 310);
+            this.btnDong.Location = new System.Drawing.Point(160, 374);
             this.btnDong.Name = "btnDong";
             this.btnDong.Size = new System.Drawing.Size(75, 33);
             this.btnDong.TabIndex = 14;
@@ -106,9 +108,9 @@
             // 
             this.btnLammoi.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnLammoi.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLammoi.Location = new System.Drawing.Point(143, 374);
+            this.btnLammoi.Location = new System.Drawing.Point(268, 374);
             this.btnLammoi.Name = "btnLammoi";
-            this.btnLammoi.Size = new System.Drawing.Size(85, 33);
+            this.btnLammoi.Size = new System.Drawing.Size(111, 33);
             this.btnLammoi.TabIndex = 13;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = false;
@@ -118,7 +120,7 @@
             // 
             this.btnXoa.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnXoa.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXoa.Location = new System.Drawing.Point(27, 374);
+            this.btnXoa.Location = new System.Drawing.Point(42, 374);
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(75, 33);
             this.btnXoa.TabIndex = 12;
@@ -130,7 +132,7 @@
             // 
             this.btnSua.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnSua.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSua.Location = new System.Drawing.Point(143, 310);
+            this.btnSua.Location = new System.Drawing.Point(268, 310);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(75, 33);
             this.btnSua.TabIndex = 11;
@@ -142,7 +144,7 @@
             // 
             this.btnThem.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnThem.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThem.Location = new System.Drawing.Point(27, 310);
+            this.btnThem.Location = new System.Drawing.Point(42, 310);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(75, 33);
             this.btnThem.TabIndex = 10;
@@ -188,16 +190,17 @@
             // lblDiachi
             // 
             this.lblDiachi.AutoSize = true;
-            this.lblDiachi.Location = new System.Drawing.Point(17, 234);
+            this.lblDiachi.Location = new System.Drawing.Point(7, 234);
             this.lblDiachi.Name = "lblDiachi";
             this.lblDiachi.Size = new System.Drawing.Size(53, 18);
             this.lblDiachi.TabIndex = 4;
             this.lblDiachi.Text = "Địa chỉ";
+            this.lblDiachi.Click += new System.EventHandler(this.lblDiachi_Click);
             // 
             // lblCCCD
             // 
             this.lblCCCD.AutoSize = true;
-            this.lblCCCD.Location = new System.Drawing.Point(17, 196);
+            this.lblCCCD.Location = new System.Drawing.Point(8, 196);
             this.lblCCCD.Name = "lblCCCD";
             this.lblCCCD.Size = new System.Drawing.Size(52, 18);
             this.lblCCCD.TabIndex = 3;
@@ -224,7 +227,7 @@
             // lblMaKH
             // 
             this.lblMaKH.AutoSize = true;
-            this.lblMaKH.Location = new System.Drawing.Point(15, 51);
+            this.lblMaKH.Location = new System.Drawing.Point(8, 51);
             this.lblMaKH.Name = "lblMaKH";
             this.lblMaKH.Size = new System.Drawing.Size(54, 18);
             this.lblMaKH.TabIndex = 0;
@@ -282,6 +285,18 @@
             this.lblTimkiem.TabIndex = 0;
             this.lblTimkiem.Text = "Tìm kiếm";
             // 
+            // btnLuu
+            // 
+            this.btnLuu.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.btnLuu.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLuu.Location = new System.Drawing.Point(160, 310);
+            this.btnLuu.Name = "btnLuu";
+            this.btnLuu.Size = new System.Drawing.Size(75, 33);
+            this.btnLuu.TabIndex = 15;
+            this.btnLuu.Text = "Lưu";
+            this.btnLuu.UseVisualStyleBackColor = false;
+            this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
+            // 
             // FrmQuanLyKhachHang
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -327,5 +342,6 @@
         private System.Windows.Forms.TextBox txtTimkiem;
         private System.Windows.Forms.Label lblTimkiem;
         private System.Windows.Forms.Button btnDong;
+        private System.Windows.Forms.Button btnLuu;
     }
 }

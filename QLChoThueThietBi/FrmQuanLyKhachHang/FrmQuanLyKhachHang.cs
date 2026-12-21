@@ -13,7 +13,7 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
         private readonly string _currentRole;
         private readonly string _currentUserId;
         private bool _isBindingGrid = false;
-
+        private readonly DataTable dtKhachTam = new DataTable();
         public FrmQuanLyKhachHang()
             : this(
                 string.IsNullOrWhiteSpace(Phiendangnhap.VaiTro) ? "Admin" : Phiendangnhap.VaiTro,
@@ -218,7 +218,7 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
         {
             if (string.IsNullOrWhiteSpace(maKH) || maKH.Length > 10)
             {
-                MessageBox.Show("Mã khách hàng bắt buộc và tối đa 10 ký tự.", "Thông báo",
+                MessageBox.Show("Mã khách hàng chưa được nhập. Vui lòng nhập mã khách hàng", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtMaKH.Focus();
                 return false;
@@ -234,7 +234,7 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
 
             if (string.IsNullOrWhiteSpace(tenKH) || tenKH.Length > 100)
             {
-                MessageBox.Show("Tên khách thuê bắt buộc và tối đa 100 ký tự.", "Thông báo",
+                MessageBox.Show("Tên khách thuê chưa được nhập. Vui lòng nhập tên khách thuê.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtTenkhachthue.Focus();
                 return false;
@@ -290,6 +290,7 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
         private void btnLam_Click(object sender, EventArgs e)
         {
             ResetInputs();
+            dtKhachTam.Rows.Clear();
             LoadKhachThue();
         }
 
@@ -342,6 +343,9 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
             if (!KiemTraDuLieuKhachHang(maKH, tenKH, sdt, cccd, isCreate: true))
                 return;
 
+            if (!KiemTraDayDuThongTinKhach(maKH, tenKH, sdt, cccd, diaChi))
+                return;
+
             try
             {
                 EnsureConnected();
@@ -367,31 +371,34 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
                     return;
                 }
 
-                const string sql = @"INSERT INTO tblKhachThue (MaKH, TenKH, SoDienThoai, CCCD, DiaChi)
-                                   VALUES (@MaKH, @TenKH, @SoDienThoai, @CCCD, @DiaChi)";
-
-                using (SqlCommand cmd = new SqlCommand(sql, Functions.Conn))
+                if (dtKhachTam.Columns.Count == 0)
                 {
-                    cmd.Parameters.Add("@MaKH", SqlDbType.NVarChar, 10).Value = maKH;
-                    cmd.Parameters.Add("@TenKH", SqlDbType.NVarChar, 100).Value = tenKH;
-                    cmd.Parameters.Add("@SoDienThoai", SqlDbType.VarChar, 15).Value =
-                        string.IsNullOrWhiteSpace(sdt) ? (object)DBNull.Value : sdt;
-                    cmd.Parameters.Add("@CCCD", SqlDbType.VarChar, 20).Value =
-                        string.IsNullOrWhiteSpace(cccd) ? (object)DBNull.Value : cccd;
-                    cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 200).Value =
-                        string.IsNullOrWhiteSpace(diaChi) ? (object)DBNull.Value : diaChi;
-                    cmd.ExecuteNonQuery();
+                    dtKhachTam.Columns.Add("MaKH", typeof(string));
+                    dtKhachTam.Columns.Add("TenKH", typeof(string));
+                    dtKhachTam.Columns.Add("SoDienThoai", typeof(string));
+                    dtKhachTam.Columns.Add("CCCD", typeof(string));
+                    dtKhachTam.Columns.Add("DiaChi", typeof(string));
                 }
 
-                MessageBox.Show("Thêm khách thuê thành công!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // Chỉ hiện đúng dòng vừa thêm (nếu muốn giữ nhiều dòng chờ lưu thì bỏ dòng Clear() này)
+                dtKhachTam.Rows.Clear();
+                dtKhachTam.Rows.Add(
+                    maKH,
+                    tenKH,
+                    string.IsNullOrWhiteSpace(sdt) ? string.Empty : sdt,
+                    string.IsNullOrWhiteSpace(cccd) ? string.Empty : cccd,
+                    string.IsNullOrWhiteSpace(diaChi) ? string.Empty : diaChi);
 
-                ResetInputs();
-                LoadKhachThue();
+                _isBindingGrid = true;
+                dgvDanhsachkhachthue.DataSource = dtKhachTam;
+                _isBindingGrid = false;
+
+                MessageBox.Show("Đã thêm vào bảng chờ lưu. Nhấn [Lưu] để lưu vào CSDL.",
+                    "Chờ lưu", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (SqlException ex)
             {
-                HienThiLoiSql("Lỗi thêm khách thuê", ex);
+                HienThiLoiSql("Lỗi kiểm tra khách thuê", ex);
             }
             catch (Exception ex)
             {
@@ -399,7 +406,109 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+            private bool KiemTraDayDuThongTinKhach(string maKH, string tenKH, string sdt, string cccd, string diaChi)
+        {
+            if (string.IsNullOrWhiteSpace(maKH) ||
+                string.IsNullOrWhiteSpace(tenKH) ||
+                string.IsNullOrWhiteSpace(sdt) ||
+                string.IsNullOrWhiteSpace(cccd) ||
+                string.IsNullOrWhiteSpace(diaChi))
+            {
+                MessageBox.Show(
+                    "Vui lòng nhập đầy đủ Mã KH, Tên khách thuê, Số điện thoại, CCCD và Địa chỉ.",
+                    "Thiếu thông tin",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return false;
+            }
 
+            string sdtDigits = sdt.Trim();
+            if (sdtDigits.Length < 9 || sdtDigits.Length > 15 || !long.TryParse(sdtDigits, out _))
+            {
+                MessageBox.Show("Số điện thoại không hợp lệ.", "Cảnh báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSDT.Focus();
+                return false;
+            }
+
+            string cccdDigits = cccd.Trim();
+            if (cccdDigits.Length != 9 && cccdDigits.Length != 12 || !long.TryParse(cccdDigits, out _))
+            {
+                MessageBox.Show("CCCD phải gồm 9 hoặc 12 chữ số.", "Cảnh báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCCCD.Focus();
+                return false;
+            }
+
+            return true;
+        }
+        
+
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            if (!CoQuyenNghiepVu("WRITE", out string lyDo))
+            {
+                MessageBox.Show(lyDo, "Từ chối quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (dtKhachTam.Rows.Count == 0)
+            {
+                MessageBox.Show("Chưa có dòng khách thuê nào chờ lưu. Vui lòng bấm [Thêm] trước.",
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                EnsureConnected();
+                using (SqlTransaction tran = Functions.Conn.BeginTransaction())
+                {
+                    const string sql = @"INSERT INTO tblKhachThue (MaKH, TenKH, SoDienThoai, CCCD, DiaChi)
+                               VALUES (@MaKH, @TenKH, @SoDienThoai, @CCCD, @DiaChi)";
+
+                    foreach (DataRow r in dtKhachTam.Rows)
+                    {
+                        string maKH = r["MaKH"].ToString().Trim();
+                        string tenKH = r["TenKH"].ToString().Trim();
+                        string sdt = r["SoDienThoai"].ToString().Trim();
+                        string cccd = r["CCCD"].ToString().Trim();
+                        string diaChi = r["DiaChi"].ToString().Trim();
+
+                        using (SqlCommand cmd = new SqlCommand(sql, Functions.Conn, tran))
+                        {
+                            cmd.Parameters.Add("@MaKH", SqlDbType.NVarChar, 10).Value = maKH;
+                            cmd.Parameters.Add("@TenKH", SqlDbType.NVarChar, 100).Value = tenKH;
+                            cmd.Parameters.Add("@SoDienThoai", SqlDbType.VarChar, 15).Value =
+                                string.IsNullOrWhiteSpace(sdt) ? (object)DBNull.Value : sdt;
+                            cmd.Parameters.Add("@CCCD", SqlDbType.VarChar, 20).Value =
+                                string.IsNullOrWhiteSpace(cccd) ? (object)DBNull.Value : cccd;
+                            cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 200).Value =
+                                string.IsNullOrWhiteSpace(diaChi) ? (object)DBNull.Value : diaChi;
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+
+                    tran.Commit();
+                }
+
+                dtKhachTam.Rows.Clear();
+                MessageBox.Show("Lưu khách thuê thành công!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                ResetInputs();
+                LoadKhachThue();
+            }
+            catch (SqlException ex)
+            {
+                HienThiLoiSql("Lỗi lưu khách thuê", ex);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi lưu dữ liệu: " + ex.Message, "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         private void btnSua_Click(object sender, EventArgs e)
         {
             if (!CoQuyenNghiepVu("WRITE", out string lyDo))
@@ -586,6 +695,11 @@ namespace QLChoThueThietBi.FrmQuanLyKhachHang
 
         private void button1_Click(object sender, EventArgs e)
         {
+        }
+
+        private void lblDiachi_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
