@@ -48,6 +48,9 @@ namespace QLChoThueThietBi.FrmThanhtoan
             txtTongtiengoc.ReadOnly = true;
             txtTiencockhautru.ReadOnly = true;
             txtTongphuphi.ReadOnly = true;
+            txtPhigiahan.ReadOnly = true;
+            txtPhitratre.ReadOnly = true;
+            txtPhihuhong.ReadOnly = true;
             txtSotiencanthanhtoan.ReadOnly = true;
 
             // Thiết lập trạng thái các nút
@@ -251,6 +254,14 @@ namespace QLChoThueThietBi.FrmThanhtoan
                    kh.TenKH,
                    tt.TongTienGoc,
                    tt.TongPhuPhi,
+ISNULL(bb.PhiTraTre, 0) AS PhiTraTre,
+ISNULL(bb.PhiHuHong, 0) AS PhiHuHong,
+ISNULL(
+    (SELECT SUM(gh.PhiGiaHan)
+     FROM tblGiaHan gh
+     WHERE gh.MaDonDat = tt.MaDonDat),
+    0
+) AS PhiGiaHan,
                    tt.TienCocTru,
                    tt.TrangThai
             FROM tblThanhToan tt
@@ -258,6 +269,8 @@ namespace QLChoThueThietBi.FrmThanhtoan
                 ON tt.MaDonDat = dd.MaDonDat
             INNER JOIN tblKhachThue kh
                 ON dd.MaKH = kh.MaKH
+LEFT JOIN tblBienBanTra bb
+    ON tt.MaBienBanTra = bb.MaBienBanTra
             WHERE tt.MaThanhToan = @MaTT";
 
             DataTable table = new DataTable();
@@ -316,6 +329,22 @@ namespace QLChoThueThietBi.FrmThanhtoan
 
             tongPhuPhi = Convert.ToDecimal(
                 row["TongPhuPhi"]);
+            decimal giaHan = Convert.ToDecimal(row["PhiGiaHan"]);
+            decimal traTre = Convert.ToDecimal(row["PhiTraTre"]);
+            decimal huHong = Convert.ToDecimal(row["PhiHuHong"]);
+
+            if (giaHan + traTre + huHong == tongPhuPhi)
+            {
+                txtPhigiahan.Text = giaHan.ToString("N0");
+                txtPhitratre.Text = traTre.ToString("N0");
+                txtPhihuhong.Text = huHong.ToString("N0");
+            }
+            else
+            {
+                txtPhigiahan.Text = "Không khớp";
+                txtPhitratre.Text = "Không khớp";
+                txtPhihuhong.Text = "Không khớp";
+            }
 
             tienCoc = Convert.ToDecimal(
                 row["TienCocTru"]);
@@ -380,11 +409,16 @@ namespace QLChoThueThietBi.FrmThanhtoan
             txtMakhachhang.Text = "";
             txtTenkhachhang.Text = "";
 
-            // Xóa thông tin thanh toán
+            
             txtTongtiengoc.Text = "";
             txtTongphuphi.Text = "";
             txtTiencockhautru.Text = "";
             txtSotiencanthanhtoan.Text = "";
+            txtPhigiahan.Text = "";
+            txtPhitratre.Text = "";
+            txtPhihuhong.Text = "";
+
+            
 
             cbTrangthai.SelectedIndex = -1;
 
@@ -393,6 +427,10 @@ namespace QLChoThueThietBi.FrmThanhtoan
             tongPhuPhi = 0;
             tienCoc = 0;
             soTienCanThanhToan = 0;
+            phiGiaHan = 0;
+            phiTraTre = 0;
+            phiHuHong = 0;
+
         }
         private string TaoMaThanhToan()
         {
@@ -558,6 +596,9 @@ namespace QLChoThueThietBi.FrmThanhtoan
             txtTongtiengoc.Text = "0";
             txtTongphuphi.Text = "0";
             txtSotiencanthanhtoan.Text = "0";
+            txtPhigiahan.Text = "0";
+            txtPhitratre.Text = "0";
+            txtPhihuhong.Text = "0";
 
             datagridviewChitiettienthuethietbi.DataSource = null;
 
@@ -629,6 +670,10 @@ namespace QLChoThueThietBi.FrmThanhtoan
                 phiHuHong = Convert.ToDecimal(row["PhiHuHong"]);
 
                 phiGiaHan = Convert.ToDecimal(row["PhiGiaHan"]);
+                // Hiển thị riêng từng khoản phụ phí
+                txtPhigiahan.Text = phiGiaHan.ToString("N0");
+                txtPhitratre.Text = phiTraTre.ToString("N0");
+                txtPhihuhong.Text = phiHuHong.ToString("N0");
 
                 // Tính tổng phụ phí
                 tongPhuPhi = phiTraTre + phiHuHong + phiGiaHan;
