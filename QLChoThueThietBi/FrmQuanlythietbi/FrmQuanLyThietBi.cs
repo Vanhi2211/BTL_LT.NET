@@ -213,6 +213,7 @@ namespace QLChoThueThietBi
             txtMathietbi.Focus();
         }
 
+
         private void btnSua_Click(object sender, EventArgs e)
         {
             if (tblTB.Rows.Count == 0)
@@ -228,8 +229,17 @@ namespace QLChoThueThietBi
 
             isAdding = false;
             txtMathietbi.Enabled = false;
+            txtTenthietbi.Enabled = true;
+            cboNhomthietbi.Enabled = true;
+            txtGiathietbi.Enabled = true;
+            txtPhitratre.Enabled = true;
+            txtPhihuhong.Enabled = true;
+            cboTinhtrang.Enabled = true;
+            txtMota.Enabled = true;
+            btnChonanh.Enabled = true;
             btnLuu.Enabled = true;
-            
+            btnThem.Enabled = true;
+            btnXoa.Enabled = true;
             txtTenthietbi.Focus();
         }
 

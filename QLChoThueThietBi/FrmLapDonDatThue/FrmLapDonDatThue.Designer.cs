@@ -78,7 +78,7 @@
             this.grpThongtindon.Controls.Add(this.lblKhachthue);
             this.grpThongtindon.Controls.Add(this.lblMadondat);
             this.grpThongtindon.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpThongtindon.Location = new System.Drawing.Point(18, 3);
+            this.grpThongtindon.Location = new System.Drawing.Point(83, 3);
             this.grpThongtindon.Name = "grpThongtindon";
             this.grpThongtindon.Size = new System.Drawing.Size(773, 148);
             this.grpThongtindon.TabIndex = 0;
@@ -87,55 +87,55 @@
             // 
             // txtKhachthue
             // 
-            this.txtKhachthue.Location = new System.Drawing.Point(94, 75);
+            this.txtKhachthue.Location = new System.Drawing.Point(165, 78);
             this.txtKhachthue.Name = "txtKhachthue";
-            this.txtKhachthue.Size = new System.Drawing.Size(140, 24);
+            this.txtKhachthue.Size = new System.Drawing.Size(179, 24);
             this.txtKhachthue.TabIndex = 12;
             // 
             // mskNgaytra
             // 
-            this.mskNgaytra.Location = new System.Drawing.Point(511, 75);
+            this.mskNgaytra.Location = new System.Drawing.Point(545, 78);
             this.mskNgaytra.Mask = "00/00/0000 90:00";
             this.mskNgaytra.Name = "mskNgaytra";
-            this.mskNgaytra.Size = new System.Drawing.Size(125, 24);
+            this.mskNgaytra.Size = new System.Drawing.Size(166, 24);
             this.mskNgaytra.TabIndex = 11;
             this.mskNgaytra.ValidatingType = typeof(System.DateTime);
             // 
             // mskNgaythue
             // 
-            this.mskNgaythue.Location = new System.Drawing.Point(516, 42);
+            this.mskNgaythue.Location = new System.Drawing.Point(545, 39);
             this.mskNgaythue.Mask = "00/00/0000 90:00";
             this.mskNgaythue.Name = "mskNgaythue";
-            this.mskNgaythue.Size = new System.Drawing.Size(125, 24);
+            this.mskNgaythue.Size = new System.Drawing.Size(166, 24);
             this.mskNgaythue.TabIndex = 10;
             this.mskNgaythue.ValidatingType = typeof(System.DateTime);
             // 
             // cboNhanvien
             // 
             this.cboNhanvien.FormattingEnabled = true;
-            this.cboNhanvien.Location = new System.Drawing.Point(94, 112);
+            this.cboNhanvien.Location = new System.Drawing.Point(165, 113);
             this.cboNhanvien.Name = "cboNhanvien";
-            this.cboNhanvien.Size = new System.Drawing.Size(130, 26);
+            this.cboNhanvien.Size = new System.Drawing.Size(179, 26);
             this.cboNhanvien.TabIndex = 9;
             // 
             // txtTiencoc
             // 
-            this.txtTiencoc.Location = new System.Drawing.Point(511, 115);
+            this.txtTiencoc.Location = new System.Drawing.Point(545, 115);
             this.txtTiencoc.Name = "txtTiencoc";
-            this.txtTiencoc.Size = new System.Drawing.Size(140, 24);
+            this.txtTiencoc.Size = new System.Drawing.Size(166, 24);
             this.txtTiencoc.TabIndex = 7;
             // 
             // txtMadondat
             // 
-            this.txtMadondat.Location = new System.Drawing.Point(94, 39);
+            this.txtMadondat.Location = new System.Drawing.Point(165, 39);
             this.txtMadondat.Name = "txtMadondat";
-            this.txtMadondat.Size = new System.Drawing.Size(140, 24);
+            this.txtMadondat.Size = new System.Drawing.Size(179, 24);
             this.txtMadondat.TabIndex = 6;
             // 
             // lblTiencoc
             // 
             this.lblTiencoc.AutoSize = true;
-            this.lblTiencoc.Location = new System.Drawing.Point(421, 115);
+            this.lblTiencoc.Location = new System.Drawing.Point(446, 113);
             this.lblTiencoc.Name = "lblTiencoc";
             this.lblTiencoc.Size = new System.Drawing.Size(65, 18);
             this.lblTiencoc.TabIndex = 5;
@@ -144,7 +144,7 @@
             // lblNgaytra
             // 
             this.lblNgaytra.AutoSize = true;
-            this.lblNgaytra.Location = new System.Drawing.Point(421, 78);
+            this.lblNgaytra.Location = new System.Drawing.Point(446, 78);
             this.lblNgaytra.Name = "lblNgaytra";
             this.lblNgaytra.Size = new System.Drawing.Size(63, 18);
             this.lblNgaytra.TabIndex = 4;
@@ -153,7 +153,7 @@
             // lblNgaythue
             // 
             this.lblNgaythue.AutoSize = true;
-            this.lblNgaythue.Location = new System.Drawing.Point(421, 42);
+            this.lblNgaythue.Location = new System.Drawing.Point(446, 39);
             this.lblNgaythue.Name = "lblNgaythue";
             this.lblNgaythue.Size = new System.Drawing.Size(74, 18);
             this.lblNgaythue.TabIndex = 3;
@@ -162,7 +162,7 @@
             // lblNhanvien
             // 
             this.lblNhanvien.AutoSize = true;
-            this.lblNhanvien.Location = new System.Drawing.Point(6, 113);
+            this.lblNhanvien.Location = new System.Drawing.Point(62, 115);
             this.lblNhanvien.Name = "lblNhanvien";
             this.lblNhanvien.Size = new System.Drawing.Size(73, 18);
             this.lblNhanvien.TabIndex = 2;
@@ -171,7 +171,7 @@
             // lblKhachthue
             // 
             this.lblKhachthue.AutoSize = true;
-            this.lblKhachthue.Location = new System.Drawing.Point(6, 78);
+            this.lblKhachthue.Location = new System.Drawing.Point(62, 75);
             this.lblKhachthue.Name = "lblKhachthue";
             this.lblKhachthue.Size = new System.Drawing.Size(82, 18);
             this.lblKhachthue.TabIndex = 1;
@@ -180,7 +180,7 @@
             // lblMadondat
             // 
             this.lblMadondat.AutoSize = true;
-            this.lblMadondat.Location = new System.Drawing.Point(6, 39);
+            this.lblMadondat.Location = new System.Drawing.Point(62, 42);
             this.lblMadondat.Name = "lblMadondat";
             this.lblMadondat.Size = new System.Drawing.Size(82, 18);
             this.lblMadondat.TabIndex = 0;
@@ -189,21 +189,23 @@
             // cboThietbi
             // 
             this.cboThietbi.FormattingEnabled = true;
-            this.cboThietbi.Location = new System.Drawing.Point(67, 29);
+            this.cboThietbi.Location = new System.Drawing.Point(165, 29);
             this.cboThietbi.Name = "cboThietbi";
-            this.cboThietbi.Size = new System.Drawing.Size(130, 26);
+            this.cboThietbi.Size = new System.Drawing.Size(179, 26);
             this.cboThietbi.TabIndex = 10;
             // 
             // grpChonthietbivakiemtralichtr
             // 
             this.grpChonthietbivakiemtralichtr.Controls.Add(this.txtDongia);
+            this.grpChonthietbivakiemtralichtr.Controls.Add(this.txtTongtiendatthue);
             this.grpChonthietbivakiemtralichtr.Controls.Add(this.btnKiemtralichtrong);
             this.grpChonthietbivakiemtralichtr.Controls.Add(this.lblDongiacuthe);
+            this.grpChonthietbivakiemtralichtr.Controls.Add(this.lblTongtiendatthue);
             this.grpChonthietbivakiemtralichtr.Controls.Add(this.cboThietbi);
             this.grpChonthietbivakiemtralichtr.Controls.Add(this.lblDongia);
             this.grpChonthietbivakiemtralichtr.Controls.Add(this.lblThietbi);
             this.grpChonthietbivakiemtralichtr.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpChonthietbivakiemtralichtr.Location = new System.Drawing.Point(12, 157);
+            this.grpChonthietbivakiemtralichtr.Location = new System.Drawing.Point(83, 157);
             this.grpChonthietbivakiemtralichtr.Name = "grpChonthietbivakiemtralichtr";
             this.grpChonthietbivakiemtralichtr.Size = new System.Drawing.Size(779, 129);
             this.grpChonthietbivakiemtralichtr.TabIndex = 11;
@@ -212,9 +214,9 @@
             // 
             // txtDongia
             // 
-            this.txtDongia.Location = new System.Drawing.Point(71, 72);
+            this.txtDongia.Location = new System.Drawing.Point(165, 78);
             this.txtDongia.Name = "txtDongia";
-            this.txtDongia.Size = new System.Drawing.Size(126, 24);
+            this.txtDongia.Size = new System.Drawing.Size(179, 24);
             this.txtDongia.TabIndex = 15;
             // 
             // btnKiemtralichtrong
@@ -232,7 +234,7 @@
             // lblDongiacuthe
             // 
             this.lblDongiacuthe.AutoSize = true;
-            this.lblDongiacuthe.Location = new System.Drawing.Point(214, 75);
+            this.lblDongiacuthe.Location = new System.Drawing.Point(366, 84);
             this.lblDongiacuthe.Name = "lblDongiacuthe";
             this.lblDongiacuthe.Size = new System.Drawing.Size(74, 18);
             this.lblDongiacuthe.TabIndex = 3;
@@ -241,7 +243,7 @@
             // lblDongia
             // 
             this.lblDongia.AutoSize = true;
-            this.lblDongia.Location = new System.Drawing.Point(6, 72);
+            this.lblDongia.Location = new System.Drawing.Point(68, 78);
             this.lblDongia.Name = "lblDongia";
             this.lblDongia.Size = new System.Drawing.Size(59, 18);
             this.lblDongia.TabIndex = 2;
@@ -250,7 +252,7 @@
             // lblThietbi
             // 
             this.lblThietbi.AutoSize = true;
-            this.lblThietbi.Location = new System.Drawing.Point(6, 32);
+            this.lblThietbi.Location = new System.Drawing.Point(68, 37);
             this.lblThietbi.Name = "lblThietbi";
             this.lblThietbi.Size = new System.Drawing.Size(55, 18);
             this.lblThietbi.TabIndex = 0;
@@ -260,7 +262,7 @@
             // 
             this.btnThemvaodon.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.btnThemvaodon.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThemvaodon.Location = new System.Drawing.Point(48, 563);
+            this.btnThemvaodon.Location = new System.Drawing.Point(47, 592);
             this.btnThemvaodon.Name = "btnThemvaodon";
             this.btnThemvaodon.Size = new System.Drawing.Size(146, 43);
             this.btnThemvaodon.TabIndex = 13;
@@ -272,9 +274,9 @@
             // 
             this.grpChitietthietbithue.Controls.Add(this.dgvChitietthietbithue);
             this.grpChitietthietbithue.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpChitietthietbithue.Location = new System.Drawing.Point(12, 292);
+            this.grpChitietthietbithue.Location = new System.Drawing.Point(83, 293);
             this.grpChitietthietbithue.Name = "grpChitietthietbithue";
-            this.grpChitietthietbithue.Size = new System.Drawing.Size(779, 264);
+            this.grpChitietthietbithue.Size = new System.Drawing.Size(779, 293);
             this.grpChitietthietbithue.TabIndex = 12;
             this.grpChitietthietbithue.TabStop = false;
             this.grpChitietthietbithue.Text = "Chi tiết thiết bị thuê";
@@ -286,16 +288,16 @@
             this.dgvChitietthietbithue.Name = "dgvChitietthietbithue";
             this.dgvChitietthietbithue.RowHeadersWidth = 51;
             this.dgvChitietthietbithue.RowTemplate.Height = 24;
-            this.dgvChitietthietbithue.Size = new System.Drawing.Size(633, 176);
+            this.dgvChitietthietbithue.Size = new System.Drawing.Size(633, 250);
             this.dgvChitietthietbithue.TabIndex = 0;
             // 
             // lblTongtiendatthue
             // 
             this.lblTongtiendatthue.AutoSize = true;
-            this.lblTongtiendatthue.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTongtiendatthue.Location = new System.Drawing.Point(648, 577);
+            this.lblTongtiendatthue.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongtiendatthue.Location = new System.Drawing.Point(436, 20);
             this.lblTongtiendatthue.Name = "lblTongtiendatthue";
-            this.lblTongtiendatthue.Size = new System.Drawing.Size(143, 18);
+            this.lblTongtiendatthue.Size = new System.Drawing.Size(125, 18);
             this.lblTongtiendatthue.TabIndex = 1;
             this.lblTongtiendatthue.Text = "Tổng tiền đặt thuê";
             // 
@@ -303,7 +305,7 @@
             // 
             this.btnLammoi.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnLammoi.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLammoi.Location = new System.Drawing.Point(464, 563);
+            this.btnLammoi.Location = new System.Drawing.Point(598, 589);
             this.btnLammoi.Name = "btnLammoi";
             this.btnLammoi.Size = new System.Drawing.Size(157, 46);
             this.btnLammoi.TabIndex = 13;
@@ -315,7 +317,7 @@
             // 
             this.btnLuudondatthue.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnLuudondatthue.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLuudondatthue.Location = new System.Drawing.Point(49, 631);
+            this.btnLuudondatthue.Location = new System.Drawing.Point(232, 592);
             this.btnLuudondatthue.Name = "btnLuudondatthue";
             this.btnLuudondatthue.Size = new System.Drawing.Size(145, 43);
             this.btnLuudondatthue.TabIndex = 14;
@@ -327,7 +329,7 @@
             // 
             this.btnHuydondat.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnHuydondat.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnHuydondat.Location = new System.Drawing.Point(251, 562);
+            this.btnHuydondat.Location = new System.Drawing.Point(411, 590);
             this.btnHuydondat.Name = "btnHuydondat";
             this.btnHuydondat.Size = new System.Drawing.Size(145, 45);
             this.btnHuydondat.TabIndex = 15;
@@ -337,16 +339,16 @@
             // 
             // txtTongtiendatthue
             // 
-            this.txtTongtiendatthue.Location = new System.Drawing.Point(822, 574);
+            this.txtTongtiendatthue.Location = new System.Drawing.Point(568, 17);
             this.txtTongtiendatthue.Name = "txtTongtiendatthue";
-            this.txtTongtiendatthue.Size = new System.Drawing.Size(126, 22);
+            this.txtTongtiendatthue.Size = new System.Drawing.Size(177, 24);
             this.txtTongtiendatthue.TabIndex = 16;
             // 
             // btnDong
             // 
             this.btnDong.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnDong.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDong.Location = new System.Drawing.Point(251, 631);
+            this.btnDong.Location = new System.Drawing.Point(798, 589);
             this.btnDong.Name = "btnDong";
             this.btnDong.Size = new System.Drawing.Size(145, 43);
             this.btnDong.TabIndex = 17;
@@ -358,11 +360,9 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(970, 688);
+            this.ClientSize = new System.Drawing.Size(970, 647);
             this.Controls.Add(this.btnDong);
-            this.Controls.Add(this.txtTongtiendatthue);
             this.Controls.Add(this.btnHuydondat);
-            this.Controls.Add(this.lblTongtiendatthue);
             this.Controls.Add(this.btnThemvaodon);
             this.Controls.Add(this.btnLuudondatthue);
             this.Controls.Add(this.btnLammoi);
@@ -378,7 +378,6 @@
             this.grpChitietthietbithue.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvChitietthietbithue)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
