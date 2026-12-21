@@ -472,8 +472,10 @@ namespace QLChoThueThietBi.FrmThanhtoan
             cbHinhthucthanhtoan.Enabled = true;
             mskNgaythanhtoan.ReadOnly = false;
 
+            // Cho phép chọn nhân viên thanh toán
+            cbManhanvien.Enabled = true;
+
             // Khóa các thông tin tự động
-            cbManhanvien.Enabled = false;
             cbMadonthue.Enabled = false;
             cbTrangthai.Enabled = false;
 
@@ -1199,11 +1201,29 @@ namespace QLChoThueThietBi.FrmThanhtoan
                         MessageBoxIcon.Information);
                 }
 
-                // Khôi phục giao diện ban đầu
+                // Lưu lại mã hóa đơn vừa xử lý
+                string maHoaDonVuaLuu = txtMathanhtoan.Text.Trim();
+
                 themMoi = false;
                 sua = false;
 
+                // Nạp lại danh sách hóa đơn
                 btnLammoi_Click(sender, e);
+
+                // Hiển thị lại hóa đơn vừa lưu
+                txtMathanhtoan.Text = maHoaDonVuaLuu;
+                Load_ThongtinHD();
+
+                // Tự động chọn hóa đơn trong DataGridView
+                foreach (DataGridViewRow row in datagridviewChitiettienthuethietbi.Rows)
+                {
+                    if (Convert.ToString(row.Cells["MaThanhToan"].Value)
+                        == maHoaDonVuaLuu)
+                    {
+                        row.Selected = true;
+                        break;
+                    }
+                }
             }
             catch (Exception ex)
             {

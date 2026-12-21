@@ -101,6 +101,7 @@ namespace QLChoThueThietBi
             txtGiathietbi.Text = "0";
             txtPhitratre.Text = "0";
             txtMota.Text = "";
+            txtPhihuhong.Text = "0";
             cboTinhtrang.SelectedIndex = 0;
             duongDanAnh = "";
 
@@ -192,6 +193,7 @@ namespace QLChoThueThietBi
             HienThiAnhThietBi(duongDanAnh);
 
             txtMota.Text = Functions.GetFieldValues("SELECT Mota FROM tblThietBi WHERE MaTB = N'" + txtMathietbi.Text + "'");
+            txtPhihuhong.Text = dgridThietbi.CurrentRow.Cells["PhiHuHong"].Value?.ToString() ?? "0";
 
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
@@ -264,7 +266,12 @@ namespace QLChoThueThietBi
                 txtPhitratre.Focus();
                 return;
             }
-
+            if (!decimal.TryParse(txtPhihuhong.Text.Trim(), out decimal phiHuHong) || phiHuHong < 0)
+            {
+                MessageBox.Show("Phí hư hỏng phải là số hợp lệ (>= 0)", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPhihuhong.Focus();
+                return;
+            }
             string maNhom = cboNhomthietbi.SelectedValue?.ToString() ?? "";
             string tinhTrang = cboTinhtrang.Text.Trim();
             string moTa = txtMota.Text.Trim().Replace("'", "''");
@@ -282,14 +289,15 @@ namespace QLChoThueThietBi
                 }
 
                 sql = "INSERT INTO tblThietBi(MaTB, TenTB, MaNhom, GiaThietBi, PhiTraTre, PhiHuHong, TinhTrang, Mota, HinhAnh) VALUES(" +
-                      "N'" + txtMathietbi.Text.Trim() + "'," +
-                      "N'" + txtTenthietbi.Text.Trim() + "'," +
-                      "N'" + maNhom + "'," +
-                      giaTB.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
-                      phiTre.ToString(System.Globalization.CultureInfo.InvariantCulture) + ",0," +
-                      "N'" + tinhTrang + "'," +
-                      "N'" + moTa + "'," +
-                      "N'" + anhSql + "')";
+                   "N'" + txtMathietbi.Text.Trim() + "'," +
+                   "N'" + txtTenthietbi.Text.Trim() + "'," +
+                   "N'" + maNhom + "'," +
+                   giaTB.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
+                   phiTre.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
+                   phiHuHong.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
+                   "N'" + tinhTrang + "'," +
+                   "N'" + moTa + "'," +
+                   "N'" + anhSql + "')";
 
                 Functions.RunSql(sql);
                 Load_DataGridView();
@@ -305,14 +313,15 @@ namespace QLChoThueThietBi
             else
             {
                 sql = "UPDATE tblThietBi SET " +
-                      "TenTB = N'" + txtTenthietbi.Text.Trim() + "'," +
-                      "MaNhom = N'" + maNhom + "'," +
-                      "GiaThietBi = " + giaTB.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
-                      "PhiTraTre = " + phiTre.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
-                      "TinhTrang = N'" + tinhTrang + "'," +
-                      "Mota = N'" + moTa + "'," +
-                      "HinhAnh = N'" + anhSql + "' " +
-                      "WHERE MaTB = N'" + txtMathietbi.Text.Trim() + "'";
+                  "TenTB = N'" + txtTenthietbi.Text.Trim() + "'," +
+                  "MaNhom = N'" + maNhom + "'," +
+                  "GiaThietBi = " + giaTB.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
+                  "PhiTraTre = " + phiTre.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
+                  "PhiHuHong = " + phiHuHong.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
+                  "TinhTrang = N'" + tinhTrang + "'," +
+                  "Mota = N'" + moTa + "'," +
+                  "HinhAnh = N'" + anhSql + "' " +
+                  "WHERE MaTB = N'" + txtMathietbi.Text.Trim() + "'";
 
                 Functions.RunSql(sql);
                 Load_DataGridView();
